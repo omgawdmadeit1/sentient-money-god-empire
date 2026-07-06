@@ -1,0 +1,7 @@
+{
+  "product": "X-Agent",
+  "prompts": [
+    {"name": "Thread from Oracle", "prompt": "Take this oracle plan and turn into 6-part X thread with hooks, empire links, call to ASCEND."},
+    {"name": "Engage Reply", "prompt": "Craft helpful reply to: [reply]. Tie back to digital products or voice command."}
+  ]
+}

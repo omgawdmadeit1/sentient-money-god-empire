@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHD Entrepreneur Daily Focus &amp; Energy System | Real Tool</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+  body { font-family: 'Inter', system_ui, sans-serif; }
+  .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; }
+  .energy-bar { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .log-row { transition: all 0.1s; }
+  .log-row:hover { background: #1a1a1a; }
+  .disclaimer { font-size: 10px; line-height: 1.3; }
+</style>
+</head>
+<body class="bg-[#0a0a0a] text-[#f5f5f5]">
+  <!-- NAV + LEGAL HEADER -->
+  <div class="border-b border-[#222] bg-[#0a0a0a]/95 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
+      <div>
+        <div class="font-display text-xl font-semibold tracking-tighter">ADHD Focus OS</div>
+        <div class="text-[10px] text-[#888] -mt-1">Daily Energy &amp; Deep Work System • For Entrepreneurs • Educational Template Only</div>
+      </div>
+      <div class="flex gap-2 text-xs">
+        <button onclick="exportCSV()" class="px-3 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e] text-xs">EXPORT CSV</button>
+        <button onclick="exportJSON()" class="px-3 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e] text-xs">EXPORT JSON</button>
+        <a href="#disclaimer" class="px-3 py-1.5 rounded-full bg-white/5 text-xs">READ FULL DISCLAIMER</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-6 py-8">
+    <!-- HERO + REAL COVER -->
+    <div class="flex gap-6 items-start mb-8">
+      <div>
+        <img src="../../assets/covers/adhd_focus_os_cover.jpg" alt="ADHD Focus OS Cover" class="w-64 rounded-xl border border-[#333] shadow-2xl">
+      </div>
+      <div class="flex-1">
+        <div class="text-4xl font-display font-semibold tracking-tighter mb-2">ADHD Entrepreneur Daily Focus &amp; Energy System</div>
+        <div class="text-[#f5d76e] mb-4">Local-first • Private • Instant value • No accounts</div>
+        <div class="prose prose-invert text-sm max-w-none">
+          <p>Track energy, protect deep work blocks, spot your actual patterns. All data stays in your browser. Export anytime.</p>
+          <p class="text-[#888] text-xs">This is a TEMPLATE and organizational tool only. It is NOT medical, therapeutic, or professional advice. Results vary. Consult qualified professionals. See full disclaimer below.</p>
+        </div>
+        <div class="mt-4 flex gap-3">
+          <button onclick="logToday()" class="god-btn px-6 py-3 rounded-full font-semibold text-[#111] bg-gradient-to-r from-[#f5d76e] to-[#ffd700]">LOG TODAY'S ENERGY (30 sec)</button>
+          <button onclick="showWeeklyReview()" class="px-5 py-3 rounded-full border border-[#333] hover:bg-white/5">Weekly Pattern Review</button>
+        </div>
+        <div class="mt-2 text-[10px] text-[#666]">Price for this digital tool: $29 (one-time). Instant download of this exact HTML + bonuses when purchased via Gumroad.</div>
+      </div>
+    </div>
+
+    <!-- DAILY LOG -->
+    <div class="bg-[#111] border border-[#333] rounded-2xl p-6 mb-6">
+      <div class="flex justify-between items-center mb-4">
+        <div class="font-semibold text-lg">Today's Energy Log</div>
+        <div class="text-xs px-3 py-1 bg-[#1a1a1a] rounded-full">Data saved locally (localStorage)</div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div>
+          <label class="text-xs text-[#888]">Date</label>
+          <input id="logDate" type="date" class="w-full bg-[#0a0a0a] border border-[#333] rounded px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="text-xs text-[#888]">Morning Energy (1-10)</label>
+          <input id="morning" type="range" min="1" max="10" step="1" value="5" class="w-full accent-[#f5d76e]" oninput="updateEnergyPreview()">
+          <div class="text-xs text-center"><span id="morningVal">5</span>/10</div>
+        </div>
+        <div>
+          <label class="text-xs text-[#888]">Midday Energy (1-10)</label>
+          <input id="midday" type="range" min="1" max="10" step="1" value="6" class="w-full accent-[#f5d76e]" oninput="updateEnergyPreview()">
+          <div class="text-xs text-center"><span id="middayVal">6</span>/10</div>
+        </div>
+        <div>
+          <label class="text-xs text-[#888]">Deep Work Blocks Completed</label>
+          <input id="deepBlocks" type="number" value="2" class="w-full bg-[#0a0a0a] border border-[#333] rounded px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label class="text-xs text-[#888]">Biggest Distraction Today (optional)</label>
+          <input id="distraction" type="text" placeholder="e.g. Slack pings" class="w-full bg-[#0a0a0a] border border-[#333] rounded px-3 py-2 text-sm">
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label class="text-xs text-[#888]">Notes / Wins / Friction (what worked or didn't)</label>
+        <textarea id="notes" rows="2" class="w-full bg-[#0a0a0a] border border-[#333] rounded px-3 py-2 text-sm" placeholder="Client call drained me after 11am. Moved creative work to 7-9am tomorrow."></textarea>
+      </div>
+
+      <button onclick="saveLog()" class="mt-4 w-full md:w-auto px-8 py-2.5 bg-white text-[#111] font-semibold rounded-full">SAVE LOG ENTRY</button>
+    </div>
+
+    <!-- LIVE INSIGHT -->
+    <div class="bg-[#111] border border-[#333] rounded-2xl p-6 mb-6">
+      <div class="font-semibold mb-3">Live Pattern Insight (from your logs)</div>
+      <div id="insight" class="text-sm text-[#ccc] min-h-[60px]"></div>
+      <div class="mt-3 text-[10px] text-[#666]">Calculated locally from your entries only. No data leaves your device.</div>
+    </div>
+
+    <!-- HISTORY TABLE -->
+    <div class="bg-[#111] border border-[#333] rounded-2xl p-6">
+      <div class="flex justify-between mb-3">
+        <div class="font-semibold">History (last 30 entries)</div>
+        <button onclick="clearAll()" class="text-xs text-red-400 hover:text-red-500">Clear All Local Data</button>
+      </div>
+      <div class="overflow-auto max-h-80">
+        <table class="w-full text-sm" id="historyTable">
+          <thead><tr class="text-[#888] text-xs"><th class="text-left py-2">Date</th><th>Morning</th><th>Midday</th><th>Blocks</th><th>Distraction</th><th>Notes</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BUNDLE / SELL CTA (real) -->
+    <div class="mt-8 p-6 border border-[#f5d76e]/40 rounded-2xl bg-[#111]">
+      <div class="font-semibold">This is the real tool.</div>
+      <div class="text-sm mt-1">Buy the complete digital package (this HTML + bonus 30-day printable PDF workbook + Notion duplicate instructions + extra prompt pack for AI reflection) for $29 one-time on Gumroad.</div>
+      <div class="mt-3">
+        <a href="https://gumroad.com" target="_blank" class="inline-block px-6 py-2 bg-[#f5d76e] text-[#111] font-bold rounded-full">Buy on Gumroad (real checkout - $29)</a>
+        <span class="ml-3 text-xs text-[#888]">Instant download after real payment. All sales final (digital delivery). Full legal terms in the package.</span>
+      </div>
+      <div class="mt-2 text-[10px]">Or pay with crypto via your preferred processor (user arranges; Gumroad primary for simplicity and buyer protection).</div>
+    </div>
+
+    <!-- FULL DISCLAIMER -->
+    <div id="disclaimer" class="mt-8 text-[10px] text-[#888] border-t border-[#222] pt-6 disclaimer">
+      <strong>DISCLAIMER AND LIMITATION OF LIABILITY (EDUCATIONAL/INFORMATIONAL ONLY)</strong><br>
+      This product (HTML tool, any accompanying PDFs, prompts, Notion instructions) is provided STRICTLY for educational, informational, and personal organizational purposes only. It does NOT constitute medical, mental health, therapeutic, financial, legal, tax, professional or any other form of advice. No specific results, energy improvements, productivity gains, earnings, or outcomes are promised, implied or guaranteed. Historical or example numbers (if any) are illustrative only. Actual outcomes depend entirely on your individual effort, skills, health, environment, and factors outside any control.<br><br>
+      You are solely responsible for your use of these materials, any actions you take, compliance with all applicable laws, and any consequences. These are templates, examples, and organizational structures only. They are not customized to your situation. Customize at your own risk.<br><br>
+      The creators make NO WARRANTIES of any kind. Use at your own risk. Past examples do not guarantee future performance or suitability.<br><br>
+      <strong>LICENSE GRANT (TEMPLATE / EXAMPLE USE ONLY):</strong> Limited, revocable, non-exclusive, non-transferable license to download, view, edit, and use for your personal or internal/client-work purposes only. You may modify for your own use. You do not receive ownership. Resale or redistribution of the unmodified product (or substantially similar copies) is prohibited. Attribution appreciated but not required for personal use.<br><br>
+      <strong>PROFESSIONAL CONSULTATION MANDATORY:</strong> For any application involving health, mental health, money, legal matters, taxes, business formation, or regulated activities, consult a qualified attorney, CPA, licensed medical/mental health professional, or advisor in your jurisdiction. This is not a substitute.<br><br>
+      By using/downloading, you acknowledge you have read, understood, and agree to this disclaimer and all terms. All sales final due to instant digital nature. Refunds at seller discretion only in cases of technical failure to deliver files.<br><br>
+      <strong>GOVERNING LAW:</strong> Laws of the State of your jurisdiction (US default). Disputes subject to binding arbitration where permitted.
+    </div>
+  </div>
+
+<script>
+// Real functional JS - local only, no backend
+function updateEnergyPreview() {
+  document.getElementById('morningVal').textContent = document.getElementById('morning').value;
+  document.getElementById('middayVal').textContent = document.getElementById('midday').value;
+}
+
+function saveLog() {
+  const entry = {
+    date: document.getElementById('logDate').value || new Date().toISOString().split('T')[0],
+    morning: parseInt(document.getElementById('morning').value),
+    midday: parseInt(document.getElementById('midday').value),
+    blocks: parseInt(document.getElementById('deepBlocks').value) || 0,
+    distraction: document.getElementById('distraction').value.trim(),
+    notes: document.getElementById('notes').value.trim(),
+    ts: Date.now()
+  };
+  let logs = JSON.parse(localStorage.getItem('adhdFocusLogs') || '[]');
+  logs = logs.filter(l => l.date !== entry.date); // replace same day
+  logs.push(entry);
+  logs.sort((a,b) => b.date.localeCompare(a.date));
+  localStorage.setItem('adhdFocusLogs', JSON.stringify(logs.slice(0,30)));
+  renderHistory();
+  updateInsight(logs);
+  alert('Log saved locally. Export anytime.');
+  // clear form for next
+  document.getElementById('distraction').value = '';
+  document.getElementById('notes').value = '';
+}
+
+function renderHistory() {
+  const logs = JSON.parse(localStorage.getItem('adhdFocusLogs') || '[]');
+  const tbody = document.getElementById('historyBody');
+  tbody.innerHTML = '';
+  logs.forEach(log => {
+    const tr = document.createElement('tr');
+    tr.className = 'log-row border-b border-[#222] text-xs';
+    tr.innerHTML = `
+      <td class="py-1 pr-2">${log.date}</td>
+      <td class="text-center">${log.morning}</td>
+      <td class="text-center">${log.midday}</td>
+      <td class="text-center">${log.blocks}</td>
+      <td class="text-[#888]">${log.distraction || '-'}</td>
+      <td class="text-[#888] text-[10px] max-w-[180px] truncate">${log.notes || ''}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+  updateInsight(logs);
+}
+
+function updateInsight(logs) {
+  const el = document.getElementById('insight');
+  if (!logs.length) {
+    el.textContent = 'Log a few days to see your personal patterns (e.g. "Your best deep work windows are usually mornings when morning energy >6"). All calculations local.';
+    return;
+  }
+  const avgMorning = logs.reduce((s,l)=>s+l.morning,0) / logs.length;
+  const avgMid = logs.reduce((s,l)=>s+l.midday,0) / logs.length;
+  const bestDays = logs.filter(l => l.morning >= 7 || l.midday >= 7).length;
+  const totalBlocks = logs.reduce((s,l)=>s+l.blocks,0);
+  el.innerHTML = `From your ${logs.length} entries: Average morning energy ~${avgMorning.toFixed(1)}/10, midday ~${avgMid.toFixed(1)}/10. ${bestDays} strong-energy days logged. ${totalBlocks} deep work blocks recorded. <span class="text-[#f5d76e]">Your pattern data is private to you.</span>`;
+}
+
+function exportCSV() {
+  const logs = JSON.parse(localStorage.getItem('adhdFocusLogs') || '[]');
+  if (!logs.length) return alert('No data yet.');
+  let csv = 'Date,Morning Energy,Midday Energy,Deep Work Blocks,Distraction,Notes\n';
+  logs.forEach(l => {
+    csv += `${l.date},${l.morning},${l.midday},${l.blocks},"${(l.distraction||'').replace(/"/g,'""')}","${(l.notes||'').replace(/"/g,'""')}"\n`;
+  });
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'adhd_focus_logs.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportJSON() {
+  const logs = JSON.parse(localStorage.getItem('adhdFocusLogs') || '[]');
+  const blob = new Blob([JSON.stringify(logs, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'adhd_focus_logs.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearAll() {
+  if (confirm('Delete all local data? This cannot be undone.')) {
+    localStorage.removeItem('adhdFocusLogs');
+    renderHistory();
+  }
+}
+
+function logToday() {
+  const d = new Date().toISOString().split('T')[0];
+  document.getElementById('logDate').value = d;
+  document.getElementById('morning').value = 5;
+  document.getElementById('midday').value = 6;
+  document.getElementById('deepBlocks').value = 1;
+  updateEnergyPreview();
+  document.getElementById('distraction').focus();
+  window.scrollTo(0, 200);
+}
+
+function showWeeklyReview() {
+  const logs = JSON.parse(localStorage.getItem('adhdFocusLogs') || '[]');
+  if (!logs.length) return alert('Log at least a few days first.');
+  const recent = logs.slice(0,7);
+  let html = 'Last 7 entries pattern summary (local):\n';
+  recent.forEach(l => html += `${l.date}: AM ${l.morning} | Mid ${l.midday} | Blocks ${l.blocks}\n`);
+  alert(html + '\n\nTip: Protect the windows where your energy is highest. This is personal data only.');
+}
+
+function init() {
+  // Set today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('logDate').value = today;
+  updateEnergyPreview();
+  // Load saved
+  renderHistory();
+  // Demo seed if empty (educational examples only)
+  const existing = localStorage.getItem('adhdFocusLogs');
+  if (!existing) {
+    const demo = [
+      {date: '2026-06-09', morning:7, midday:5, blocks:3, distraction:'Twitter scroll', notes:'Best creative block was 7-9am before email.', ts: Date.now()-86400000*2},
+      {date: '2026-06-10', morning:4, midday:6, blocks:1, distraction:'Client Slack', notes:'Low start but recovered after walk. Afternoon client work went well.', ts: Date.now()-86400000},
+    ];
+    localStorage.setItem('adhdFocusLogs', JSON.stringify(demo));
+    renderHistory();
+  }
+  // Keyboard hint
+  console.log('%c[ADHD Focus OS] Real local-only tool ready. All data private.', 'color:#666');
+}
+init();
+</script>
+</body>
+</html>

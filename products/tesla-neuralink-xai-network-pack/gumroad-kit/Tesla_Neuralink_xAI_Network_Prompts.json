@@ -1,0 +1,12 @@
+{
+  "description": "Prompts for Tesla Neuralink xAI Network Pack - Story Brand Content Engine integration. Generate brand-compliant content for triple threat v2, using full story empire brand v2, god mode v4, protections v3. Educational templates only.",
+  "version": "1.0 | 2026-06-20",
+  "prompts": [
+    "Using the Tesla Neuralink xAI Network Message [PASTE], generate 5 platform hooks for promoting the triple threat v2 with neuralink voice. Tie to full story empire brand, educational only, first-person from builder in [LOCATION like Cleveland GA].",
+    "Create a short story ad thread based on the network message [PASTE] for the Tesla Neuralink xAI pack. Include call to Underdog Bible or Voice Full Product. Compliant, no claims.",
+    "Generate 10 hooks using the network [PASTE] for daily max content in continuous mode. Focus on budget GA, voice command, protections.",
+    "Repurpose the network message [PASTE] into content for Tesla Training Full Product and Voice Empire Command Full Product. Use story brand v2 tone.",
+    "Create a god mode style narrative excerpt incorporating the network message for the pack promotion. Educational framing only."
+  ],
+  "usage": "Use with Story Brand Content Engine or voice 'story brand content engine'. Customize with your details. Always review for compliance."
+}

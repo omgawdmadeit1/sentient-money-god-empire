@@ -1,0 +1,25 @@
+{
+  "product": "Tesla Training Revival",
+  "version": "1.0",
+  "disclaimer": "Educational examples only. Customize for personal use. No advice. Full disclaimers in playbook MD.",
+  "prompts": [
+    {
+      "id": 1,
+      "category": "Driving Skills",
+      "title": "Hill Driving Drill",
+      "prompt": "Create a 20-minute Tesla one-pedal driving exercise for mountain roads near Cleveland, GA. Include pre/post checklists and efficiency tips. Example only."
+    },
+    {
+      "id": 2,
+      "category": "Expedition Prep",
+      "title": "Budget Trek Packing",
+      "prompt": "Generate a low-cost packing list under $100 for a Tesla day trek in North Georgia, focusing on safety and minimalism. Educational template."
+    },
+    {
+      "id": 3,
+      "category": "Maintenance",
+      "title": "Battery Health Check",
+      "prompt": "Outline a monthly Tesla battery and tire check routine for owners on a budget. Include what to log and when to see service. Examples only."
+    }
+  ]
+}

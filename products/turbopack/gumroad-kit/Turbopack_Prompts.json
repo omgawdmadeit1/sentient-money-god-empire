@@ -1,0 +1,27 @@
+{
+  "product": "Turbopack Knowledge",
+  "version": "1.0",
+  "disclaimer": "Educational templates only. Not for production without verification.",
+  "prompts": [
+    {
+      "id": "tp-1",
+      "name": "Next.js 16 Turbopack Config",
+      "prompt": "Generate next.config.ts for Turbopack with resolveAlias for empire tools, and custom rules for SVG if needed. Educational."
+    },
+    {
+      "id": "tp-2",
+      "name": "Webpack to Turbopack Migration",
+      "prompt": "Migrate a webpack config with sass-loader, postcss, file-loader to Turbopack rules. For a dashboard like empire-dashboard.html."
+    },
+    {
+      "id": "tp-3",
+      "name": "Performance Profiling",
+      "prompt": "Create a plan to profile an empire build with NEXT_TURBOPACK_TRACING=1 and analyze trace.json. Tie to oracle for speed improvements."
+    },
+    {
+      "id": "tp-4",
+      "name": "Empire Integration",
+      "prompt": "How to use Turbopack in a static HTML empire project or Next.js-based products. Suggest voice commands and operator integrations."
+    }
+  ]
+}

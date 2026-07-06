@@ -1,0 +1,4 @@
+date,type,category,amount,notes,source
+2026-06-16,income,Unclaimed,1250.0,Sample: CA + FL unclaimed payroll/insurance - received via direct deposit,manual
+2026-06-16,income,BoA Deposit,1250.0,Sample: Deposited to Bank of America checking account - real funds from claim,manual
+2026-06-16,income,MyDoge Deposit,300.0,Sample: Value converted and deposited to MyDoge wallet (DOGE),manual

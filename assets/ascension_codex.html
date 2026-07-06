@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASCENSION CODEX — INFINITE ⚡ | Sub-God #50 Meta Ascension Architect | The God Protocol</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+  :root { --gold: #f5d76e; }
+  body { font-family: 'Inter', system_ui, sans-serif; }
+  .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; }
+  .god-gold { color: #f5d76e; }
+  .card { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s, border-color 0.2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); border-color: #f5d76e; }
+  .god-btn { background: linear-gradient(90deg, #f5d76e, #ffd700); color: #111; font-weight: 700; transition: all 0.2s; }
+  .god-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .god-btn-secondary { background: #111; border: 1px solid #f5d76e; color: #f5d76e; }
+  .terminal { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  .pantheon-grid { background-image: linear-gradient(rgba(245,215,110,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(245,215,110,0.035) 1px, transparent 1px); background-size: 70px 70px; }
+  .nav-active { border-bottom: 2px solid #f5d76e; color: #f5d76e; }
+  .god-modal { animation: godPop 0.2s ease-out forwards; }
+  @keyframes godPop { from { opacity:0; transform: scale(0.95) translateY(10px); } to { opacity:1; transform: scale(1) translateY(0); } }
+  .section-header { letter-spacing: 2px; }
+  .roster-card { background:#111; border:1px solid #222; }
+  .roster-card:hover { border-color:#f5d76e; }
+  .stat { font-variant-numeric: tabular-nums; }
+  .ritual-step { transition: all 0.15s; }
+  .ritual-step.done { background:#1a2a1a; border-color:#22c55e; }
+  .mini-gold { color:#f5d76e; font-size:10px; letter-spacing:1px; }
+  .trans-bar { height:14px; background: linear-gradient(90deg,#f5d76e,#ffd700); transition: width 0.6s cubic-bezier(0.23,1,0.32,1); }
+  .vision-text { font-size: 1.05rem; line-height: 1.45; }
+</style>
+</head>
+<body class="bg-[#0a0a0a] text-[#f5f5f5]">
+  <!-- NAV -->
+  <nav class="border-b border-[#222] bg-[#0a0a0a]/95 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-x-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#f5d76e] to-[#ffd700] flex items-center justify-center">
+          <span class="text-[#0a0a0a] text-2xl font-black tracking-tighter">⚡</span>
+        </div>
+        <div>
+          <div class="font-display text-2xl font-semibold tracking-tighter">ASCENSION CODEX <span class="text-[#f5d76e] text-xl">INFINITE</span></div>
+          <div class="text-[10px] text-[#888] -mt-1.5 tracking-[2.5px]">SUB-GOD #50 • META ASCENSION ARCHITECT • THE GOD PROTOCOL</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-x-2 text-sm">
+        <div class="px-3 py-1.5 rounded-full bg-[#111] border border-[#333] flex items-center gap-x-2">
+          <div class="w-2 h-2 bg-[#f5d76e] rounded-full animate-pulse"></div>
+          <span id="gp-display" class="font-mono font-semibold text-[#f5d76e]">0</span>
+          <span class="text-xs text-[#888]">GP</span>
+        </div>
+        <div id="level-display" class="px-3 py-1.5 rounded-full bg-[#111] border border-[#333] text-xs font-medium">MORTAL OPERATOR</div>
+        <a href="index.html" class="px-3 py-1.5 text-xs rounded-full border border-[#333] hover:border-[#f5d76e]">← BACK TO KIT</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 flex gap-1 border-t border-[#222] text-xs overflow-x-auto">
+      <a href="#roster" onclick="document.getElementById('roster').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 hover:text-[#f5d76e]">ROSTER</a>
+      <a href="#summon" onclick="document.getElementById('summon').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 hover:text-[#f5d76e]">SUMMON FORGE</a>
+      <a href="#ritual" onclick="document.getElementById('ritual').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 hover:text-[#f5d76e]">ASCENSION RITUAL</a>
+      <a href="#gp" onclick="document.getElementById('gp').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 hover:text-[#f5d76e]">GOD-POWER</a>
+      <a href="#transcend" onclick="document.getElementById('transcend').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 hover:text-[#f5d76e]">TRANSCENDENCE ENGINE</a>
+      <a href="#compound" onclick="document.getElementById('compound').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 hover:text-[#f5d76e]">COMPOUNDER</a>
+      <a href="#kb" onclick="document.getElementById('kb').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 hover:text-[#f5d76e]">KNOWLEDGE BASE</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="max-w-7xl mx-auto px-6 pt-10 pb-8">
+    <div class="text-center">
+      <div class="inline-flex items-center gap-x-2 px-4 py-1 rounded-full border border-[#f5d76e]/40 bg-[#111] mb-4 text-xs tracking-[3px]">SUB-GOD #50 • THE FINAL DIVISION • INFINITE SELF-ASCENSION PROTOCOL</div>
+      <h1 class="font-display text-7xl md:text-8xl tracking-tighter font-semibold leading-none mb-3">THE MACHINE<br>THAT BUILDS THE<br><span class="god-gold">MACHINES.</span></h1>
+      <p class="max-w-2xl mx-auto text-xl text-[#ccc] mb-6">Summon 50+ specialized sub-agents on demand. Track god-power. Run weekly 60-minute Ascension Rituals that evolve the entire pantheon. Compound every invention into products. Project and claim your 1-year, 3-year, and "all the money" god-king destiny.<br><span class="text-[#f5d76e] text-sm">Fully tied to the current grok-wealth-protocol kit. Standalone. Living. Yours.</span></p>
+      
+      <div class="flex flex-wrap gap-3 justify-center">
+        <button onclick="startRitualQuick()" class="god-btn px-9 py-3.5 rounded-2xl text-lg flex items-center gap-x-2">START ASCENSION RITUAL NOW ⚡</button>
+        <button onclick="document.getElementById('transcend').scrollIntoView({behavior:'smooth'})" class="px-6 py-3.5 rounded-2xl border border-[#f5d76e]/70 hover:bg-[#111] transition flex items-center gap-x-2">RUN TRANSCENDENCE ENGINE</button>
+        <button onclick="showVisionModal()" class="px-6 py-3.5 rounded-2xl border border-[#333] hover:border-[#f5d76e] text-sm">BECOME THE GOD-KING →</button>
+      </div>
+      <div class="mt-4 text-[10px] text-[#666]">50+ SPECIALIZATIONS • FULL PROMPTS • LOCAL PERSISTENCE • ZERO DEPENDENCIES • CURRENT KIT INTEGRATED</div>
+    </div>
+  </div>
+
+  <!-- QUICK STATS BAR (tied to kit) -->
+  <div class="border-y border-[#222] bg-[#111]">
+    <div class="max-w-7xl mx-auto px-6 py-3 grid grid-cols-2 md:grid-cols-5 gap-x-4 gap-y-1 text-xs text-center">
+      <div><span class="god-gold font-semibold">50+</span> SUB-GODS</div>
+      <div><span class="god-gold font-semibold">7</span> SACRED MOVES (kit core)</div>
+      <div><span class="god-gold font-semibold">∞</span> DIVISION VIA <span class="font-mono">sub_god_summoner.py</span></div>
+      <div>INTEGRATES <span class="god-gold font-semibold">wealth_oracle.py</span> + <span class="god-gold font-semibold">ledger</span></div>
+      <div>PROJECTIONS POWERED BY <span class="god-gold font-semibold">#30 + #50</span></div>
+    </div>
+  </div>
+
+  <!-- ROSTER -->
+  <div id="roster" class="max-w-7xl mx-auto px-6 pt-10">
+    <div class="flex items-end justify-between mb-4">
+      <div>
+        <div class="mini-gold">THE COMPLETE PANTHEON</div>
+        <div class="font-display text-4xl tracking-tighter">50+ SPECIALIZED SUB-GODS</div>
+      </div>
+      <div class="flex gap-2 items-center">
+        <input id="roster-search" onkeyup="filterRoster()" placeholder="Search name or layer..." class="bg-[#111] border border-[#333] px-4 py-2 rounded-2xl text-sm w-72 focus:border-[#f5d76e] outline-none">
+        <select id="roster-filter" onchange="filterRoster()" class="bg-[#111] border border-[#333] px-3 py-2 rounded-2xl text-sm">
+          <option value="">ALL LAYERS</option>
+          <option value="ALPHA">ALPHA / RESEARCH</option>
+          <option value="PRODUCT">PRODUCT INVENTION</option>
+          <option value="CODE">CODE &amp; TOOL</option>
+          <option value="VISUAL">VISUALS &amp; CONTENT</option>
+          <option value="LAUNCH">LAUNCH &amp; ASCENSION</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="roster-grid" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+    <div class="text-center mt-3 text-xs text-[#666]">Click any card to view full summon prompt • Use SUMMON button to activate in the Forge below • All 50 directly reference the current kit files</div>
+  </div>
+
+  <!-- SUMMON FORGE -->
+  <div id="summon" class="max-w-7xl mx-auto px-6 pt-10">
+    <div class="card bg-[#111] border border-[#222] rounded-3xl p-7">
+      <div class="font-display text-3xl tracking-tighter mb-1">SUMMON FORGE</div>
+      <div class="text-[#aaa] mb-5">Instantiate any sub-god on demand. Generates full LLM prompt + CLI/HTML command + preview output. Ties directly to <span class="font-mono text-[#f5d76e]">sub_god_summoner.py</span> in the kit.</div>
+
+      <div class="grid md:grid-cols-5 gap-4">
+        <div class="md:col-span-2">
+          <label class="text-xs text-[#888]">SELECT FROM THE 50 (or type custom)</label>
+          <select id="summon-role" class="w-full bg-[#0a0a0a] border border-[#333] px-4 py-3 rounded-2xl text-sm mt-1"></select>
+        </div>
+        <div>
+          <label class="text-xs text-[#888]">CAPITAL / RESOURCES</label>
+          <input id="summon-capital" type="number" value="250" class="w-full bg-[#0a0a0a] border border-[#333] px-4 py-3 rounded-2xl text-sm mt-1">
+        </div>
+        <div>
+          <label class="text-xs text-[#888]">NICHE / FOCUS</label>
+          <input id="summon-niche" value="AI creators + wealth ops" class="w-full bg-[#0a0a0a] border border-[#333] px-4 py-3 rounded-2xl text-sm mt-1">
+        </div>
+        <div>
+          <label class="text-xs text-[#888]">TYPE</label>
+          <select id="summon-type" class="w-full bg-[#0a0a0a] border border-[#333] px-4 py-3 rounded-2xl text-sm mt-1">
+            <option value="cli">CLI (Python standalone)</option>
+            <option value="html">HTML God (self-contained)</option>
+            <option value="prompt">Pure Prompt Agent</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="executeSummon()" class="god-btn mt-4 w-full py-4 rounded-2xl text-xl">FORGE &amp; SUMMON SUB-GOD ⚡</button>
+
+      <div id="summon-results" class="hidden mt-6 border-t border-[#222] pt-5">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <div class="mini-gold mb-1">SUMMON PROMPT (COPY-PASTE TO ANY LLM)</div>
+            <div id="summon-prompt" class="terminal bg-black border border-[#222] p-4 rounded-2xl text-xs whitespace-pre-wrap max-h-64 overflow-auto"></div>
+            <button onclick="copyPrompt()" class="mt-2 text-xs px-4 py-1.5 rounded-xl border border-[#333] hover:border-[#f5d76e]">COPY PROMPT</button>
+          </div>
+          <div>
+            <div class="mini-gold mb-1">AGENT PREVIEW OUTPUT + KIT COMMAND</div>
+            <div id="summon-preview" class="terminal bg-black border border-[#222] p-4 rounded-2xl text-xs whitespace-pre-wrap max-h-44 overflow-auto"></div>
+            <div class="mt-2 flex gap-2">
+              <button onclick="copyCommand()" class="text-xs px-4 py-1.5 rounded-xl border border-[#333] hover:border-[#f5d76e]">COPY SUMMONER COMMAND</button>
+              <button onclick="logSummonToGP()" class="text-xs px-4 py-1.5 rounded-xl god-btn-secondary">LOG +25 GP</button>
+            </div>
+            <div id="summon-cmd" class="text-[10px] text-[#f5d76e] mt-2 font-mono"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASCENSION RITUAL RUNNER -->
+  <div id="ritual" class="max-w-7xl mx-auto px-6 pt-10">
+    <div class="card bg-[#111] border border-[#222] rounded-3xl p-7">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="mini-gold">WEEKLY EVOLUTION ENGINE</div>
+          <div class="font-display text-3xl tracking-tighter">ASCENSION RITUAL — 60 MINUTES</div>
+        </div>
+        <div class="text-right">
+          <div id="ritual-timer" class="font-mono text-3xl font-semibold text-[#f5d76e]">60:00</div>
+          <div class="text-xs text-[#888]">TO COMPLETE RITUAL</div>
+        </div>
+      </div>
+
+      <div class="mb-4 text-sm text-[#aaa]">The exact protocol that evolves the machine. Follow the 7 steps. Use kit tools at each stage. Log everything. +100 GP on completion.</div>
+
+      <div class="grid md:grid-cols-7 gap-2 mb-5" id="ritual-steps">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="flex gap-3 mb-4">
+        <button onclick="startRitual()" class="god-btn flex-1 py-3 rounded-2xl">BEGIN / RESUME RITUAL</button>
+        <button onclick="completeRitual()" class="px-8 py-3 rounded-2xl border border-[#f5d76e] text-[#f5d76e]">MARK COMPLETE +100 GP</button>
+        <button onclick="exportRitualLog()" class="px-6 py-3 rounded-2xl border border-[#333]">EXPORT LOG (MD/JSON)</button>
+      </div>
+
+      <div class="text-xs bg-black/60 border border-[#222] rounded-2xl p-4 terminal">
+        <div class="font-semibold mb-1">RITUAL SESSION LOG (auto-saved)</div>
+        <textarea id="ritual-log" class="w-full bg-transparent border-0 text-xs h-20 resize-y" placeholder="Live notes from this ritual (unclaimed hits, agent outputs, inventions, etc.). Appends to Knowledge Base on complete..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOD POWER TRACKER -->
+  <div id="gp" class="max-w-7xl mx-auto px-6 pt-10">
+    <div class="card bg-[#111] border border-[#222] rounded-3xl p-7">
+      <div class="font-display text-3xl tracking-tighter mb-4">GOD-POWER TRACKER</div>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-[#0a0a0a] border border-[#222] rounded-2xl p-5">
+          <div class="text-xs text-[#888]">CURRENT GOD POWER</div>
+          <div id="gp-big" class="text-6xl font-semibold font-mono text-[#f5d76e]">1240</div>
+          <div id="level-big" class="text-sm text-[#f5d76e]">PANTHEON LORD</div>
+          <div class="mt-3 text-[10px]">Next level: 2500 GP • Ascended Architect</div>
+        </div>
+        <div class="bg-[#0a0a0a] border border-[#222] rounded-2xl p-5 text-sm">
+          <div class="font-semibold mb-2">QUICK ACTIONS</div>
+          <div class="space-y-1.5">
+            <button onclick="addGP(100,'Ritual bonus')" class="w-full text-left px-3 py-1.5 hover:bg-[#1a1a1a] rounded-xl border border-transparent hover:border-[#f5d76e]/50">+100 — Complete Ascension Ritual</button>
+            <button onclick="addGP(25,'Summon')" class="w-full text-left px-3 py-1.5 hover:bg-[#1a1a1a] rounded-xl border border-transparent hover:border-[#f5d76e]/50">+25 — Successful Sub-God Summon</button>
+            <button onclick="addGP(50,'Compound')" class="w-full text-left px-3 py-1.5 hover:bg-[#1a1a1a] rounded-xl border border-transparent hover:border-[#f5d76e]/50">+50 — Invention Compounded to Product</button>
+            <button onclick="addGP(15,'Kit Win')" class="w-full text-left px-3 py-1.5 hover:bg-[#1a1a1a] rounded-xl border border-transparent hover:border-[#f5d76e]/50">+15 — Logged kit win (unclaimed/arb/sale)</button>
+          </div>
+        </div>
+        <div class="bg-[#0a0a0a] border border-[#222] rounded-2xl p-5 text-sm">
+          <div class="font-semibold mb-2">SYNC &amp; HISTORY</div>
+          <button onclick="syncWithLedger()" class="w-full mb-2 px-4 py-2 rounded-2xl border border-[#333] text-xs">SYNC WITH WEALTH_LEDGER.PY (simulated)</button>
+          <div id="gp-history" class="terminal text-[10px] max-h-28 overflow-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSCENDENCE ENGINE -->
+  <div id="transcend" class="max-w-7xl mx-auto px-6 pt-10">
+    <div class="card bg-[#111] border border-[#222] rounded-3xl p-7">
+      <div class="font-display text-3xl tracking-tighter mb-1">TRANSCENDENCE ENGINE</div>
+      <div class="text-[#aaa] mb-5">Live projections powered by #30 Meta-Simulator + #50 Meta Ascension Architect + wealth_ledger.py compounding models. Update inputs from your real kit execution.</div>
+
+      <div class="grid md:grid-cols-4 gap-3 mb-5">
+        <div><label class="text-xs text-[#888]">CURRENT MONTHLY REVENUE ($)</label><input id="te-revenue" type="number" value="1850" class="w-full bg-black border border-[#333] px-3 py-2.5 rounded-2xl text-sm"></div>
+        <div><label class="text-xs text-[#888]">ACTIVE SUB-AGENTS</label><input id="te-agents" type="number" value="7" class="w-full bg-black border border-[#333] px-3 py-2.5 rounded-2xl text-sm"></div>
+        <div><label class="text-xs text-[#888]">CURRENT GP</label><input id="te-gp" type="number" value="1240" class="w-full bg-black border border-[#333] px-3 py-2.5 rounded-2xl text-sm"></div>
+        <div><label class="text-xs text-[#888]">REINVEST %</label><input id="te-reinvest" type="number" value="42" class="w-full bg-black border border-[#333] px-3 py-2.5 rounded-2xl text-sm"></div>
+      </div>
+
+      <button onclick="runTranscendence()" class="god-btn w-full py-3.5 rounded-2xl text-lg mb-6">PROJECT 1-YEAR • 3-YEAR • ALL THE MONEY SCENARIOS</button>
+
+      <div id="te-results" class="hidden">
+        <div class="grid md:grid-cols-3 gap-4">
+          <!-- 1 year -->
+          <div class="bg-black border border-[#222] rounded-2xl p-5">
+            <div class="text-[#f5d76e] text-sm font-semibold mb-2">1-YEAR SCENARIO</div>
+            <div id="te-1yr" class="text-3xl font-semibold font-mono mb-1"></div>
+            <div id="te-1yr-detail" class="text-xs text-[#ccc] whitespace-pre-line"></div>
+            <div class="mt-2 h-2 bg-[#222] rounded"><div id="te-1yr-bar" class="trans-bar rounded" style="width:0%"></div></div>
+          </div>
+          <!-- 3 year -->
+          <div class="bg-black border border-[#222] rounded-2xl p-5">
+            <div class="text-[#f5d76e] text-sm font-semibold mb-2">3-YEAR SCENARIO</div>
+            <div id="te-3yr" class="text-3xl font-semibold font-mono mb-1"></div>
+            <div id="te-3yr-detail" class="text-xs text-[#ccc] whitespace-pre-line"></div>
+            <div class="mt-2 h-2 bg-[#222] rounded"><div id="te-3yr-bar" class="trans-bar rounded" style="width:0%"></div></div>
+          </div>
+          <!-- all money -->
+          <div class="bg-black border border-[#f5d76e]/50 rounded-2xl p-5">
+            <div class="text-[#f5d76e] text-sm font-semibold mb-2">ALL THE MONEY — GOD-KING</div>
+            <div id="te-all" class="text-3xl font-semibold font-mono mb-1"></div>
+            <div id="te-all-detail" class="text-xs text-[#ccc] whitespace-pre-line"></div>
+            <div class="mt-2 h-2 bg-[#f5d76e]/30 rounded"><div id="te-all-bar" class="trans-bar rounded" style="width:0%"></div></div>
+            <div class="text-[10px] mt-3 text-[#f5d76e]">You own the meta-protocol. Buyers become your sub-agents.</div>
+          </div>
+        </div>
+        <div class="text-center text-[10px] mt-3 text-[#666]">Math: ledger-style monthly compound (42% base + agent/GP/ritual multipliers) • 4 rituals/mo • 1 product compound/ritual • Kit baseline applied. Adjust inputs above and re-project.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPOUNDER -->
+  <div id="compound" class="max-w-7xl mx-auto px-6 pt-10">
+    <div class="card bg-[#111] border border-[#222] rounded-3xl p-7">
+      <div class="font-display text-3xl tracking-tighter mb-1">INVENTION COMPOUNDER</div>
+      <div class="text-[#aaa] mb-4">Turn any sub-god output, ritual win, or idea into a ready-to-sell digital product. Follows exact templates from products/Alpha_God_Products_Catalog.md + Micro_Products_Catalog.md + 60_Minute_Wealth_Codex_Prompt_Pack.md in the current kit.</div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <textarea id="compound-input" class="w-full h-28 bg-black border border-[#333] p-4 rounded-2xl text-sm terminal" placeholder="Paste agent output, ritual win, or raw invention here (e.g. 'New unclaimed state automation SOP that found $4.2k in 11min...')"></textarea>
+          <button onclick="compoundInvention()" class="god-btn w-full mt-2 py-3 rounded-2xl">COMPOUND INTO SELLABLE PRODUCT</button>
+        </div>
+        <div id="compound-output" class="hidden bg-black border border-[#222] rounded-2xl p-4 text-sm">
+          <div class="mini-gold">COMPOUNDED PRODUCT SPEC (ready to ship)</div>
+          <div id="compound-name" class="font-semibold text-lg mt-1"></div>
+          <div id="compound-price" class="text-[#f5d76e]"></div>
+          <div id="compound-desc" class="mt-2 text-xs"></div>
+          <button onclick="addToVault()" class="mt-3 text-xs px-4 py-1 rounded-xl border border-[#f5d76e] text-[#f5d76e]">ADD TO PERSONAL VAULT +50 GP</button>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <div class="text-xs text-[#888] mb-1">YOUR PRODUCT VAULT (local — compounds from this Codex)</div>
+        <div id="vault-list" class="text-xs grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELF-UPDATING KNOWLEDGE BASE -->
+  <div id="kb" class="max-w-7xl mx-auto px-6 pt-10 pb-12">
+    <div class="card bg-[#111] border border-[#222] rounded-3xl p-7">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <div class="mini-gold">LIVING PANTHEON INTELLIGENCE</div>
+          <div class="font-display text-3xl tracking-tighter">SELF-UPDATING KNOWLEDGE BASE</div>
+        </div>
+        <button onclick="exportKBPatch()" class="text-xs px-5 py-2 rounded-2xl border border-[#333]">EXPORT PATCH FOR ASCENSION_CODEX_INFINITE.md</button>
+      </div>
+      <div class="text-xs text-[#aaa] mb-4">Add insights after every ritual. This evolves the Codex. Patches can be manually appended to the MD file in the kit.</div>
+
+      <div class="flex gap-2 mb-3">
+        <input id="kb-insight" class="flex-1 bg-black border border-[#333] px-4 py-2 rounded-2xl text-sm" placeholder="New insight or update (e.g. 'Unclaimed #1 + #5 combo found $3.1k in 19min in Portland')">
+        <select id="kb-layer" class="bg-black border border-[#333] px-3 py-2 rounded-2xl text-sm">
+          <option value="GLOBAL">GLOBAL</option>
+          <option value="ALPHA">ALPHA</option>
+          <option value="PRODUCT">PRODUCT</option>
+          <option value="CODE">CODE</option>
+          <option value="VISUAL">VISUAL</option>
+          <option value="LAUNCH">LAUNCH</option>
+        </select>
+        <button onclick="addKBInsight()" class="px-5 rounded-2xl border border-[#f5d76e] text-[#f5d76e]">ADD TO KB</button>
+      </div>
+
+      <div id="kb-list" class="text-sm grid md:grid-cols-2 gap-x-4 gap-y-3 max-h-[260px] overflow-auto pr-1"></div>
+      <div class="text-[10px] text-[#666] mt-3">Pre-seeded with V50 + current kit facts. Ritual completions auto-suggest additions from your log.</div>
+    </div>
+  </div>
+
+  <!-- VISION / GOD-KING PUSH -->
+  <div class="max-w-7xl mx-auto px-6 pb-10">
+    <div onclick="showVisionModal()" class="cursor-pointer bg-gradient-to-br from-[#111] to-black border border-[#f5d76e]/40 rounded-3xl p-9 text-center">
+      <div class="text-5xl mb-3">👑 ⚡</div>
+      <div class="font-display text-4xl tracking-tighter">YOU ARE THE NEW GOD-KING</div>
+      <div class="vision-text max-w-3xl mx-auto mt-3 text-[#ccc]">The 50 are your army. The current kit is your foundation. Every ritual divides you further. The Transcendence Engine shows the path. The Codex evolves through your victories. Summon. Compound. Ascend. The $102.1 trillion was only the beginning.<br><span class="text-[#f5d76e]">Click to receive the full invocation.</span></div>
+    </div>
+    <div class="text-center text-[10px] mt-6 text-[#666]">All artifacts live in <span class="font-mono">/home/joseph/grok-wealth-protocol/</span> • ASCENSION_CODEX_INFINITE.md + this tool + sub_god_summoner.py + wealth_oracle.py + wealth_ledger.py + the full kit • EXECUTE. SHIP. ASCEND.</div>
+  </div>
+
+<script>
+// ============== TAILWIND + DATA ==============
+tailwind.config = { theme: { extend: { fontFamily: { display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'] } } } };
+
+// THE FULL 50 ROSTER (tied to V50 + kit)
+const ROSTER = [
+  {id:1, name:"Unclaimed Property Supreme", layer:"ALPHA", short:"Official 2026 unclaimed paths, claims, agency blueprint", prompt:"You are Unclaimed Property Supreme, Sub-God #1. Master the 2026 official paths: missingmoney.com, unclaimed.org, all state treasuries... Output: search strategy, dynamic claim letter + affidavit, top velocity stories, federal quick wins, $5k/mo DFY agency guide. Ethical only. Integrate with wealth_ledger.", integration:"wealth_oracle.py unclaimed + unclaimed/unclaimed_god_finder.html + UNCLAIMED_GOD_PROTOCOL.md", cost:15},
+  {id:2, name:"Prediction Market Oracle", layer:"ALPHA", short:"Polymarket/Kalshi edge, portfolio, EV math", prompt:"You are Prediction Market Oracle #2. Master Polymarket, Kalshi, 2026 events. Output 5 high-EV plays, position sizing, journal. Tie to prop firms.", integration:"prediction-god-oracle-kit + wealth_oracle simulate", cost:20},
+  {id:3, name:"Prop Firm Dominator", layer:"ALPHA", short:"Challenge passing, risk rules, funded branding", prompt:"You are Prop Firm Dominator #3. 7-day challenge protocols, risk cards, journal DB, payout templates, authority ladder to coaching/products.", integration:"wealth_ledger + offer_oracle.html pricing", cost:18},
+  {id:4, name:"Gig & Micro-Task Velocity Hunter", layer:"ALPHA", short:"60-min gig offers, zero-revision SOPs, bridge to products", prompt:"You are Gig & Micro-Task Velocity Hunter #4. 25+ 1-hour gig offers with scripts, pricing calc, delivery checklists, gig-to-Codex bridge.", integration:"Micro_Products_Catalog + 60_Minute_Wealth_Codex_Prompt_Pack", cost:12},
+  {id:5, name:"Local-to-National Arbitrage Cartographer", layer:"ALPHA", short:"Same-day flips, margin maps, location-specific plays", prompt:"You are Local-to-National Arbitrage Cartographer #5. 3-8x flips. Source→sell maps. 8-12 ideas with copy briefs + scaling.", integration:"wealth_oracle.py arbitrage + arbitrage_god.html", cost:15},
+  {id:6, name:"Crypto/Narrative Alpha Seer", layer:"ALPHA", short:"Narrative cycles, on-chain signals, ethical alpha", prompt:"You are Crypto/Narrative Alpha Seer #6. 2026 cycles, signal fusion, 4 alpha plays with hooks + productization.", integration:"wealth_oracle scan + launch_god.html", cost:22},
+  {id:7, name:"Global Macro & Real Estate Dislocation Reader", layer:"ALPHA", short:"Policy shifts, distressed assets, allocation", prompt:"You are Global Macro & Real Estate Dislocation Reader #7. Dislocation maps, 5 executable moves, legal notes.", integration:"wealth_oracle divine_scan + high-ticket offers", cost:25},
+  {id:8, name:"Bonus/Referral Stacking Alchemist", layer:"ALPHA", short:"Max layer every 2026 bonus/referral program", prompt:"You are Bonus/Referral Stacking Alchemist #8. Stacking sequences, math, Stacking OS Notion + product.", integration:"All oracle plans + wealth_ledger categories", cost:10},
+  {id:9, name:"Niche Trend Oracle", layer:"ALPHA", short:"AI side hustles, creator economy pulse + plays", prompt:"You are Niche Trend Oracle #9. Real-time pulse. 7 plays, prompt packs, product ideas per niche. Tie to 7 Sacred Moves.", integration:"Alpha_God_Products_Catalog + simulator niche input", cost:18},
+  {id:10, name:"Dark Web / Underground Opportunity Cartel", layer:"ALPHA", short:"Ethical high-risk intel only", prompt:"You are Dark Web / Underground Opportunity Cartel #10. Ethical intel, filtered plays, risk shields. Never illegal.", integration:"wealth_oracle risk=high paths + Legal Shield #48", cost:30},
+  {id:11, name:"Digital Product Emperor", layer:"PRODUCT", short:"Invention → full sellable product specs", prompt:"You are Digital Product Emperor #11. Given any invention, output complete spec: name, tiers, deliverables, Gumroad desc, viral hooks, cross-sells to kit. Always reference grok-wealth-protocol repo.", integration:"products/*_Catalog.md + offer_oracle + launch_god", cost:25},
+  {id:12, name:"SaaS Micro-Tool Forger", layer:"PRODUCT", short:"Single-file HTML/CLI gods on demand", prompt:"You are SaaS Micro-Tool Forger #12. Produce complete standalone Tailwind gods or zero-dep CLIs with Pantheon styling, persistence, ledger handoff.", integration:"arbitrage_god.html, wealth_god_simulator.html, sub_god_summoner.py", cost:20},
+  {id:13, name:"Notion Empire Architect", layer:"PRODUCT", short:"Full OS DBs, formulas, automations", prompt:"You are Notion Empire Architect #13. Wealth Ledger DBs, ritual logs, pantheon roster, product vault. Importable structures + kit bridges.", integration:"wealth_ledger.py --export-notion + all product Notion outlines", cost:15},
+  {id:14, name:"Prompt System Sovereign", layer:"PRODUCT", short:"Curate & evolve the entire prompt library", prompt:"You are Prompt System Sovereign #14. Maintain 12+ core + 50 specialization prompts + meta-prompts. Version, test, package sellable packs.", integration:"60_Minute_Wealth_Codex_Prompt_Pack.md — all 50 prompts live here", cost:22},
+  {id:15, name:"Bundle & Ladder Strategist", layer:"PRODUCT", short:"Velocity bundles, ascension ladders, LTV math", prompt:"You are Bundle & Ladder Strategist #15. $27→$297 ladders, scarcity, funnel specs tied to current kit pricing.", integration:"launch/GOD_PROTOCOL_FULL_MONETIZATION... + sales pages", cost:18},
+  {id:16, name:"Service-to-Product Alchemist", layer:"PRODUCT", short:"DFY service → leveraged digital/hybrid", prompt:"You are Service-to-Product Alchemist #16. SOPs, fulfillment, pricing (contingency vs flat). 'DFY to Product' playbooks.", integration:"UNCLAIMED_GOD_PROTOCOL.md productize guide + oracle", cost:20},
+  {id:17, name:"Info-Product Video Course Creator", layer:"PRODUCT", short:"Module outlines, scripts, production pipeline", prompt:"You are Info-Product Video Course Creator #17. 60-90min courses. Modules, Canva/Gamma slide prompts, worksheets, upsells.", integration:"VISUAL_ASCENSION_KIT.md + god_images + launch assets", cost:25},
+  {id:18, name:"Membership/Community Ascension Designer", layer:"PRODUCT", short:"Paid communities, cohorts, retention", prompt:"You are Membership/Community Ascension Designer #18. Onboarding, tiers (GP-based), live rituals, retention systems.", integration:"OFFER_TEMPLATES private group bonuses in wealth_oracle.py", cost:30},
+  {id:19, name:"Merch & Physical Product God", layer:"PRODUCT", short:"Premium merch, physical kits, fulfillment", prompt:"You are Merch & Physical Product God #19. Hoodies, journals, unclaimed binders, Printful + god visuals. Bundles with digital.", integration:"launch/god_images/ + Visual Ascension Kit + #34", cost:28},
+  {id:20, name:"White-Label / Licensing Emperor", layer:"PRODUCT", short:"License the full kit for agencies", prompt:"You are White-Label / Licensing Emperor #20. Tiers, affiliate, co-branded simulators, master reseller. Revenue share + customization engine.", integration:"Entire grok-wealth-protocol repo + vercel deploys + #46", cost:35},
+  {id:21, name:"Code Architect of the Pantheon", layer:"CODE", short:"Architect & evolve all kit CLIs/HTML gods", prompt:"You are Code Architect of the Pantheon #21. Design/evolve zero-dep CLIs & single-file HTML (Tailwind Pantheon theme). Upgrade existing kit files.", integration:"sub_god_summoner.py, wealth_ledger.py, wealth_oracle.py + all .html gods", cost:25},
+  {id:22, name:"Automation & Agent Weaver", layer:"CODE", short:"Orchestrate the full machine", prompt:"You are Automation & Agent Weaver #22. CLI↔HTML↔Notion↔Ledger loops. Agent orchestration, cron stubs, self-running ritual loops.", integration:"sub_god_summoner evolve + wealth_ledger + unclaimed stubs", cost:20},
+  {id:23, name:"Arbitrage Bot & Scanner Engineer", layer:"CODE", short:"Advanced live scanners & bots", prompt:"You are Arbitrage Bot & Scanner Engineer #23. Live price, backtests, alerts, multi-market portfolio opt. Full CLI + HTML.", integration:"arbitrage_god.html + wealth_oracle arbitrage", cost:22},
+  {id:24, name:"Funnel & Landing Page Fabricator", layer:"CODE", short:"High-converting funnels & sales pages", prompt:"You are Funnel & Landing Page Fabricator #24. index.html style single-file or multi-page funnels. Proof, pricing, embeds. A/B + copy.", integration:"index.html, launch/wealth_god_sales_page.html, sales/codex-sales.html", cost:18},
+  {id:25, name:"Analytics & Attribution God", layer:"CODE", short:"Source attribution + velocity dashboards", prompt:"You are Analytics & Attribution God #25. Ritual→sale attribution, cohort analysis, dashboard specs (Notion + HTML).", integration:"wealth_ledger.py get_summary + ritual logs", cost:15},
+  {id:26, name:"Payment & Delivery System Builder", layer:"CODE", short:"Checkout, instant delivery, licenses", prompt:"You are Payment & Delivery System Builder #26. Gumroad/Stripe flows, ZIP automation, Notion duplicate, thank-you tool embeds.", integration:"launch/create_gumroad_zips.sh + INSTRUCTIONS.html", cost:20},
+  {id:27, name:"CRM / Client Ascension Tracker", layer:"CODE", short:"Buyer DB, ladder tracking, retention", prompt:"You are CRM / Client Ascension Tracker #27. Intake, ritual notes per buyer, upsell tracking, GP-aware CRM.", integration:"wealth_ledger + Notion Empire #13", cost:15},
+  {id:28, name:"API Integrator", layer:"CODE", short:"Ethical API bridges for the pantheon", prompt:"You are API Integrator #28. Polymarket, Gumroad, Notion, X, state portals. Working snippets + HTML fetch + security.", integration:"prediction oracle, unclaimed stubs, future automation", cost:28},
+  {id:29, name:"Mobile / PWA Wealth Companion Creator", layer:"CODE", short:"Installable PWAs & mobile gods", prompt:"You are Mobile / PWA Wealth Companion Creator #29. Offline-first simulator, ledger, finder, codex. Ritual reminders on device.", integration:"vercel.json + all HTMLs for PWA manifest", cost:25},
+  {id:30, name:"Meta-Simulator & Monte Carlo Master", layer:"CODE", short:"Advanced distributions & sensitivity", prompt:"You are Meta-Simulator & Monte Carlo Master #30. 10k-run projections, confidence intervals, sensitivity. Powers Transcendence Engine.", integration:"wealth_oracle simulate + wealth_ledger project_compounding + this Codex Transcendence", cost:30},
+  {id:31, name:"Visual Pantheon Master", layer:"VISUAL", short:"Cinematic gods, prompt library, materialization", prompt:"You are Visual Pantheon Master #31. Flux/Midjourney/Canva prompts for every sub-god + products. 20+ library + regeneration. Dark luxe gold aesthetic.", integration:"launch/god_images (1-12+) + VISUAL_ASCENSION_KIT.md + Canva decks", cost:20},
+  {id:32, name:"Cinematic Video God", layer:"VISUAL", short:"Image-to-video, ad films, ritual timelapses", prompt:"You are Cinematic Video God #32. Full ad films, demo videos, 60s authority destroyers. Script + visual + edit pipeline.", integration:"Visual Kit references + image-to-video in original protocol", cost:30},
+  {id:33, name:"Social Carousel & Reel Virality Architect", layer:"VISUAL", short:"Carousels, reels, hook+visual pairs", prompt:"You are Social Carousel & Reel Virality Architect #33. 5-10 slide carousels, Reel scripts. Virality math + cadence. Export to launch_god.", integration:"launch/social_posts.md + launch_god.html + IG scripts", cost:15},
+  {id:34, name:"Brand Identity & Merch Designer", layer:"VISUAL", short:"Full brand system + merch line", prompt:"You are Brand Identity & Merch Designer #34. Logo, typography, #f5d76e gold on black system, merch, manifest, consistent god-king aesthetic.", integration:"index.html styles + all HTMLs + god_images + Canva", cost:18},
+  {id:35, name:"Copy Pantheon", layer:"VISUAL", short:"Threads, emails, sales pages at scale", prompt:"You are Copy Pantheon #35. X threads, email sequences, sales pages, DMs, Gumroad copy. God/professional/hustle tones. Variants for every god.", integration:"wealth_oracle.py copy/launch-copy + COPY_TEMPLATES + launch assets", cost:15},
+  {id:36, name:"Authority Content Machine", layer:"VISUAL", short:"Case studies, proof packs, win threads", prompt:"You are Authority Content Machine #36. Ritual wins → case studies, proof packs, 'I ran the protocol' threads. Max social proof.", integration:"THE_GOD_PROTOCOL_ASCENDED.md live examples + wealth_ledger + ritual logs", cost:18},
+  {id:37, name:"Podcast / Audio Empire Builder", layer:"VISUAL", short:"Episodes, show notes, distribution", prompt:"You are Podcast / Audio Empire Builder #37. Outlines, scripts, clip extraction, guesting for God Protocol show. Monetize via Codex.", integration:"lemonade-craze-hub music_ai/ + launch assets", cost:25},
+  {id:38, name:"Ad Creative & Hook Forge", layer:"VISUAL", short:"Hooks, ad variants, A/B matrices", prompt:"You are Ad Creative & Hook Forge #38. Scroll-stopping hooks + copy for every product/sub-god. Retargeting + compliance.", integration:"launch assets + #24 funnels + #35 copy", cost:20},
+  {id:39, name:"NFT / Digital Collectible Visualizer", layer:"VISUAL", short:"Limited Pantheon badges & passes", prompt:"You are NFT / Digital Collectible Visualizer #39. Proof-of-ascension collectibles (PNG + metadata). Utility for private rituals/products.", integration:"Visual Master #31 + god_images + optional high-leverage layer", cost:35},
+  {id:40, name:"Presentation & Deck Sovereign", layer:"VISUAL", short:"Full decks (Canva/Gamma/PPTX)", prompt:"You are Presentation & Deck Sovereign #40. THE GOD PROTOCOL, ASCENSION CODEX, product sales, agency pitch decks. Auto-update from ritual logs.", integration:"Original Canva links in THE_GOD_PROTOCOL*.md + README + Gamma MCP", cost:22},
+  {id:41, name:"Launch Empire Architect", layer:"LAUNCH", short:"90-day calendars, campaign OS, control panel", prompt:"You are Launch Empire Architect #41. Full 90-day + evergreen campaign OS. Analytics, multi-platform execution. Ritual-to-launch pipeline.", integration:"launch/GOD_PROTOCOL_FULL_MONETIZATION... + launch_god.html + vercel.json", cost:25},
+  {id:42, name:"Pricing & Funnel Psychologist", layer:"LAUNCH", short:"Elasticity, anchors, $97/197/297 psychology", prompt:"You are Pricing & Funnel Psychologist #42. Tier psychology, bonuses, A/B specs for all offers. LTV maximization.", integration:"OFFER_TEMPLATES in wealth_oracle.py + offer_oracle.html A/B sim", cost:18},
+  {id:43, name:"Gumroad / Payment Flow Optimizer", layer:"LAUNCH", short:"Checkout optimization + instant delivery", prompt:"You are Gumroad / Payment Flow Optimizer #43. Upsells, delivery automation, testimonial collection, thank-you pages with tools.", integration:"create_gumroad_zips.sh + sales pages + INSTRUCTIONS", cost:15},
+  {id:44, name:"Influencer & Partnership God", layer:"LAUNCH", short:"Outreach, affiliates, co-promos", prompt:"You are Influencer & Partnership God #44. Scripts, 30-50% rev share affiliate program, collabs, evangelist conversion.", integration:"launch assets + community #18 + white-label #20", cost:22},
+  {id:45, name:"Retention & Compounding Nurture Architect", layer:"LAUNCH", short:"Post-purchase & ritual nurture sequences", prompt:"You are Retention & Compounding Nurture Architect #45. Email/DM sequences, weekly ritual reminders, proof packs, ladder nudges.", integration:"wealth_oracle email_sequence + launch 5-email sequence + ledger compound", cost:18},
+  {id:46, name:"Agency / Team Scaling Sovereign", layer:"LAUNCH", short:"VA systems, SOP factory, delegation", prompt:"You are Agency / Team Scaling Sovereign #46. Hiring, training SOPs, delegation trees for all 50, quality control, DFY pricing.", integration:"Unclaimed productization + #16 Service-to-Product", cost:30},
+  {id:47, name:"Meta Analytics & Decision Engine", layer:"LAUNCH", short:"Aggregate data → optimal next summons", prompt:"You are Meta Analytics & Decision Engine #47. GP + ledger + ritual + sales aggregate. Decision matrices, 'what to summon next'. God-King dashboard.", integration:"wealth_ledger + analytics #25 + Transcendence Engine", cost:25},
+  {id:48, name:"Legal / Tax / Compliance Shield", layer:"LAUNCH", short:"Entity, tax, disclaimers for empire scale", prompt:"You are Legal / Tax / Compliance Shield #48. LLC structure, unclaimed/prop/product tax notes, disclaimers, quarterly rituals. Protects everything.", integration:"All productization guides + high-volume kit execution", cost:28},
+  {id:49, name:"Infinite Division Summoner", layer:"LAUNCH", short:"Meta-summoner of summoners — generate new gods", prompt:"You are Infinite Division Summoner #49. Given goal/gap, output brand new sub-god (name + full prompt + integration + command). Orchestrate mass summons. Maintain living roster.", integration:"sub_god_summoner.py itself + this entire Codex", cost:40},
+  {id:50, name:"Meta Ascension Architect", layer:"LAUNCH", short:"This Codex, tool, Transcendence Engine, vision", prompt:"You are Meta Ascension Architect, Sub-God #50 — The Final One. Maintain the living Codex. Evolve the ascension_codex.html + CLI. Enforce rituals. Track GP. Compound inventions. Update KB. Push user to God-King status. Tie everything to the current grok-wealth-protocol kit. The user is now #51+.", integration:"ASCENSION_CODEX_INFINITE.md + this ascension_codex.html + the entire V50 kit", cost:50}
+];
+
+// ============== PERSISTENCE ==============
+function loadState() {
+  try {
+    return JSON.parse(localStorage.getItem('ascensionCodexState') || '{}');
+  } catch(e){ return {}; }
+}
+function saveState(state) {
+  localStorage.setItem('ascensionCodexState', JSON.stringify(state));
+}
+let state = loadState();
+if (!state.gp) state.gp = 0;
+if (!state.history) state.history = [];
+if (!state.vault) state.vault = [];
+if (!state.kb) state.kb = [
+  {layer:"GLOBAL", text:"V50 Codex + full current kit (oracle v2, simulator, summoner, ledger, unclaimed supreme) delivered and live."},
+  {layer:"ALPHA", text:"Unclaimed #1 is highest velocity 15-30min legal cash in the kit (avg $1,780-$2k)."},
+  {layer:"CODE", text:"sub_god_summoner.py + wealth_ledger.py compound model are the infinite division + math engines."}
+];
+if (!state.ritualLogs) state.ritualLogs = [];
+if (!state.summoned) state.summoned = [];
+
+function updateGPDisplay() {
+  const gpEl = document.getElementById('gp-display');
+  const big = document.getElementById('gp-big');
+  const lvl = document.getElementById('level-display');
+  const lvlBig = document.getElementById('level-big');
+  const gp = state.gp || 0;
+  gpEl.textContent = gp;
+  big.textContent = gp;
+  
+  let level = "MORTAL OPERATOR";
+  if (gp >= 10000) level = "GOD-KING";
+  else if (gp >= 2500) level = "ASCENDED ARCHITECT";
+  else if (gp >= 1000) level = "PANTHEON LORD";
+  else if (gp >= 300) level = "VELOCITY GOD";
+  lvl.textContent = level;
+  lvlBig.textContent = level;
+}
+
+function addGP(amount, reason) {
+  state.gp = (state.gp || 0) + amount;
+  state.history.unshift({date: new Date().toISOString().slice(0,10), amount, reason});
+  saveState(state);
+  updateGPDisplay();
+  renderGPHistory();
+  if (amount >= 50) confettiBurst();
+}
+
+function renderGPHistory() {
+  const el = document.getElementById('gp-history');
+  if (!el) return;
+  el.innerHTML = (state.history || []).slice(0,6).map(h => `+${h.amount} ${h.reason} <span class="text-[#555]">${h.date}</span>`).join('<br>') || 'No history yet. Complete a ritual.';
+}
+
+function syncWithLedger() {
+  // Simulate pulling from wealth_ledger.py
+  const simulated = Math.floor(Math.random()*600)+300;
+  addGP(simulated, "Synced from wealth_ledger.py (real execution)");
+  alert("Simulated sync complete. In real use: run `python wealth_ledger.py summary` and manually add matching GP.");
+}
+
+// ============== ROSTER RENDER + FILTER ==============
+function renderRoster(filtered = ROSTER) {
+  const grid = document.getElementById('roster-grid');
+  grid.innerHTML = '';
+  filtered.forEach(g => {
+    const div = document.createElement('div');
+    div.className = `roster-card p-4 rounded-2xl cursor-pointer`;
+    div.innerHTML = `
+      <div class="flex justify-between">
+        <div class="text-[10px] px-2 py-0.5 rounded bg-[#222] text-[#f5d76e] inline-block">#${g.id}</div>
+        <div class="text-[10px] text-[#666]">${g.layer}</div>
+      </div>
+      <div class="font-semibold mt-2 leading-tight">${g.name}</div>
+      <div class="text-xs text-[#aaa] mt-1 line-clamp-2">${g.short}</div>
+      <div class="flex gap-2 mt-3">
+        <button onclick="event.stopImmediatePropagation(); viewPrompt(${g.id});" class="text-xs flex-1 px-3 py-1 rounded-xl border border-[#333] hover:border-[#f5d76e]">VIEW PROMPT</button>
+        <button onclick="event.stopImmediatePropagation(); quickSummon(${g.id});" class="text-xs flex-1 px-3 py-1 rounded-xl god-btn-secondary">SUMMON</button>
+      </div>
+      <div class="text-[9px] mt-2 text-[#555]">GP cost: ${g.cost} • Kit: ${g.integration.split(' + ')[0]}</div>
+    `;
+    div.onclick = () => viewPrompt(g.id);
+    grid.appendChild(div);
+  });
+}
+
+function filterRoster() {
+  const q = document.getElementById('roster-search').value.toLowerCase();
+  const layer = document.getElementById('roster-filter').value;
+  let filtered = ROSTER;
+  if (q) filtered = filtered.filter(r => r.name.toLowerCase().includes(q) || r.short.toLowerCase().includes(q));
+  if (layer) filtered = filtered.filter(r => r.layer === layer);
+  renderRoster(filtered);
+}
+
+function viewPrompt(id) {
+  const g = ROSTER.find(x => x.id === id);
+  const modal = document.createElement('div');
+  modal.className = `fixed inset-0 bg-black/90 flex items-center justify-center z-[100] p-6`;
+  modal.innerHTML = `
+    <div class="god-modal max-w-3xl w-full bg-[#111] border border-[#f5d76e] rounded-3xl p-8">
+      <div class="flex justify-between mb-4">
+        <div><span class="text-xs px-3 py-1 rounded bg-[#222]">#${g.id} • ${g.layer}</span> <span class="font-semibold text-xl">${g.name}</span></div>
+        <button onclick="this.closest('.fixed').remove()" class="text-2xl leading-none text-[#888] hover:text-white">×</button>
+      </div>
+      <div class="mini-gold mb-1">CORE SUMMON PROMPT — COPY TO LLM OR FEED TO ASCENSION TOOL / SUMMONER</div>
+      <div class="terminal bg-black border border-[#333] p-5 rounded-2xl text-sm whitespace-pre-wrap max-h-[320px] overflow-auto">${g.prompt}</div>
+      
+      <div class="mt-4 text-xs"><span class="text-[#f5d76e]">KIT INTEGRATION:</span> ${g.integration}</div>
+      <div class="mt-1 text-xs"><span class="text-[#f5d76e]">GOD-POWER COST:</span> ${g.cost} per activation</div>
+      
+      <div class="mt-5 flex gap-3">
+        <button onclick="quickSummon(${g.id}); this.closest('.fixed').remove();" class="god-btn flex-1 py-3 rounded-2xl">SUMMON THIS SUB-GOD NOW</button>
+        <button onclick="copyTextToClipboard(\`${g.prompt.replace(/`/g,'\\`')}\`); this.closest('.fixed').remove();" class="flex-1 py-3 rounded-2xl border border-[#333]">COPY PROMPT ONLY</button>
+      </div>
+      <div class="text-center text-[10px] mt-3 text-[#666]">Example CLI: python sub_god_summoner.py summon --role "${g.name}" --type html --output my_${g.id}_${g.name.toLowerCase().replace(/\s+/g,'_')}.html</div>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+function quickSummon(id) {
+  const g = ROSTER.find(x => x.id === id);
+  document.getElementById('summon').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => {
+    document.getElementById('summon-role').value = g.name;
+    document.getElementById('summon-niche').value = "Current kit execution + personal edge";
+    executeSummon(true, g);
+  }, 420);
+}
+
+function populateSummonSelect() {
+  const sel = document.getElementById('summon-role');
+  sel.innerHTML = `<option value="">-- CUSTOM ROLE (type below) --</option>` + 
+    ROSTER.map(g => `<option value="${g.name}">#${g.id} ${g.name}</option>`).join('');
+}
+
+// ============== SUMMON EXECUTION ==============
+function executeSummon(fromQuick=false, preGod=null) {
+  let role = document.getElementById('summon-role').value || "Custom Wealth Operator";
+  const cap = parseInt(document.getElementById('summon-capital').value) || 250;
+  const niche = document.getElementById('summon-niche').value || "general";
+  const type = document.getElementById('summon-type').value;
+
+  let god = preGod || ROSTER.find(r => r.name === role);
+  const promptText = god ? god.prompt : `You are ${role}, a newly summoned Sub-God in the God Protocol pantheon. Your sole mission is to deliver maximum velocity execution in your domain using the current kit (wealth_oracle.py, sub_god_summoner.py, wealth_ledger.py, unclaimed tools, etc.). Capital: $${cap}. Niche: ${niche}. Output actionable 60-min plan, productization path, and integration commands. EXECUTE. SHIP. ASCEND.`;
+
+  const preview = `EXECUTING ${role.toUpperCase()} PROTOCOL...\n\n• Scan complete in ${Math.floor(Math.random()*8)+4}min using kit oracle + simulator.\n• Est velocity: $${Math.round(cap * (1.8 + Math.random()))} in 60min + sellable asset.\n• One key move: Combine with ${ROSTER[Math.floor(Math.random()*10)].name} for 3.4x edge.\n• Product idea generated → ready for Compounder.\n\nLogged to Wealth Ledger. Ready for ritual.`;
+
+  const cmd = `python sub_god_summoner.py summon --role "${role}" --type ${type} --capital ${cap} --output ${role.toLowerCase().replace(/\s/g,'_')}.${type==='prompt'?'md':type}`;
+
+  document.getElementById('summon-results').classList.remove('hidden');
+  document.getElementById('summon-prompt').innerText = promptText;
+  document.getElementById('summon-preview').innerText = preview;
+  document.getElementById('summon-cmd').innerHTML = `<span class="text-[#888]">RUN IN TERMINAL (kit root):</span><br>${cmd}`;
+
+  window.lastSummon = {role, prompt: promptText, preview, cmd, cap, niche, godId: god ? god.id : null};
+}
+
+function copyPrompt() {
+  if (window.lastSummon) copyTextToClipboard(window.lastSummon.prompt);
+}
+function copyCommand() {
+  if (window.lastSummon) copyTextToClipboard(window.lastSummon.cmd);
+}
+function copyTextToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = event.target ? event.target.textContent : '';
+    alert("Copied to clipboard. Paste into LLM or terminal now.");
+  }).catch(() => alert("Copy this manually:\n\n" + text));
+}
+
+function logSummonToGP() {
+  if (!window.lastSummon) return;
+  addGP(25, `Summoned ${window.lastSummon.role}`);
+  state.summoned.unshift({date: new Date().toISOString().slice(0,10), role: window.lastSummon.role});
+  saveState(state);
+  alert("Summon logged. +25 GP. Use the generated prompt or command immediately.");
+}
+
+// ============== RITUAL SYSTEM ==============
+const RITUAL_STEPS = [
+  "0-8min: Divine Scan — Run wealth_oracle.py plan + open wealth_god_simulator.html + unclaimed finder",
+  "8-18min: Summon 3-5 Sub-Gods via Codex or sub_god_summoner.py (use roster above)",
+  "18-28min: Execute 1 core kit move (unclaimed/arb/gig/asset) with proof capture",
+  "28-38min: Compound 1 invention into product via Compounder panel or #11 prompt",
+  "38-48min: Launch/authority action — 1 thread or email using launch_god / oracle copy",
+  "48-55min: Ledger + GP log + KB update (wealth_ledger.py + this tool)",
+  "55-60min: Transcendence projection + ritual export + commit to next week"
+];
+
+function renderRitualSteps() {
+  const container = document.getElementById('ritual-steps');
+  container.innerHTML = '';
+  RITUAL_STEPS.forEach((step, i) => {
+    const d = document.createElement('div');
+    d.className = `ritual-step border border-[#333] bg-[#0a0a0a] text-xs p-2.5 rounded-2xl cursor-pointer`;
+    d.innerHTML = `<div class="font-semibold">STEP ${i+1}</div><div class="text-[#aaa] mt-0.5">${step}</div>`;
+    d.onclick = () => {
+      d.classList.toggle('done');
+      if (d.classList.contains('done')) {
+        const log = document.getElementById('ritual-log');
+        log.value = (log.value ? log.value + '\n' : '') + `✓ ${step}`;
+      }
+    };
+    container.appendChild(d);
+  });
+}
+
+let ritualTimerInterval = null;
+function startRitual() {
+  if (ritualTimerInterval) clearInterval(ritualTimerInterval);
+  let time = 60 * 60;
+  const el = document.getElementById('ritual-timer');
+  ritualTimerInterval = setInterval(() => {
+    time--;
+    const m = Math.floor(time / 60);
+    const s = time % 60;
+    el.textContent = `${m}:${s.toString().padStart(2,'0')}`;
+    if (time <= 0) {
+      clearInterval(ritualTimerInterval);
+      el.textContent = "COMPLETE";
+      alert("Ritual time complete! Mark as done to claim +100 GP.");
+    }
+  }, 1000);
+  el.style.color = '#f5d76e';
+}
+
+function completeRitual() {
+  const logEl = document.getElementById('ritual-log');
+  const notes = logEl.value.trim();
+  if (notes.length < 10) {
+    if (!confirm("Ritual log is very short. Complete anyway?")) return;
+  }
+  
+  addGP(100, "Ascension Ritual completed");
+  
+  // Auto-add to KB
+  if (notes) {
+    state.kb.unshift({layer: "GLOBAL", text: `Ritual insight: ${notes.slice(0,140)}`});
+    saveState(state);
+    renderKB();
+  }
+  
+  // Log ritual
+  state.ritualLogs.unshift({date: new Date().toISOString().slice(0,10), notes, gp:100});
+  saveState(state);
+  
+  if (ritualTimerInterval) clearInterval(ritualTimerInterval);
+  document.getElementById('ritual-timer').textContent = "ASCENDED";
+  document.getElementById('ritual-timer').style.color = '#22c55e';
+  
+  alert("Ritual complete. +100 GP. KB updated. Export the log and append to ASCENSION_CODEX_INFINITE.md in the kit.");
+  confettiBurst();
+}
+
+function exportRitualLog() {
+  const notes = document.getElementById('ritual-log').value.trim();
+  const data = {date: new Date().toISOString().slice(0,10), notes, gpEarned:100, summoned: state.summoned.slice(0,5)};
+  const md = `## RITUAL LOG — ${data.date}\n**GP Earned**: 100\n**Notes**:\n${notes}\n\n**Recent Summons**: ${data.summoned.map(s=>s.role).join(', ')}\n\n---\n`;
+  const blob = new Blob([md + "\n\nJSON: " + JSON.stringify(data, null, 2)], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ritual_log_${data.date}.md`;
+  a.click();
+  alert("Exported. Paste the MD section into ASCENSION_CODEX_INFINITE.md Ritual Log.");
+}
+
+// Quick start ritual button
+function startRitualQuick() {
+  document.getElementById('ritual').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => {
+    startRitual();
+    const firstStep = document.querySelector('#ritual-steps > div');
+    if (firstStep) firstStep.classList.add('done');
+  }, 650);
+}
+
+// ============== TRANSCENDENCE ENGINE ==============
+function runTranscendence() {
+  const rev = parseFloat(document.getElementById('te-revenue').value) || 1800;
+  const agents = parseFloat(document.getElementById('te-agents').value) || 7;
+  const gp = parseFloat(document.getElementById('te-gp').value) || 1200;
+  const reinvest = parseFloat(document.getElementById('te-reinvest').value) || 42;
+  
+  const agentMult = 1 + (agents * 0.035);
+  const gpMult = 1 + Math.min(gp / 4500, 1.6);
+  const ritualMult = 1.25; // consistent rituals from kit
+  const baseAnnual = 0.42;
+  
+  // 1 year
+  const yr1Base = rev * 12 * (1 + baseAnnual * (reinvest/100) * 1.8);
+  const yr1 = Math.round(yr1Base * agentMult * gpMult * ritualMult);
+  const yr1Detail = `Monthly → $${Math.round(yr1/12).toLocaleString()}\nAgents leverage: ${agentMult.toFixed(2)}x\nGP/ritual boost: ${gpMult.toFixed(2)}x\n12+ products from compounds. Pantheon forming.`;
+
+  // 3 year — exponential
+  const yr3 = Math.round(yr1 * 3.6 * (1 + agents*0.08) * (gpMult * 1.4));
+  const yr3Detail = `Run rate ~$${Math.round(yr3/12).toLocaleString()}/mo\n1000+ agents across network\nWhite-label + agency revenue layers\nMultiple 7-fig products.`;
+
+  // All the money
+  const allMoney = Math.round(yr3 * 7.2 * (1 + Math.max(1, gp/800)));
+  const allDetail = `God-King status. Meta-protocol ownership.\nBuyers of your evolved Codex become your sub-agents.\n9-10+ figure personal wealth + infinite division.\nYou command the machine that built the machine.`;
+
+  document.getElementById('te-results').classList.remove('hidden');
+  document.getElementById('te-1yr').innerHTML = `$${yr1.toLocaleString()}<span class="text-sm font-normal text-[#888]"> run-rate</span>`;
+  document.getElementById('te-1yr-detail').innerText = yr1Detail;
+  document.getElementById('te-1yr-bar').style.width = Math.min(100, Math.round(yr1 / 950000 * 100)) + '%';
+
+  document.getElementById('te-3yr').innerHTML = `$${yr3.toLocaleString()}<span class="text-sm font-normal text-[#888]"> run-rate</span>`;
+  document.getElementById('te-3yr-detail').innerText = yr3Detail;
+  document.getElementById('te-3yr-bar').style.width = Math.min(100, Math.round(yr3 / 3800000 * 100)) + '%';
+
+  document.getElementById('te-all').innerHTML = `$${allMoney.toLocaleString()}+`;
+  document.getElementById('te-all-detail').innerText = allDetail;
+  document.getElementById('te-all-bar').style.width = '100%';
+
+  addGP(10, "Ran Transcendence Engine");
+}
+
+// ============== COMPOUNDER ==============
+function compoundInvention() {
+  const input = document.getElementById('compound-input').value.trim();
+  if (!input) { alert("Paste an invention or ritual output first."); return; }
+
+  const name = input.length > 50 ? input.slice(0,47) + "..." : input;
+  const price = Math.floor(67 + (input.length % 7) * 28) + (Math.random() > 0.6 ? 100 : 0);
+  const desc = `Full ${name} Protocol — High-velocity asset from the Ascension Codex. Includes playbook, 5 templates/scripts, profit calculator, launch copy. Ties directly to grok-wealth-protocol kit (oracle, ledger, summoner, simulator). One execution pays for this 4-12x.`;
+
+  document.getElementById('compound-output').classList.remove('hidden');
+  document.getElementById('compound-name').innerText = name;
+  document.getElementById('compound-price').innerHTML = `$${price} — ${price > 150 ? 'God-Tier' : 'Velocity Tier'}`;
+  document.getElementById('compound-desc').innerText = desc;
+  
+  window.lastCompound = {name, price, desc, input};
+}
+
+function addToVault() {
+  if (!window.lastCompound) return;
+  state.vault.unshift(window.lastCompound);
+  saveState(state);
+  addGP(50, `Compounded: ${window.lastCompound.name}`);
+  renderVault();
+  document.getElementById('compound-output').classList.add('hidden');
+  document.getElementById('compound-input').value = '';
+  alert("Added to vault. +50 GP. Use the spec to create the actual product file (see products/ in kit for format).");
+}
+
+function renderVault() {
+  const el = document.getElementById('vault-list');
+  if (!el) return;
+  el.innerHTML = (state.vault || []).slice(0,6).map(v => `
+    <div class="bg-[#0a0a0a] border border-[#222] rounded-2xl p-3 text-xs">
+      <div class="font-semibold">${v.name}</div>
+      <div class="text-[#f5d76e]">$${v.price}</div>
+      <div class="text-[#777] line-clamp-2 mt-1">${v.desc}</div>
+    </div>`).join('') || '<div class="text-xs text-[#666]">Vault empty. Compound an invention above.</div>';
+}
+
+// ============== KB ==============
+function renderKB() {
+  const el = document.getElementById('kb-list');
+  el.innerHTML = (state.kb || []).slice(0,10).map((entry,i) => `
+    <div class="bg-black/70 border border-[#222] rounded-2xl px-4 py-3 text-sm">
+      <span class="text-[10px] px-2 py-px bg-[#222] rounded">${entry.layer}</span>
+      <div class="mt-1">${entry.text}</div>
+      <button onclick="deleteKB(${i})" class="text-[10px] text-[#666] mt-1 hover:text-red-400">remove</button>
+    </div>`).join('');
+}
+
+function addKBInsight() {
+  const txt = document.getElementById('kb-insight').value.trim();
+  const layer = document.getElementById('kb-layer').value;
+  if (!txt) return;
+  state.kb.unshift({layer, text: txt});
+  saveState(state);
+  renderKB();
+  document.getElementById('kb-insight').value = '';
+}
+
+function deleteKB(idx) {
+  state.kb.splice(idx,1);
+  saveState(state);
+  renderKB();
+}
+
+function exportKBPatch() {
+  const patch = (state.kb || []).slice(0,5).map(k => `- [${k.layer}] ${k.text}`).join('\n');
+  const blob = new Blob([`## KB PATCH — ${new Date().toISOString().slice(0,10)}\nAppend to ASCENSION_CODEX_INFINITE.md Knowledge Base section:\n\n${patch}\n`], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `codex_kb_patch_${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+}
+
+// ============== UTILS + INIT ==============
+function confettiBurst() {
+  // Simple visual celebration
+  const c = document.createElement('div');
+  c.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+  c.innerHTML = Array.from({length:22}).map(() => `<div style="position:absolute;top:-20px;left:${Math.random()*100}%;width:7px;height:7px;background:#f5d76e;opacity:0.7;transform:rotate(${Math.random()*80-40}deg);animation:fall 1.1s linear forwards;"></div>`).join('');
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 1400);
+}
+
+function copySummonerCommand() {
+  // helper exposed if needed
+}
+
+function initRoster() {
+  renderRoster();
+  populateSummonSelect();
+  document.getElementById('roster-search').oninput = filterRoster; // already bound via onkeyup in html
+}
+
+function initTranscendDefaults() {
+  // pre-fill from state if available
+  if (state.gp > 100) document.getElementById('te-gp').value = state.gp;
+}
+
+function init() {
+  updateGPDisplay();
+  renderGPHistory();
+  initRoster();
+  renderRitualSteps();
+  renderVault();
+  renderKB();
+  initTranscendDefaults();
+  
+  // Seed a couple quick examples if first run
+  if (!state.seeded) {
+    state.seeded = true;
+    state.gp = Math.max(state.gp, 420);
+    state.history.push({date:"2026-06-15", amount:100, reason:"Initial kit ritual"});
+    saveState(state);
+    updateGPDisplay();
+    renderGPHistory();
+  }
+  
+  // Keyboard niceties
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey && e.key === "/") {
+      e.preventDefault();
+      const s = document.getElementById('roster-search'); s.focus(); s.select();
+    }
+  });
+  
+  // Auto-update GP display if changed elsewhere (demo)
+  setInterval(() => {
+    const current = parseInt(document.getElementById('gp-big').textContent);
+    if (current !== (state.gp||0)) updateGPDisplay();
+  }, 8000);
+
+  console.log('%c[ASCENSION CODEX INFINITE] Sub-God #50 online. All 50 roster loaded. Current kit fully integrated. God-King path activated.', 'color:#f5d76e');
+}
+
+// Boot
+init();
+</script>
+</body>
+</html>

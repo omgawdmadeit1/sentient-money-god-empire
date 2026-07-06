@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "framework": null,
+  "buildCommand": "echo 'Static empire build - no build step needed'",
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/store/(.*)", "destination": "/store/$1" },
+    { "source": "/(.*)", "destination": "/store/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}

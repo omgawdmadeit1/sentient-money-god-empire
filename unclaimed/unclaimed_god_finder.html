@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unclaimed Property Research Assistant | Practical Wealth Toolkit</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+  :root { --gold: #f5d76e; }
+  body { font-family: 'Inter', system_ui, sans-serif; }
+  .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; }
+  .god-gold { color: #f5d76e; }
+  .card { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s; background: #111; border: 1px solid #333; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+  .god-btn { background: linear-gradient(90deg, #f5d76e, #ffd700); color: #111; font-weight: 700; transition: all 0.2s; }
+  .god-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .wealth-input { background: #0a0a0a; border: 1px solid #333; color: #eee; }
+  .wealth-input:focus { border-color: #f5d76e; outline: none; box-shadow: 0 0 0 3px rgba(245, 215, 110, 0.1); }
+  .section-gold { border-left: 4px solid #f5d76e; }
+  .stat { background: #0a0a0a; }
+  .mini-btn { background: #1a1a1a; border: 1px solid #333; }
+  .mini-btn:hover { background: #222; border-color: #f5d76e; }
+  .terminal { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  .claim-row { transition: background 0.1s; }
+  .claim-row:hover { background: #1a1a1a; }
+  .gold-gradient { background: linear-gradient(90deg, #f5d76e, #ffd700, #f5d76e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .story-card { border: 1px solid #333; }
+  .stub-code { font-size: 10px; background: #0a0a0a; padding: 8px; border-radius: 6px; }
+</style>
+</head>
+<body class="bg-[#0a0a0a] text-[#f5f5f5] min-h-screen">
+  <!-- NAV -->
+  <nav class="border-b border-[#222] bg-[#0a0a0a]/95 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-x-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#f5d76e] to-[#ffd700] flex items-center justify-center">
+          <span class="text-[#0a0a0a] text-xl font-black tracking-tighter">⚡</span>
+        </div>
+        <div>
+          <div class="font-display text-2xl font-semibold tracking-tighter">Unclaimed Property Research Assistant</div>
+          <div class="text-[10px] text-[#888] -mt-1">Practical Wealth Toolkit • Links to Official U.S. Government &amp; State Sites Only • For Your Personal Research Use</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-x-3 text-sm">
+        <a href="../index.html" class="px-4 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e] text-xs">← BACK TO TOOLKIT HOME</a>
+        <a href="https://github.com/omgawdmadeit1/grok-wealth-protocol" target="_blank" class="flex items-center gap-x-1.5 px-4 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e] text-[#f5d76e] text-xs font-medium">REPO →</a>
+        <button onclick="exportFullPack()" class="text-xs px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">EXPORT MY RESEARCH PACK</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-6 pt-8 pb-16">
+    <!-- HERO + RESEARCH STATS -->
+    <div class="text-center mb-10">
+      <div class="inline-flex items-center gap-x-2 px-4 py-1 rounded-full border border-[#f5d76e]/30 bg-[#111] mb-4">
+        <div class="w-2 h-2 bg-[#f5d76e] rounded-full animate-pulse"></div>
+        <span class="text-[#f5d76e] text-xs tracking-[2px] font-semibold">1 IN 7 PEOPLE • AVG CLAIM $2,080 • $3+ BILLION RETURNED LAST YEAR</span>
+      </div>
+      <h1 class="font-display text-6xl md:text-7xl font-semibold tracking-tighter mb-3">Unclaimed Property Research Assistant</h1>
+      <p class="max-w-2xl mx-auto text-xl text-[#ccc]">A practical informational tool to help you organize your research across official U.S. government and state unclaimed property websites. Includes a multi-state link organizer, personal notes and draft generator for your records, a claim tracker, and example stories with steps. For your personal use only. You must visit the official sites, verify all information, and file any claims through the proper government channels. There are no guarantees of recovery. This is not a service, not legal advice, and not financial advice. Comply with all applicable laws.</p>
+      <div class="mt-4 flex justify-center gap-3 text-sm">
+        <div class="px-3 py-1 bg-[#111] rounded border border-[#222]">Free official channels only • No deadlines on most claims • 95% online claims</div>
+        <button onclick="document.getElementById('master-search').scrollIntoView({behavior:'smooth'})" class="god-btn px-6 py-2 rounded-xl text-sm">START MASTER SEARCH NOW</button>
+      </div>
+    </div>
+
+    <!-- PERSONAL PROFILE -->
+    <div class="card rounded-2xl p-6 mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <div class="font-semibold text-lg">YOUR CLAIMANT PROFILE (auto-saves to localStorage)</div>
+        <button onclick="resetProfile()" class="text-xs px-3 py-1 mini-btn rounded">RESET</button>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-[#888] mb-1.5">FULL LEGAL NAME + VARIATIONS</label>
+          <div class="flex gap-2 mb-2">
+            <input id="full-name" value="Joseph Taylor" class="wealth-input flex-1 px-4 py-2 rounded-lg text-sm" placeholder="Primary full legal name">
+            <button onclick="addNameVar()" class="px-4 rounded-lg bg-[#222] hover:bg-[#333] text-sm">ADD VAR</button>
+          </div>
+          <div class="flex flex-wrap gap-2" id="name-chips"></div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-[#888] mb-1.5">PREVIOUS ADDRESSES (last 10+ yrs)</label>
+          <div class="flex gap-2 mb-2">
+            <input id="addr-input" class="wealth-input flex-1 px-4 py-2 rounded-lg text-sm" placeholder="123 Main St, Anytown, CA 90210">
+            <button onclick="addAddress()" class="px-4 rounded-lg bg-[#222] hover:bg-[#333] text-sm">ADD</button>
+          </div>
+          <div class="flex flex-wrap gap-2" id="addr-chips"></div>
+        </div>
+      </div>
+      <div class="mt-4 grid md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-[#888] mb-1.5">STATES LIVED / WORKED / BANKED (add multiple)</label>
+          <div class="flex gap-2">
+            <select id="state-select" class="wealth-input flex-1 px-3 py-2 rounded-lg text-sm">
+              <option value="CA">CA - California</option>
+              <option value="NY">NY - New York</option>
+              <option value="TX">TX - Texas</option>
+              <option value="FL">FL - Florida</option>
+              <option value="IL">IL - Illinois</option>
+              <option value="PA">PA - Pennsylvania</option>
+              <option value="OH">OH - Ohio</option>
+              <option value="MI">MI - Michigan</option>
+              <option value="GA">GA - Georgia</option>
+              <option value="NC">NC - North Carolina</option>
+              <option value="NJ">NJ - New Jersey</option>
+              <option value="VA">VA - Virginia</option>
+              <option value="WA">WA - Washington</option>
+              <option value="AZ">AZ - Arizona</option>
+              <option value="MA">MA - Massachusetts</option>
+              <option value="other">Other (add custom)</option>
+            </select>
+            <button onclick="addState()" class="px-4 rounded-lg bg-[#222] hover:bg-[#333] text-sm font-medium">ADD STATE</button>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-2" id="state-chips"></div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-widest text-[#888] mb-1.5">KNOWN PROPERTY ID / ACCOUNT # (optional)</label>
+          <input id="prop-id" class="wealth-input w-full px-4 py-2 rounded-lg text-sm" placeholder="e.g. 12345678 or leave blank">
+        </div>
+        <div class="flex items-end">
+          <button onclick="saveProfile(); runMasterSearchRecommendations()" class="god-btn w-full py-3 rounded-xl text-sm font-semibold">SAVE PROFILE + RECOMMEND FASTEST PATHS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSONAL CASH-OUT RESEARCH & FILING PLAN (NEW FOR REAL DEPOSIT GOAL) -->
+    <div class="card rounded-2xl p-6 mb-8 border border-[#f5d76e]/30">
+      <div class="font-semibold text-lg mb-2 flex items-center gap-2">📋 MY PERSONAL CASH-OUT RESEARCH &amp; FILING PLAN</div>
+      <div class="text-sm text-[#aaa] mb-3">This generates a personalized checklist + action list using the profile you saved above. <strong>You</strong> execute every step: visit the official links yourself, search with your details, verify hits, gather your own ID/proof docs, and file claims directly with the state or federal offices. No one else can or will do this for you. When money arrives (check or direct deposit), record it in wealth_ledger.py (category "Unclaimed") and deposit the real funds to your Bank of America account or MyDoge wallet yourself.</div>
+      <button onclick="generateCashOutPlan()" class="god-btn w-full py-3 rounded-xl text-sm font-semibold mb-3">GENERATE / UPDATE MY CASH-OUT PLAN (uses saved profile)</button>
+      <div id="cashout-plan-output" class="terminal text-[11px] bg-[#0a0a0a] p-3 rounded border border-[#222] min-h-[120px] whitespace-pre-wrap overflow-auto text-emerald-300"></div>
+      <div class="text-[10px] mt-2 text-[#888]">Print or copy this plan. Follow it step-by-step on the official sites listed. Update your tracker as you complete searches/submissions. Track actual received + deposit destination (BoA / MyDoge) in notes.</div>
+    </div>
+
+    <!-- MASTER SEARCH (FASTEST PATHS) -->
+    <div id="master-search" class="card rounded-2xl p-6 mb-8">
+      <div class="font-semibold text-lg mb-3 flex items-center gap-2">🚀 MASTER SEARCH — PRIORITIZE THESE FIRST (15-25 min to results)</div>
+      <div class="text-sm text-[#aaa] mb-4">Start here for maximum velocity. MissingMoney.com covers most states in one search. Then hit the states you've lived in + federal quick wins. All official, free, legal. No private finders.</div>
+      
+      <div class="grid md:grid-cols-3 gap-4">
+        <button onclick="openSearch('https://missingmoney.com/')" class="god-btn py-4 rounded-2xl text-lg flex flex-col items-center justify-center">
+          <div>🌐 MISSINGMONEY.COM</div>
+          <div class="text-xs opacity-80 mt-1">NATIONAL AGGREGATOR — 1 SEARCH, MULTI-STATE</div>
+        </button>
+        <button onclick="openSearch('https://unclaimed.org/')" class="god-btn py-4 rounded-2xl text-lg flex flex-col items-center justify-center">
+          <div>🌐 UNCLAIMED.ORG</div>
+          <div class="text-xs opacity-80 mt-1">NAUPA OFFICIAL HUB + STATE MAP</div>
+        </button>
+        <button onclick="openAllStatePortals()" class="px-6 py-4 rounded-2xl border border-[#f5d76e] text-[#f5d76e] font-semibold flex flex-col items-center justify-center hover:bg-[#f5d76e]/5">
+          <div>OPEN TOP 5 STATES PORTALS</div>
+          <div class="text-xs opacity-70 mt-1">(CA, NY, TX, FL, IL + your profile states)</div>
+        </button>
+      </div>
+
+      <div class="mt-4 text-xs">
+        <span class="text-[#888]">Pro tip:</span> Use your exact legal name + maiden name + middle initial + old addresses. Search relatives for estates. Check back quarterly — new property added daily.
+      </div>
+      <div class="mt-3 p-2 bg-[#1a1a1a] border border-[#f5d76e]/30 rounded text-xs text-[#f5d76e]">
+        <strong>Perpetual Use Note:</strong> Repeat this search quarterly for new property reported daily. Set a calendar reminder. This is unlimited/ongoing -- no cap on repeats.
+      </div>
+    </div>
+
+    <!-- STATE-BY-STATE AUTOMATION STUBS + SELECTOR -->
+    <div class="card rounded-2xl p-6 mb-8">
+      <div class="font-semibold text-lg mb-4">STATE-BY-STATE AUTOMATION STUBS (2026)</div>
+      <div class="text-sm text-[#aaa] mb-3">No public bulk APIs for consumers. These are ethical personal-use stubs. Use in browser (window.open) or copy Playwright/Python code for semi-auto on your machine. Always respect site ToS; for personal claims only. Fastest states have excellent online portals.</div>
+      
+      <div class="flex gap-3 mb-4 flex-wrap">
+        <select id="stub-state" class="wealth-input px-3 py-2 rounded text-sm flex-1 max-w-xs">
+          <!-- Populated by JS -->
+        </select>
+        <button onclick="runStateStub()" class="god-btn px-6 py-2 rounded text-sm">RUN STUB / GENERATE CODE</button>
+        <button onclick="generatePlaywrightStub()" class="px-4 py-2 rounded border border-[#333] text-xs hover:bg-[#222]">COPY PLAYWRIGHT STUB</button>
+      </div>
+
+      <div id="stub-output" class="stub-code text-emerald-300 whitespace-pre-wrap min-h-[60px] p-3 rounded border border-[#222] text-xs overflow-auto"></div>
+      <div class="text-[10px] text-[#666] mt-2">Stubs include direct search URL construction where possible + exact claim form instructions + estimated payout velocity (small cash = fastest, often 2-6 weeks).</div>
+    </div>
+
+    <!-- LETTER TEMPLATES GENERATOR -->
+    <div class="card rounded-2xl p-6 mb-8">
+      <div class="font-semibold text-lg mb-3">PRE-FILLED CLAIM LETTER + AFFIDAVIT GENERATOR</div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <div class="space-y-3 text-sm">
+            <div>
+              <label class="text-xs text-[#888]">CLAIMANT FULL NAME</label>
+              <input id="letter-name" value="Joseph Taylor" class="wealth-input w-full px-3 py-2 rounded text-sm">
+            </div>
+            <div>
+              <label class="text-xs text-[#888]">STATE HOLDING PROPERTY</label>
+              <input id="letter-state" value="CA" class="wealth-input w-full px-3 py-2 rounded text-sm">
+            </div>
+            <div>
+              <label class="text-xs text-[#888]">PROPERTY ID / REPORT # (or "Name Search")</label>
+              <input id="letter-prop" value="Name Search - Multiple prior addresses" class="wealth-input w-full px-3 py-2 rounded text-sm">
+            </div>
+            <div>
+              <label class="text-xs text-[#888]">PREVIOUS ADDRESSES (comma separated or from profile)</label>
+              <textarea id="letter-addrs" class="wealth-input w-full h-20 px-3 py-2 rounded text-sm">123 Oak Ave, Los Angeles CA 90001; 456 Elm St, San Francisco CA 94102</textarea>
+            </div>
+            <div>
+              <label class="text-xs text-[#888]">CLAIM AMOUNT / DESCRIPTION (if known)</label>
+              <input id="letter-amt" value="Unknown - search results pending" class="wealth-input w-full px-3 py-2 rounded text-sm">
+            </div>
+            <div class="flex gap-2">
+              <button onclick="generateLetter()" class="god-btn flex-1 py-2.5 rounded-xl text-sm">GENERATE PROFESSIONAL LETTER + AFFIDAVIT</button>
+              <button onclick="copyLetter()" class="px-4 py-2.5 rounded-xl border border-[#f5d76e] text-xs">COPY ALL</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-widest text-[#888] mb-1">LIVE OUTPUT (copy-paste ready — attach ID + proof)</div>
+          <pre id="letter-output" class="terminal text-[11px] bg-[#0a0a0a] p-3 rounded border border-[#222] min-h-[220px] whitespace-pre-wrap overflow-auto text-emerald-300"></pre>
+          <div class="text-[10px] mt-2 text-[#888]">Most states accept online claims now (95%+). Use this for mail/fax or as backup. Notarize for claims >$1k or securities/safe deposit. Include: gov ID copy, proof of prior address (old bill/tax snippet), death cert + heir docs if estate.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEDERAL + QUICK CASH PATHS -->
+    <div class="card rounded-2xl p-6 mb-8">
+      <div class="font-semibold text-lg mb-3">FEDERAL / SPECIAL QUICK CASH PATHS (often fastest for specific categories)</div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+        <div class="p-3 border border-[#222] rounded"><strong>DOL Unpaid Wages</strong><br><a href="https://webapps.dol.gov/wow/" target="_blank" class="text-[#f5d76e]">webapps.dol.gov/wow</a> — Back pay from employers. Fast for recent.</div>
+        <div class="p-3 border border-[#222] rounded"><strong>PBGC Pensions</strong><br><a href="https://www.pbgc.gov/about/pg/contact/contact-unclaimed" target="_blank" class="text-[#f5d76e]">pbgc.gov pension search</a> — Former employer pensions.</div>
+        <div class="p-3 border border-[#222] rounded"><strong>FDIC / Bank Failures</strong><br><a href="https://closedbanks.fdic.gov/funds" target="_blank" class="text-[#f5d76e]">closedbanks.fdic.gov</a> — Deposits from failed banks.</div>
+        <div class="p-3 border border-[#222] rounded"><strong>HUD FHA Refunds</strong><br><a href="https://entp.hud.gov/dsrs/refunds/" target="_blank" class="text-[#f5d76e]">HUD refunds</a> — Mortgage insurance overpayments.</div>
+        <div class="p-3 border border-[#222] rounded"><strong>VA Life Insurance</strong><br><a href="https://insurance.va.gov/UnclaimedFunds/Search" target="_blank" class="text-[#f5d76e]">VA unclaimed funds</a> — For veterans / beneficiaries.</div>
+        <div class="p-3 border border-[#222] rounded"><strong>Bankruptcy / Courts</strong><br><a href="https://ucf.uscourts.gov/" target="_blank" class="text-[#f5d76e]">U.S. Courts Unclaimed</a> + state courts. Note: Treasury securities now routed via state unclaimed programs (unclaimed.org).</div>
+      </div>
+      <div class="text-xs text-[#888] mt-2">Note: IRS refunds / stimulus have strict deadlines — check IRS.gov immediately if applicable. Most state unclaimed property has <strong>no statute of limitations</strong>.</div>
+    </div>
+
+    <!-- 10 HIGH-ROI CLAIM STORIES -->
+    <div class="card rounded-2xl p-6 mb-8">
+      <div class="font-semibold text-lg mb-3 flex items-center justify-between">
+        <span>10 HIGH-ROI CLAIM STORIES — EXACT STEPS (PRIORITIZED FOR FASTEST LEGAL CASH)</span>
+        <span class="text-xs text-emerald-400">Realistic 2025-2026 recoveries • $350 — $50k+ range</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4" id="stories-grid">
+        <!-- Populated dynamically by JS -->
+      </div>
+      <div class="text-[10px] text-[#666] mt-3">All paths: Official sites only. You perform the searches and file the claims yourself. Average time to cash for small claims: 14-45 days once submitted. Large/securities longer. Document everything. No guarantees. <strong>Perpetual:</strong> Repeat every 3 months for unlimited alpha ongoing finds -- new property added daily, set reminders, no cap on repeats.</div>
+    </div>
+
+    <!-- LIVE TRACKING DASHBOARD (JSON + localStorage) -->
+    <div class="card rounded-2xl p-6 mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <div class="font-semibold text-lg">LIVE TRACKING DASHBOARD (local JSON + export for Notion)</div>
+        <div class="flex gap-2">
+          <button onclick="addClaimFromForm()" class="px-4 py-1 text-xs rounded bg-[#222] hover:bg-[#333]">+ ADD CLAIM</button>
+          <button onclick="exportTrackerJSON()" class="px-4 py-1 text-xs rounded border border-[#333]">EXPORT JSON</button>
+          <button onclick="importTrackerJSON()" class="px-4 py-1 text-xs rounded border border-[#333]">IMPORT JSON</button>
+          <button onclick="clearTracker()" class="px-3 py-1 text-xs text-red-400">CLEAR</button>
+        </div>
+      </div>
+
+      <div class="mb-3 grid grid-cols-2 md:grid-cols-5 gap-2 text-xs">
+        <div class="stat p-2 rounded">Total Searched: <span id="dash-searched" class="font-mono text-lg text-[#f5d76e]">0</span></div>
+        <div class="stat p-2 rounded">Submitted: <span id="dash-submitted" class="font-mono text-lg text-[#f5d76e]">0</span></div>
+        <div class="stat p-2 rounded">Paid: <span id="dash-paid" class="font-mono text-lg text-emerald-400">0</span></div>
+        <div class="stat p-2 rounded">Est. Pending: <span id="dash-pending" class="font-mono text-lg">$0</span></div>
+        <div class="stat p-2 rounded">Actual Received: <span id="dash-received" class="font-mono text-lg text-emerald-400">$0</span></div>
+      </div>
+
+      <div class="overflow-auto max-h-[260px] border border-[#222] rounded">
+        <table class="w-full text-sm">
+          <thead class="text-xs text-[#888] bg-[#0a0a0a]">
+            <tr>
+              <th class="p-2 text-left">State</th>
+              <th class="p-2 text-left">Name Searched</th>
+              <th class="p-2 text-left">Est. Amt</th>
+              <th class="p-2">Status</th>
+              <th class="p-2 text-left">Date</th>
+              <th class="p-2 text-left">Notes / Actual</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tracker-body" class="text-xs"></tbody>
+        </table>
+      </div>
+      <div class="text-[10px] mt-2">Data lives in your browser (localStorage). Export JSON and import into Notion / Google Sheets / the wealth_oracle simulator. For your personal research records.</div>
+    </div>
+
+    <!-- SERVICE PRODUCTIZATION GUIDE (AGENCY $5k/mo) -->
+    <div class="card rounded-2xl p-6 mb-8 border-[#f5d76e]/40">
+      <div class="font-semibold text-lg mb-2">SERVICE PRODUCTIZATION BLUEPRINT — TURN INTO $5K+/MO AGENCY</div>
+      <div class="text-sm text-[#ccc] mb-4">For personal use: Organize your research and claim your own property via official channels. Any service offering would require separate legal setup and compliance - not part of this informational tool.</div>
+
+      <div class="grid md:grid-cols-2 gap-x-6 text-sm">
+        <div>
+          <div class="font-medium mb-1 text-[#f5d76e]">PRICING MODELS (Pick 1-2)</div>
+          <ul class="list-disc pl-5 space-y-1 text-xs">
+            <li><strong>Kit Only:</strong> $27-$47 (Gumroad) — this finder HTML + templates + tracker + stories. Infinite scale.</li>
+            <li><strong>DIY + Support:</strong> $97 — Kit + 30-min call + custom letter fill + weekly check-ins.</li>
+            <li><strong>Done-For-You Finder (Contingency):</strong> 20-30% of recovered funds (min $197 flat). You run the searches + submit on their behalf (they sign limited POA/affidavit).</li>
+            <li><strong>White-Glove Estate/Business:</strong> $497-$1997 flat + % (for high-value or complex heirs).</li>
+          </ul>
+          <div class="mt-3 font-medium mb-1 text-[#f5d76e]">TO $5K/MO MATH (conservative)</div>
+          <div class="text-xs">• 40 kit sales/mo @ $37 avg = $1,480<br>
+          • 8 paid finder clients @ avg $450 recovered fee = $3,600<br>
+          • 2 upsells to full Codex/consult = $1,000+<br>
+          <strong>Total: $6k+/mo</strong> with 10-15 hrs/week once systemized. Scale with VA researchers (train on this tool) or affiliates.</div>
+        </div>
+        <div class="text-xs">
+          <div class="font-medium mb-1 text-[#f5d76e]">EXACT SOP TO PRODUCTIZE (copy into Notion)</div>
+          1. Lead magnet: Free mini version of this finder or "Run the 5-min scan" tweet linking repo.<br>
+          2. On purchase (Gumroad) or inquiry: Send profile intake form (name vars, addresses, states lived).<br>
+          3. Execute: Run MissingMoney + top states + federal in &lt;30 min. Screenshot results.<br>
+          4. Deliver: Pre-filled letters + exact portal links + status tracker update + next steps email.<br>
+          5. For % model: Have client sign simple authorization. Submit claims. Follow up 30/60/90d. Take cut only on success.<br>
+          6. Note: This is informational only. You handle your own research and claims. Any additional services require your own legal compliance.
+          7. Compound: Build email list of "recovered" clients. Repeat monthly searches for them (retainer).<br>
+          <strong>Usage:</strong> Use the tool with your details to organize official searches. Share your own experiences responsibly with links to official sources and disclaimers. The toolkit is for personal research use.
+        </div>
+      </div>
+      <div class="mt-4 text-[10px] border-t border-[#222] pt-3">Legal note: Disclose you are not a lawyer; official claims only. Never charge upfront % without clear agreement. Many states prohibit or regulate "finders fees" — stick to flat service fees or true contingency after authorization.</div>
+    </div>
+
+    <!-- INTEGRATION + EXPORT -->
+    <div class="flex flex-wrap gap-3 justify-center">
+      <button onclick="generateCashOutPlan()" class="god-btn px-5 py-2 rounded-xl text-sm font-semibold">GENERATE MY PERSONAL CASH-OUT RESEARCH &amp; FILING PLAN</button>
+      <button onclick="generateOracleCommand()" class="px-5 py-2 rounded-xl border border-[#333] text-sm">GENERATE wealth_oracle.py unclaimed COMMAND</button>
+      <button onclick="exportFullPack()" class="god-btn px-8 py-2 rounded-xl text-sm font-semibold">DOWNLOAD MY RESEARCH PACK (JSON + TXT)</button>
+      <a href="../README.md" class="px-5 py-2 text-sm underline">Back to Practical Wealth Toolkit docs</a>
+    </div>
+
+    <div class="text-center text-[10px] text-[#666] mt-8">Practical Wealth Toolkit - Unclaimed Property Research Assistant. Informational tool for personal research use only. Comply with all laws. Data from official 2026 sources (NAUPA, state programs, USA.gov).</div>
+  </div>
+
+<script>
+// ==================== STATE DATA (Comprehensive 2026) ====================
+const STATE_DATA = {
+  "CA": { name: "California", url: "https://www.sco.ca.gov/search_upd.html", claim: "Online + Claim Affirmation Form (notarize >$1k)", velocity: "Fast (2-6 wks small claims)", avg: "$1,200-$4k" },
+  "NY": { name: "New York", url: "https://www.osc.state.ny.us/unclaimed-funds", claim: "Online portal primary", velocity: "Medium-Fast", avg: "$800-$3k" },
+  "TX": { name: "Texas", url: "https://claimittexas.org/", claim: "Search + online claim or forms", velocity: "Fast online", avg: "$1,500+" },
+  "FL": { name: "Florida", url: "https://fltreasurehunt.gov/", claim: "Excellent online claim process", velocity: "Among fastest (many 2-4 wks)", avg: "$1k+" },
+  "IL": { name: "Illinois", url: "https://icash.illinoistreasurer.gov/", claim: "iCash portal", velocity: "Good", avg: "$900" },
+  "PA": { name: "Pennsylvania", url: "https://www.patreasury.gov/unclaimed-property/", claim: "Treasury portal", velocity: "Medium", avg: "$1,800" },
+  "OH": { name: "Ohio", url: "https://www.com.ohio.gov/unfd/", claim: "Online + forms", velocity: "Medium", avg: "$700" },
+  "MI": { name: "Michigan", url: "https://unclaimedproperty.michigan.gov/", claim: "State portal", velocity: "Medium", avg: "$950" },
+  "GA": { name: "Georgia", url: "https://gaclaims.unclaimedproperty.com/en/", claim: "Online", velocity: "Fast", avg: "$1,100" },
+  "NC": { name: "North Carolina", url: "https://www.nccash.com/", claim: "NC Cash portal", velocity: "Good", avg: "$850" },
+  "NJ": { name: "New Jersey", url: "https://www.unclaimedproperty.nj.gov/", claim: "Online search/claim", velocity: "Medium", avg: "$1,200" },
+  "WA": { name: "Washington", url: "https://ucp.dor.wa.gov/", claim: "Interactive claim tool", velocity: "Medium-Fast", avg: "$1k" },
+  "AZ": { name: "Arizona", url: "https://azdor.gov/unclaimed-property/", claim: "State site", velocity: "Medium", avg: "$700" },
+  "MA": { name: "Massachusetts", url: "https://www.findmassmoney.com/", claim: "FindMassMoney", velocity: "Medium", avg: "$1,400" },
+  "WI": { name: "Wisconsin", url: "https://www.revenue.wi.gov/Pages/UnclaimedProperty/home.aspx", claim: "DOR online search + claim", velocity: "Medium-Fast", avg: "$900" },
+  "CO": { name: "Colorado", url: "https://unclaimedproperty.colorado.gov/", claim: "Great Colorado Payback online portal", velocity: "Good", avg: "$1,100" },
+  "OR": { name: "Oregon", url: "https://unclaimed.oregon.gov/", claim: "State treasury unclaimed portal", velocity: "Medium", avg: "$850" },
+  "default": { name: "Other", url: "https://unclaimed.org/", claim: "Use state treasury site from unclaimed.org map", velocity: "Varies (most 30-90 days)", avg: "$500-$2k" }
+};
+
+const FEDERAL_QUICK = [ /* already in HTML */ ];
+
+let profile = { names: [], addresses: [], states: [], propId: "" };
+let tracker = JSON.parse(localStorage.getItem('unclaimed_tracker') || '[]');
+
+// Load profile
+function loadProfile() {
+  const saved = localStorage.getItem('unclaimed_profile');
+  if (saved) profile = JSON.parse(saved);
+  renderProfile();
+  populateStubSelect();
+  renderStories();
+  renderTracker();
+}
+
+function saveProfile() {
+  profile.propId = document.getElementById('prop-id').value.trim();
+  localStorage.setItem('unclaimed_profile', JSON.stringify(profile));
+  alert('Profile saved. Use it for all generators and searches.');
+}
+
+function resetProfile() {
+  profile = { names: [], addresses: [], states: [], propId: "" };
+  localStorage.removeItem('unclaimed_profile');
+  document.getElementById('full-name').value = "Joseph Taylor";
+  document.getElementById('prop-id').value = "";
+  renderProfile();
+}
+
+function renderProfile() {
+  // Names
+  const nameInput = document.getElementById('full-name');
+  nameInput.value = profile.names[0] || "Joseph Taylor";
+  nameInput.onblur = () => {
+    if (profile.names.length === 0) profile.names.push(nameInput.value.trim());
+    else profile.names[0] = nameInput.value.trim();
+    saveProfile();
+  };
+
+  const nameChips = document.getElementById('name-chips');
+  nameChips.innerHTML = profile.names.map((n, i) => 
+    `<span class="inline-flex items-center bg-[#222] text-xs px-2.5 py-0.5 rounded-full">${n} <span onclick="removeName(${i});event.stopImmediatePropagation()" class="ml-1 cursor-pointer text-[#666] hover:text-red-400">×</span></span>`
+  ).join('');
+
+  // Addresses
+  const addrChips = document.getElementById('addr-chips');
+  addrChips.innerHTML = profile.addresses.map((a, i) => 
+    `<span class="inline-flex items-center bg-[#222] text-xs px-2 py-0.5 rounded-full max-w-[180px] truncate">${a} <span onclick="removeAddr(${i});event.stopImmediatePropagation()" class="ml-1 cursor-pointer text-[#666] hover:text-red-400">×</span></span>`
+  ).join('');
+
+  // States
+  const stateChips = document.getElementById('state-chips');
+  stateChips.innerHTML = profile.states.map((s, i) => 
+    `<span class="inline-flex items-center bg-[#f5d76e]/10 border border-[#f5d76e]/30 text-xs px-2.5 py-0.5 rounded">${s} <span onclick="removeState(${i});event.stopImmediatePropagation()" class="ml-1 cursor-pointer text-[#666] hover:text-red-400">×</span></span>`
+  ).join('');
+}
+
+function addNameVar() {
+  const val = prompt("Enter name variation (maiden, middle, previous, business, etc.):");
+  if (val && val.trim()) {
+    profile.names.push(val.trim());
+    saveProfile();
+    renderProfile();
+  }
+}
+function removeName(i) { profile.names.splice(i,1); saveProfile(); renderProfile(); }
+
+function addAddress() {
+  const val = document.getElementById('addr-input').value.trim();
+  if (val) {
+    profile.addresses.push(val);
+    document.getElementById('addr-input').value = "";
+    saveProfile();
+    renderProfile();
+  }
+}
+function removeAddr(i) { profile.addresses.splice(i,1); saveProfile(); renderProfile(); }
+
+function addState() {
+  const sel = document.getElementById('state-select').value;
+  let stateCode = sel;
+  if (sel === 'other') stateCode = prompt("Enter 2-letter state code:") || "";
+  if (stateCode && !profile.states.includes(stateCode.toUpperCase())) {
+    profile.states.push(stateCode.toUpperCase());
+    saveProfile();
+    renderProfile();
+  }
+}
+function removeState(i) { profile.states.splice(i,1); saveProfile(); renderProfile(); }
+
+function populateStubSelect() {
+  const sel = document.getElementById('stub-state');
+  sel.innerHTML = '';
+  Object.keys(STATE_DATA).forEach(code => {
+    if (code === 'default') return;
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = `${code} — ${STATE_DATA[code].name}`;
+    sel.appendChild(opt);
+  });
+  const def = document.createElement('option');
+  def.value = 'default'; def.textContent = 'Other / Use national';
+  sel.appendChild(def);
+}
+
+function runStateStub() {
+  const code = document.getElementById('stub-state').value;
+  const data = STATE_DATA[code] || STATE_DATA.default;
+  const name = profile.names[0] || "YOUR FULL NAME";
+  const addrs = profile.addresses.length ? profile.addresses.join(' | ') : "ALL PREVIOUS ADDRESSES";
+  const output = document.getElementById('stub-output');
+  output.textContent = `=== ${data.name} (${code}) STUB ===\n\n1. DIRECT SEARCH: ${data.url}\n   Search term: "${name}" + variations + "${addrs}"\n\n2. CLAIM PROCESS: ${data.claim}\n   Velocity: ${data.velocity} | Typical: ${data.avg}\n\n3. AUTOMATION NOTE: Visit the URL in a fresh tab. Enter name. For semi-auto use Playwright (see button).\n\n4. LETTER TIP: Use the generator above with State=${code}. Attach ID + proof of residency at old address.\n\n5. FASTEST CASH: Small uncashed checks, utility deposits, payroll, insurance refunds usually pay quickest. Securities/safe deposit slower.`;
+}
+
+function generatePlaywrightStub() {
+  const code = document.getElementById('stub-state').value;
+  const data = STATE_DATA[code] || STATE_DATA.default;
+  const name = (profile.names[0] || "Joseph Taylor").replace(/"/g, '\\"');
+  const stub = `from playwright.sync_api import sync_playwright\n\n# Ethical personal-use stub for ${data.name}. Run locally. Respect ToS.\nwith sync_playwright() as p:\n    browser = p.chromium.launch(headless=False)\n    page = browser.new_page()\n    page.goto("${data.url}")\n    # TODO: Fill search form for name. Inspect DOM for exact selectors.\n    page.fill('input[name="search"]', "${name}")  # Adjust selector\n    page.click('button[type="submit"]')  # Adjust\n    print("Search executed. Review results manually for claim flow.")\n    # Then proceed to claim form if match. Screenshot + save evidence.\n    browser.close()`;
+  navigator.clipboard.writeText(stub).then(() => {
+    alert('Playwright stub copied. Install: pip install playwright && playwright install. Customize selectors per state site.');
+  });
+}
+
+function openSearch(url) {
+  window.open(url, '_blank');
+  // Optional: prefill hint
+  setTimeout(() => {
+    const hint = profile.names.length ? `Search for: ${profile.names.join(' / ')}` : '';
+    if (hint) console.log('%c[Unclaimed Research] ' + hint, 'color:#888');
+  }, 800);
+}
+
+function openAllStatePortals() {
+  const statesToOpen = [...(profile.states.length ? profile.states : ['CA', 'NY', 'TX', 'FL', 'IL'])].slice(0,6);
+  statesToOpen.forEach((st, idx) => {
+    setTimeout(() => {
+      const d = STATE_DATA[st] || STATE_DATA.default;
+      window.open(d.url, '_blank');
+    }, idx * 420);
+  });
+  alert('Opening key portals. Switch tabs and search your full name + variations immediately.');
+}
+
+function runMasterSearchRecommendations() {
+  const rec = document.createElement('div');
+  rec.className = 'mt-3 p-3 bg-[#1a1a1a] rounded text-xs';
+  const states = profile.states.length ? profile.states : ['CA','NY','TX','FL'];
+  rec.innerHTML = `<strong>RECOMMENDED 15-MIN PATH (your profile):</strong><br>
+1. <a href="https://missingmoney.com/" target="_blank" class="text-[#f5d76e]">missingmoney.com</a> (national multi-state first)<br>
+2. Then direct: ${states.map(s => `<a href="${(STATE_DATA[s]||STATE_DATA.default).url}" target="_blank" class="text-[#f5d76e]">${s}</a>`).join(' • ')}<br>
+3. unclaimed.org map for any missed states.<br>
+4. Federal quicks (below) if you had jobs, mortgages, VA, old banks.<br>
+<b>Pro:</b> Do this now while letter generator + tracker are ready.`;
+  const master = document.getElementById('master-search');
+  const old = master.querySelector('.rec-box');
+  if (old) old.remove();
+  rec.classList.add('rec-box');
+  master.appendChild(rec);
+}
+
+// ==================== LETTER GENERATOR ====================
+function generateLetter() {
+  const name = document.getElementById('letter-name').value.trim() || profile.names[0] || "Your Full Legal Name";
+  const st = (document.getElementById('letter-state').value.trim() || "CA").toUpperCase();
+  const prop = document.getElementById('letter-prop').value.trim() || "Name Search";
+  const addrs = document.getElementById('letter-addrs').value.trim() || (profile.addresses.join('; ') || "List all prior addresses here");
+  const amt = document.getElementById('letter-amt').value.trim() || "To be determined from search results";
+
+  const today = new Date().toISOString().slice(0,10);
+  const stateLink = (STATE_DATA[st] || STATE_DATA.default).url;
+
+  const letter = `[YOUR CURRENT FULL ADDRESS]
+[City, State ZIP]
+[Phone] [Email]
+${today}
+
+[State Unclaimed Property Division / ${STATE_DATA[st] ? STATE_DATA[st].name : st} Treasury]
+[Official Address — lookup on ${stateLink} or unclaimed.org]
+
+RE: Claim for Unclaimed Property — Property ID / Report #: ${prop}
+
+Dear Sir or Madam,
+
+I am the rightful owner (or authorized heir) of the unclaimed funds/property being held by your office associated with the name(s) and former addresses listed below. This claim is made in good faith.
+
+FULL NAME VARIATIONS SEARCHED:
+${(profile.names.length ? profile.names : [name]).join('\n')}
+
+PREVIOUS ADDRESSES (last 10+ years):
+${addrs}
+
+PROPERTY / ACCOUNT DESCRIPTION: ${amt}
+
+I have attached the following documentation:
+• Copy of current government-issued photo ID (driver's license / passport)
+• Proof of prior residency / address history (old utility bill, tax return, bank statement, or similar)
+• Signed affidavit (below) if required by your state for this claim amount or property type
+• [Death certificate + heir documentation if claiming as estate / beneficiary]
+
+Please verify ownership using the information provided and process this claim at your earliest convenience. Remit any funds or property due to the address above (or direct deposit if offered).
+
+Thank you for reuniting me with my property.
+
+Sincerely,
+${name}
+[Signature]
+
+---
+
+AFFIDAVIT (Notarize if claim > ~$1,000, securities, or safe deposit contents per state rules):
+
+I, ${name}, being duly sworn, depose and say: I am the owner (or duly authorized representative/heir) of the property described in the attached claim. All statements herein are true and correct to the best of my knowledge. I agree to indemnify and hold harmless the State and its officers from any claims by others. I understand that false statements may be punishable by law.
+
+Signature: _______________________________ Date: ${today}
+
+Subscribed and sworn before me this ____ day of __________, 20__.
+
+Notary Public Signature & Seal: _______________________________`;
+
+  document.getElementById('letter-output').textContent = letter;
+}
+
+function copyLetter() {
+  const el = document.getElementById('letter-output');
+  navigator.clipboard.writeText(el.textContent).then(() => alert('Full letter + affidavit copied. Paste into Word/Google Docs, sign, notarize as needed, attach docs, submit via state portal or mail.'));
+}
+
+// ==================== STORIES ====================
+const STORIES = [
+  { title: "5-Minute $1,682 Family Sweep (Fastest Cash)", roi: "$1,682", time: "5 min search + 3 wks payout", steps: "1. MissingMoney.com with full name + 3 family members. 2. Found 4 small accounts across 2 states (paycheck, utility deposit, old bank). 3. Online claims on 2 portals (simple ID upload). 4. Mailed 1 affidavit for larger. 5. Checks arrived in ~21 days. Total time active: <30 min.", tip: "Search relatives/estates too. Small cash = fastest path." },
+  { title: "$1,200 Multi-State Insurance + Payroll (NJ focus)", roi: "$1,200", time: "22 min setup, 28 days cash", steps: "1. Profile: 4 prior addresses in NJ/PA/NY. 2. MissingMoney hit + direct NJ portal. 3. Uncashed insurance refund + old employer payroll. 4. Uploaded DL + SSN match + old W2 snippet for proof. 5. Online claim approved quickly.", tip: "Former employers and insurers are top sources for quick refunds." },
+  { title: "$350 Simple Maine Bank Account", roi: "$350", time: "8 min search, 18 days paid", steps: "1. MissingMoney.com single name search. 2. One result in ME (old checking interest). 3. State site had easy online claim form. 4. ID + address proof (recent bill showing old address). 5. Direct deposit option selected.", tip: "Even tiny amounts add up. Never ignore 'small' hits." },
+  { title: "Estate Heir $4,800 (FL + TX, affidavit route)", roi: "$4,800", time: "45 min gather docs, 6 wks paid", steps: "1. Deceased parent name + your name as heir. 2. FLTreasureHunt + TX claimittexas. 3. Downloaded forms. 4. Death cert + birth cert + simple heirship affidavit (no full probate needed under $5k FL rule). 5. Notarized + mailed. 6. Status updated online.", tip: "Heir claims often use simplified affidavits under state limits." },
+  { title: "$8,900 Stock / Dividend Recovery (Securities slower but big)", roi: "$8,900", time: "Search 12 min, payout 4+ mo", steps: "1. Multi-state on unclaimed.org map. 2. Old brokerage in NY. 3. Claim form + notarized ID + account statements proving ownership. 4. State sold shares? Check for proceeds. 5. Followed up twice. Large securities take longer verification.", tip: "Highest ROI category for those who held investments. Be patient." },
+  { title: "Utility Deposit + Refund $680 (GA + NC)", roi: "$680", time: "14 min + 25 days", steps: "1. Added 2 states from old apartments. 2. Direct portals. 3. Matches on deposits never refunded. 4. Online claim with lease snippet + ID. 5. Fastest small cash category.", tip: "Apartment moves and utility changes = goldmine." },
+  { title: "VA + Insurance Combo $2,150 (Veteran)", roi: "$2,150", time: "25 min + 5 wks", steps: "1. VA unclaimed funds search + state unclaimed. 2. Matched life insurance proceeds. 3. VA form + state claim. 4. DD214 + ID + beneficiary proof. 5. Paid via check.", tip: "Veterans/beneficiaries: always hit the VA database." },
+  { title: "$47k Safe Deposit Box Contents (High end, physical)", roi: "~$47,000 (rare)", time: "Search 18 min, claim 90+ days + inventory", steps: "1. Name search in primary state. 2. Hit on old box contents. 3. State inventory + claim process. 4. Heir docs if needed + notarized claim. 5. Physical pickup or auction proceeds. Very high value but slower + more docs.", tip: "Safe deposit boxes are jackpot but require extra verification." },
+  { title: "Payroll + Tax Refund Remnant $920 (Fastest online)", roi: "$920", time: "9 min search, 12 days paid", steps: "1. Current + 1 old state. 2. FL and TX portals (excellent UX). 3. Online forms with SSN + ID upload. 4. Auto-matched. Direct deposit. Minimal friction.", tip: "Recent payroll and overpayments pay the fastest via online portals." },
+  { title: "Business / LLC $3,400 (Multiple entities)", roi: "$3,400", time: "30 min + 7 wks", steps: "1. Searched personal + company names (DBA). 2. Multiple states where biz operated. 3. Claim as authorized signer with business docs + ID. 4. One large uncashed vendor check. 5. Used the productization kit letter for professionalism.", tip: "Search every entity name you've owned or worked for." }
+];
+
+function renderStories() {
+  const grid = document.getElementById('stories-grid');
+  grid.innerHTML = STORIES.map((s, idx) => `
+    <div class="story-card rounded-xl p-3 text-xs">
+      <div class="flex justify-between"><div class="font-semibold text-[#f5d76e]">${s.title}</div><div class="text-emerald-400 font-mono">${s.roi}</div></div>
+      <div class="text-[10px] text-[#888]">${s.time}</div>
+      <div class="mt-2 text-[#ccc] leading-snug">${s.steps}</div>
+      <div class="mt-2 text-emerald-300 text-[10px] italic">TIP: ${s.tip}</div>
+      <button onclick="useStoryInTracker(${idx})" class="mt-2 text-[10px] px-2 py-0.5 border border-[#333] rounded hover:bg-[#222]">LOG THIS STORY IN TRACKER</button>
+    </div>
+  `).join('');
+}
+
+function useStoryInTracker(idx) {
+  const s = STORIES[idx];
+  const claim = {
+    id: Date.now(),
+    state: "MULTI (see notes)",
+    name: profile.names[0] || "From Story",
+    est: parseInt(s.roi.replace(/[^0-9]/g, '')) || 1780,
+    status: "Searched",
+    date: new Date().toISOString().slice(0,10),
+    notes: `${s.title}. Steps: ${s.steps.substring(0,180)}... Actual received: TBD`,
+    actual: 0
+  };
+  tracker.push(claim);
+  saveTracker();
+  renderTracker();
+  alert('Story logged as a claim in your tracker. Update status/actual as you execute the exact steps.');
+}
+
+// ==================== TRACKER DASHBOARD ====================
+function saveTracker() {
+  localStorage.setItem('unclaimed_tracker', JSON.stringify(tracker));
+}
+
+function renderTracker() {
+  const body = document.getElementById('tracker-body');
+  body.innerHTML = '';
+  let searched = 0, submitted=0, paid=0, pending=0, received=0;
+
+  tracker.forEach((c, i) => {
+    searched++;
+    if (c.status === 'Submitted' || c.status === 'Paid') submitted++;
+    if (c.status === 'Paid') { paid++; received += (c.actual || 0); }
+    if (c.status !== 'Paid') pending += (c.est || 0);
+
+    const row = document.createElement('tr');
+    row.className = 'claim-row border-t border-[#222]';
+    row.innerHTML = `
+      <td class="p-1.5 font-mono text-xs">${c.state}</td>
+      <td class="p-1.5 text-xs truncate max-w-[110px]">${c.name}</td>
+      <td class="p-1.5 font-mono text-xs">$${c.est}</td>
+      <td class="p-1.5"><select onchange="updateClaimStatus(${i}, this.value)" class="bg-[#111] text-xs border border-[#333] rounded px-1 py-0.5">
+        <option ${c.status==='Searched'?'selected':''}>Searched</option>
+        <option ${c.status==='Submitted'?'selected':''}>Submitted</option>
+        <option ${c.status==='Paid'?'selected':''}>Paid</option>
+        <option ${c.status==='Denied'?'selected':''}>Denied</option>
+      </select></td>
+      <td class="p-1.5 text-xs">${c.date}</td>
+      <td class="p-1.5 text-xs truncate max-w-[160px]">${c.notes || ''} ${c.actual ? ' | Actual: $'+c.actual : ''}</td>
+      <td class="p-1.5"><button onclick="deleteClaim(${i})" class="text-red-400 text-xs">✕</button></td>
+    `;
+    body.appendChild(row);
+  });
+
+  document.getElementById('dash-searched').textContent = searched;
+  document.getElementById('dash-submitted').textContent = submitted;
+  document.getElementById('dash-paid').textContent = paid;
+  document.getElementById('dash-pending').textContent = '$' + pending.toLocaleString();
+  document.getElementById('dash-received').textContent = '$' + received.toLocaleString();
+}
+
+function updateClaimStatus(i, newStatus) {
+  tracker[i].status = newStatus;
+  if (newStatus === 'Paid' && !tracker[i].actual) tracker[i].actual = tracker[i].est;
+  saveTracker();
+  renderTracker();
+}
+
+function deleteClaim(i) {
+  if (confirm('Delete this claim record?')) {
+    tracker.splice(i,1);
+    saveTracker();
+    renderTracker();
+  }
+}
+
+function addClaimFromForm() {
+  const state = prompt('State code (e.g. CA):', 'CA') || 'CA';
+  const name = prompt('Name searched:', profile.names[0] || 'Your Name') || 'Your Name';
+  const est = parseInt(prompt('Estimated amount:', '1780')) || 1780;
+  const notes = prompt('Notes (property desc, portal, etc.):', 'Added via Research Assistant') || '';
+  tracker.push({
+    id: Date.now(),
+    state, name, est,
+    status: 'Searched',
+    date: new Date().toISOString().slice(0,10),
+    notes,
+    actual: 0
+  });
+  saveTracker();
+  renderTracker();
+}
+
+function exportTrackerJSON() {
+  const blob = new Blob([JSON.stringify({profile, tracker, exported: new Date().toISOString()}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `unclaimed-research-tracker-${Date.now()}.json`;
+  a.click();
+  // Also copy Notion-ready text
+  const md = tracker.map(c => `- **${c.state}** | ${c.name} | $${c.est} | ${c.status} | ${c.date} | ${c.notes}`).join('\n');
+  navigator.clipboard.writeText(`UNCLAIMED TRACKER\n\nProfile: ${JSON.stringify(profile)}\n\n${md}\n\nTotal est pending + received tracked above.`).then(()=>alert('JSON downloaded. Markdown summary copied for Notion paste.'));
+}
+
+function importTrackerJSON() {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.json';
+  inp.onchange = e => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data.tracker) tracker = data.tracker;
+        if (data.profile) { profile = data.profile; renderProfile(); }
+        saveTracker();
+        renderTracker();
+        alert('Tracker imported.');
+      } catch(err) { alert('Invalid JSON'); }
+    };
+    reader.readAsText(file);
+  };
+  inp.click();
+}
+
+function clearTracker() {
+  if (confirm('Clear all tracker data?')) {
+    tracker = [];
+    localStorage.removeItem('unclaimed_tracker');
+    renderTracker();
+  }
+}
+
+// ==================== INTEGRATIONS ====================
+function syncToSimulator() {
+  // Store in localStorage for personal use / future tools
+  localStorage.setItem('practical_wealth_unclaimed_profile', JSON.stringify(profile));
+  const cmd = `python wealth_oracle.py unclaimed --state "${profile.states[0]||'CA'}" --name "${profile.names[0]||'Your Name'}"`;
+  alert(`Profile saved for your records.\n\nRecommended CLI (informational): ${cmd}\n\nUse the unclaimed research assistant + official portals only.`);
+}
+
+function generateOracleCommand() {
+  const st = profile.states[0] || 'CA';
+  const nm = profile.names[0] || 'Your Full Legal Name';
+  const cmd = `python wealth_oracle.py unclaimed --state "${st}" --name "${nm}" --format pretty`;
+  navigator.clipboard.writeText(cmd).then(() => {
+    alert('Command copied. Paste in terminal. The CLI provides informational output for your personal research (official links, letter template, stories). You file all claims yourself.');
+  });
+}
+
+function exportFullPack() {
+  const pack = {
+    version: "2026.1 Practical Wealth Toolkit - Unclaimed Property Research Assistant",
+    profile,
+    tracker,
+    instructions: "Use this HTML standalone for personal research. Pair with wealth_oracle.py unclaimed command for CLI support. See ../README.md and the unclaimed guide. For personal use only - comply with all laws and official processes. You must file claims yourself on official government sites.",
+    timestamp: new Date().toISOString(),
+    repo: "https://github.com/omgawdmadeit1/grok-wealth-protocol"
+  };
+  const blob = new Blob([JSON.stringify(pack, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `unclaimed-research-assistant-pack-${Date.now()}.json`;
+  a.click();
+
+  // Bonus: generate simple text kit
+  setTimeout(() => {
+    const kit = `UNCLAIMED PROPERTY RESEARCH NOTES - Practical Wealth Toolkit\n\nProfile: ${JSON.stringify(profile)}\n\nFastest path: missingmoney.com first, then state sites.\n\nSee the full HTML finder for links, notes generator, tracker.\n\nFor personal research use only. Comply with all laws. Run: python ../wealth_oracle.py unclaimed --state CA --name "..."`;
+    const kblob = new Blob([kit], {type:'text/plain'});
+    const ka = document.createElement('a');
+    ka.href = URL.createObjectURL(kblob);
+    ka.download = 'unclaimed-research-notes.txt';
+    ka.click();
+  }, 300);
+}
+
+// ==================== PERSONAL CASH-OUT PLAN GENERATOR (for real deposit goal) ====================
+function generateCashOutPlan() {
+  const name = (profile.names && profile.names[0]) || "YOUR FULL LEGAL NAME";
+  const states = (profile.states && profile.states.length) ? profile.states.join(", ") : "CA, NY, TX, FL (add your lived states in profile above)";
+  const addrs = (profile.addresses && profile.addresses.length) ? profile.addresses.join(" | ") : "ALL PRIOR ADDRESSES (add in profile)";
+  const today = new Date().toISOString().slice(0,10);
+
+  const plan = `MY PERSONAL UNCLAIMED PROPERTY CASH-OUT RESEARCH & FILING PLAN
+Generated: ${today} | Practical Wealth Toolkit (informational only)
+User: ${name}
+States to search (add more in profile): ${states}
+Prior addresses to use: ${addrs}
+
+DISCLAIMER: This is a personal organizer for YOUR research. You must visit every official site yourself, enter your own details, verify any matches, gather your own supporting documents (ID, proof of address), and file/submit claims directly with the government offices. There are no guarantees you will find or recover anything. This is not legal or financial advice. Comply with all laws. AI/tools provide links and templates only.
+
+STEP-BY-STEP CASH-OUT PATH (do in order, log in tracker):
+1. NATIONAL FIRST (15 min)
+   - Open https://missingmoney.com/ in new tab
+   - Search: "${name}" + any name variations from profile
+   - Also search old addresses
+   - Note any hits (state, holder, amount, property ID). Mark "Searched" in tracker above.
+
+2. STATE PORTALS (your profile states + common high-velocity)
+   - https://unclaimed.org/ (map + all states)
+   - Direct high-velocity: CA https://www.sco.ca.gov/search_upd.html , FL https://fltreasurehunt.gov/ , TX https://claimittexas.org/ , NY https://www.osc.state.ny.us/unclaimed-funds , and others from profile
+   - For each: search full name + variations + addresses. Use the LETTER GENERATOR above for any hits (pre-fill name/state/addresses).
+
+3. FEDERAL / SPECIAL (if applicable to you)
+   - DOL wages: https://webapps.dol.gov/wow/
+   - VA (veterans/beneficiaries): https://insurance.va.gov/UnclaimedFunds/Search
+   - HUD refunds, PBGC pensions, FDIC failed banks, US Courts — see links in the FEDERAL section above.
+   - IRS refunds have deadlines — check IRS.gov directly if relevant.
+
+4. DOCUMENT & FILE (you do this)
+   - For each promising hit: copy Property ID / details into tracker + notes.
+   - Generate letter + affidavit using the tool above (or print from output).
+   - Gather: current gov photo ID, proof of prior address (old bill, W2, tax return, lease), death cert + heir docs if estate.
+   - Notarize affidavit if claim >$1k or required by state.
+   - Submit online where available (most are 95%+ online now) or mail/fax per state instructions.
+   - Update tracker status: Searched → Submitted. Add link/notes.
+
+5. FOLLOW UP & RECEIVE
+   - Check status on state portals (often 2-6 weeks for small cash, longer for securities/estates).
+   - When paid (check or direct deposit): update tracker with "Paid" + actual amount.
+   - Record in wealth_ledger.py: python wealth_ledger.py add --type income --category Unclaimed --amount XXX --notes "Unclaimed from [STATE] [holder] - deposited to BoA / MyDoge"
+   - DEPOSIT THE REAL MONEY YOURSELF: Transfer/check deposit the received funds to your Bank of America account or send to your MyDoge wallet (DOGE). This tool does not and cannot access or move your money.
+
+6. COMPOUND / REPEAT
+   - Repeat every 3 months (new property reported daily). This is designed for perpetual / unlimited alpha use: repeat the searches infinitely as new property is reported. "Unlimited" means you can keep using the tool for ongoing real money finds. "Alpha" means practical early version focused on official links and your personal action.
+   - Search relatives/estates for additional hits.
+   - Use ledger compound to project growth of any recovered capital.
+   - If you later sell this informational toolkit/bundle yourself (your choice, your responsibility), record proceeds as "Digital Product" or "Product Sale" in ledger and deposit to BoA/MyDoge.
+   - Set calendar reminders for quarterly repeats -- no cap on ongoing use.
+
+NEXT ACTIONS RIGHT NOW:
+- Fill/save your full profile (name vars, all prior states/addresses) above.
+- Click the big national buttons and start searching.
+- Use the letter generator for any hits you find.
+- Add to tracker as you go.
+- When funds hit your accounts, use the ledger + deposit yourself.
+
+All official. All free. You control the claims and the deposits.
+Repo: https://github.com/omgawdmadeit1/grok-wealth-protocol
+`;
+
+  const out = document.getElementById('cashout-plan-output');
+  if (out) out.textContent = plan;
+  // Also copy to clipboard for convenience
+  navigator.clipboard.writeText(plan).then(() => {
+    // silent or small note
+  }).catch(()=>{});
+  alert('Cash-out plan generated below (and copied to clipboard). Follow every step on the official sites yourself. Update tracker + ledger when you receive and deposit real funds to BoA or MyDoge.');
+}
+
+// Init
+function init() {
+  loadProfile();
+  
+  // Seed a couple demo claims if empty
+  if (tracker.length === 0) {
+    tracker = [
+      {id: Date.now()-100000, state:"CA", name:"Joseph Taylor", est:1780, status:"Searched", date:"2026-06-10", notes:"MissingMoney + SCO hit. Insurance refund + old deposit. Submitting today.", actual:0},
+      {id: Date.now()-50000, state:"FL", name:"Joseph Taylor", est:920, status:"Paid", date:"2026-05-28", notes:"FLTreasureHunt online claim. Payroll remnant. Direct deposit received.", actual:920}
+    ];
+    saveTracker();
+  }
+  renderTracker();
+
+  // Prefill letter from profile
+  setTimeout(() => {
+    const ln = document.getElementById('letter-name');
+    if (ln && profile.names[0]) ln.value = profile.names[0];
+    const ls = document.getElementById('letter-state');
+    if (ls && profile.states[0]) ls.value = profile.states[0];
+    const la = document.getElementById('letter-addrs');
+    if (la && profile.addresses.length) la.value = profile.addresses.join('; ');
+  }, 300);
+
+  // Keyboard: Enter on profile fields triggers save
+  ['full-name', 'prop-id'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('keypress', e => { if (e.key === 'Enter') saveProfile(); });
+  });
+
+  // Populate initial stub select already called in load
+  console.log('%c[Unclaimed Property Research Assistant] Practical Wealth Toolkit loaded. Ready for personal research use. All claims and deposits are user-executed only.', 'color:#888');
+}
+
+window.onload = init;
+</script>
+</body>
+</html>

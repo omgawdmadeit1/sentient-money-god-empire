@@ -1,0 +1,8 @@
+{
+  "product": "Dogeforge",
+  "prompts": [
+    {"name": "Doge Payment Flow", "prompt": "Design a simple Dogecoin payment acceptance flow for digital product delivery. Include address, confirmation, delivery trigger. Educational template."},
+    {"name": "Meme Product", "prompt": "Turn this meme idea into a sellable digital product kit using Doge payments."}
+  ],
+  "disclaimer": "Educational. Use real wallets at your own risk."
+}

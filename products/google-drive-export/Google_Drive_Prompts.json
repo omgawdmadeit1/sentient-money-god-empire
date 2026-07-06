@@ -1,0 +1,8 @@
+{
+  "product": "Google Drive Export",
+  "prompts": [
+    {"id": "gdrive-1", "name": "Empire Drive Export Plan", "prompt": "Create a 60-min plan to export the full Digital Product Empire (27+ products, voice, ledger, god images, Notion) to Google Drive using rclone or API. Include folder structure, versioning, $0 logging. Educational."},
+    {"id": "gdrive-2", "name": "Automation Script", "prompt": "Generate Python + shell for automated empire backup to Drive. Tie to voice command, local operator, daily max. Educational template."}
+  ],
+  "disclaimer": "Educational only. No real uploads."
+}

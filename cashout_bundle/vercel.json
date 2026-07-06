@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "wealth_god_simulator.html", "use": "@vercel/static" },
+    { "src": "protocol.html", "use": "@vercel/static" },
+    { "src": "INSTRUCTIONS.html", "use": "@vercel/static" },
+    { "src": "sales/**", "use": "@vercel/static" },
+    { "src": "assets/**", "use": "@vercel/static" },
+    { "src": "products/**", "use": "@vercel/static" },
+    { "src": "launch/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/simulator", "dest": "/wealth_god_simulator.html" },
+    { "src": "/codex", "dest": "/sales/codex-sales.html" },
+    { "src": "/instructions", "dest": "/INSTRUCTIONS.html" },
+    { "src": "/protocol", "dest": "/index.html" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}

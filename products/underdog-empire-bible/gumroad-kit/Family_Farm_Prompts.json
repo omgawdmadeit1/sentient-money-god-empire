@@ -1,0 +1,25 @@
+{
+  "product": "Family Farm Lessons Business Manual",
+  "version": "1.0",
+  "disclaimer": "Educational examples only. Customize for personal use. No advice. Full disclaimers in manual MD.",
+  "prompts": [
+    {
+      "id": 1,
+      "category": "Budget",
+      "title": "Monthly Farm Budget",
+      "prompt": "Create a simple monthly budget template for a family farm in [LOCATION like Cleveland GA] focusing on [CATEGORY e.g. livestock]. Include example numbers and tie to empire ledger for tracking. Educational only."
+    },
+    {
+      "id": 2,
+      "category": "Marketing",
+      "title": "Farm Story Hooks",
+      "prompt": "My short true family farm story [PASTE REAL ANECDOTE about a challenge or win]. Turn into 5 platform hooks for selling our [PRODUCT], using empire content tools. First-person, educational."
+    },
+    {
+      "id": 3,
+      "category": "Resilience",
+      "title": "Lunar Farm Reflection",
+      "prompt": "Generate a 7-day resilience plan for family farm ops during [PHASE], including budget tips for rural GA. Use empire resilience kit as base."
+    }
+  ]
+}

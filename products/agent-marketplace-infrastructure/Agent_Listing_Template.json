@@ -1,0 +1,8 @@
+{
+  "marketplace": "Agent Marketplace Infrastructure",
+  "listings": [
+    {"name": "Research Orchestrator", "price": 47, "desc": "Multi-agent research system", "tags": ["orchestration", "research"]},
+    {"name": "Doge Payment Agent", "price": 19, "desc": "Crypto payment handler template", "tags": ["dogeforge", "crypto"]}
+  ],
+  "disclaimer": "Educational templates. All sales final. See full empire disclaimers."
+}

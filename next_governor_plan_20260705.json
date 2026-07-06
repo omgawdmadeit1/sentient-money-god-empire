@@ -1,0 +1,16 @@
+Governor plan generated at 2026-07-04T14:28:03.321395
+{
+  "title": "NEXT 24H GOVERNOR PLAN 2026-07-05",
+  "focus": [
+    "unclaimed cash",
+    "bundle launches",
+    "family farm grants"
+  ],
+  "commands": [
+    "unclaimed searches",
+    "package + X",
+    "ledger sync",
+    "empire update"
+  ],
+  "est": "Unclaimed + $97+ sales"
+}

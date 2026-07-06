@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Grok Voice Empire Command v1 • Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{font-family:Inter,system-ui,sans-serif}</style>
+</head>
+<body class="bg-[#0a0a0a] text-white p-6">
+<div class="max-w-3xl mx-auto">
+  <h1 class="text-3xl font-bold mb-2">Grok Voice Empire Command Full Build (Neuralink v2)</h1>
+  <p class="text-[#888] mb-6">FULL BUILD + KEEP GOING simulated voice/neural control. Type: "grok voice empire command full build", "keep going", "continuous daily max", "story brand content engine". GO + KEEP GOING mode. Integrates master dashboard (156 tx), protections v3, week auto. Educational only.</p>
+
+  <div class="bg-[#111] border border-[#333] rounded-2xl p-4 mb-4">
+    <div class="font-semibold mb-2">Live Empire Status</div>
+    <pre id="status" class="text-xs bg-black p-2 rounded overflow-auto">$123 net | 21 tx | All tools live</pre>
+  </div>
+
+  <div class="flex gap-2 mb-4">
+    <input id="input" class="flex-1 bg-[#111] border border-[#333] rounded-xl px-4 py-2 text-sm" placeholder="Type command e.g. show status or run marketer for bundle">
+    <button onclick="sendCommand()" class="px-6 py-2 bg-white text-black rounded-xl font-medium">Send (Voice)</button>
+  </div>
+
+  <div class="bg-[#111] border border-[#333] rounded-2xl p-4 h-64 overflow-auto text-sm" id="output">
+    <div class="text-[#888]">Empire Voice ready. Try: "show status", "run marketer for solar", "add ledger 29 for cleveland ga"</div>
+  </div>
+
+  <div class="mt-4 text-xs text-[#666]">
+    This is an educational simulation. Real execution happens in your terminal with the .py script.<br>
+    Full disclaimers apply — organizational template only.
+  </div>
+</div>
+
+<script>
+function append(text) {
+  const out = document.getElementById('output');
+  out.innerHTML += `<div class="mt-1">${text}</div>`;
+  out.scrollTop = out.scrollHeight;
+}
+
+function sendCommand() {
+  const inp = document.getElementById('input');
+  const cmd = inp.value.trim();
+  if (!cmd) return;
+  append(`<span class="text-[#f5d76e]">> ${cmd}</span>`);
+  inp.value = '';
+
+  const lower = cmd.toLowerCase();
+  let response = "Command received. Run the real .py script for full effect.";
+
+  if (lower.includes('status') || lower.includes('summary')) {
+    response = "Empire Status: $123 net | 21 tx | Cleveland GA budget focus active. Daily max committed.";
+  } else if (lower.includes('marketer') || lower.includes('launch')) {
+    response = "Launching marketer... (in real script: generates X post + deploys)";
+  } else if (lower.includes('add') && lower.includes('ledger')) {
+    response = "Ledger entry added via voice command v1.";
+  } else if (lower.includes('help')) {
+    response = "Commands: show status, run marketer for [product], add ledger, daily max, commit.";
+  }
+
+  setTimeout(() => append(response), 300);
+}
+
+document.getElementById('input').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') sendCommand();
+});
+</script>
+</body>
+</html>

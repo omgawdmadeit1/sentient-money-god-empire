@@ -1,0 +1,29 @@
+date,type,category,amount,notes,source
+2026-07-04,income,Wife Support Income,1200.0,LEGACY 4H: Passive Gumroad + royalties for living expenses.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WA - 7856 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WV - 7856 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WI - 7863 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WY - 7851 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Completed full unclaimed all-states cycle - I executed.,manual
+2026-07-04,income,Research,0.0,"AUTO-SUPERVISOR: Parallel agent executed: Unclaimed Oracle (all states) - done
+[ND] done
+[OH] done
+[OK] done
+[OR] done
+[PA] done
+[RI] done
+[SC] done
+[SD] done
+[TN] done
+[TX]  - I executed. 2026-07-04 15:00:49.910566",manual
+2026-07-04,income,Research,0.0,AUTO-SUPERVISOR: Extra unclaimed exploration (CA example) - I executed. 2026-07-04 15:00:49.972504,manual
+2026-07-04,income,Research,0.0,AUTO-SUPERVISOR: Periodic full ledger + empire sync - I executed. 2026-07-04 15:00:51.876801,manual
+2026-07-04,income,Research,0.0,AUTO-SUPERVISOR: Supervisor cycle 51 started. 212min left. - I executed. 2026-07-04 15:00:51.932620,manual
+2026-07-04,income,MyDoge Deposit,103.0,AUTO-AGENT: DogeForge royalty loop from digital product sales - cycle - I executed.,manual
+2026-07-04,income,Research,0.0,AUTO-AGENT: Family farm reviewed and grant drafted/updated - I executed.,manual
+2026-07-04,income,Digital Product,146.0,AUTO-AGENT: Packaged new bundle for launch - I executed.,manual
+2026-07-04,income,MyDoge Deposit,0.0,AUTO-AGENT: DogeForge treasury report forged and synced - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for AL - 7863 chars output - I executed.,manual
+2026-07-04,income,Research,0.0,"AUTO-SUPERVISOR: Parallel agent executed: Family Farm Manual + Grant Drafting - grant drafted/updated - I executed.
+FARM GRANT AGENT ACTIVATED
+Reviewed: # Family Farm Grant Update  - I executed. 2026-07-04 15:00:52.012444",manual

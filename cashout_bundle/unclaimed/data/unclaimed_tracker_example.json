@@ -1,0 +1,64 @@
+{
+  "version": "2026.1 Unclaimed Supreme God Protocol",
+  "profile": {
+    "names": ["Joseph Taylor", "Joe Taylor", "Joseph A Taylor", "Taylor Joseph (prior business)"],
+    "addresses": [
+      "123 Oak Avenue, Los Angeles, CA 90001",
+      "456 Elm Street #2B, San Francisco, CA 94102",
+      "789 Pine Rd, Austin, TX 78701"
+    ],
+    "states": ["CA", "TX", "NY", "FL"],
+    "propId": ""
+  },
+  "tracker": [
+    {
+      "id": 1718123456000,
+      "state": "CA",
+      "name": "Joseph Taylor",
+      "est": 1780,
+      "status": "Paid",
+      "date": "2026-05-15",
+      "notes": "MissingMoney + SCO. Old employer payroll check + utility deposit. Online claim with DL + old utility bill. Direct deposit. Actual received: 1924. Proof screenshot in drive.",
+      "actual": 1924
+    },
+    {
+      "id": 1718234567000,
+      "state": "FL",
+      "name": "Joseph Taylor",
+      "est": 920,
+      "status": "Paid",
+      "date": "2026-05-28",
+      "notes": "FLTreasureHunt portal. Insurance premium refund. SSN match + ID upload. Fastest online process. Actual: 920.",
+      "actual": 920
+    },
+    {
+      "id": 1718345678000,
+      "state": "NY",
+      "name": "Joe Taylor",
+      "est": 2450,
+      "status": "Submitted",
+      "date": "2026-06-10",
+      "notes": "OSC NY unclaimed. Old brokerage dividend + bank account interest. Notarized claim + prior address proof (old tax return). Awaiting verification. Est payout 45-90 days.",
+      "actual": 0
+    },
+    {
+      "id": 1718456789000,
+      "state": "MULTI",
+      "name": "Family estate (mother)",
+      "est": 6800,
+      "status": "Searched",
+      "date": "2026-06-14",
+      "notes": "MissingMoney hits in 3 states for deceased mother. Death cert + heirship affidavits prepared via letter generator. Using simplified FL rules (<$5k no probate). Next: Submit all.",
+      "actual": 0
+    }
+  ],
+  "totals": {
+    "searched": 4,
+    "submitted": 1,
+    "paid": 2,
+    "est_pending": 9250,
+    "actual_received": 2844
+  },
+  "exported": "2026-06-16T12:00:00Z",
+  "notes": "Use this as seed. Import into unclaimed_god_finder.html or Notion DB. Sync with wealth_oracle.py outputs."
+}

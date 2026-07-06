@@ -1,0 +1,1 @@
+PLACE THE 8 GOD IMAGES (1.jpg - 8.jpg) INTO launch/god_images/ BEFORE RUNNING FOR FULL PACKAGES

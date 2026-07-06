@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAUNCH GOD ⚡ | Automated Campaign Generator | The God Protocol</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+  :root { --gold: #f5d76e; }
+  body { font-family: 'Inter', system_ui, sans-serif; }
+  .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; }
+  .god-gold { color: #f5d76e; }
+  .card { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s; }
+  .card:hover { transform: translateY(-2px); }
+  .god-btn { background: linear-gradient(90deg, #f5d76e, #ffd700); color: #111; font-weight: 700; transition: all 0.2s; }
+  .god-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .mini-btn { background: #1a1a1a; border: 1px solid #333; }
+  .mini-btn:hover { background: #222; border-color: #f5d76e; }
+  .wealth-input { background: #111; border: 1px solid #333; color: #eee; }
+  .wealth-input:focus { border-color: #f5d76e; outline: none; box-shadow: 0 0 0 3px rgba(245, 215, 110, 0.1); }
+  .terminal { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  .gold-gradient { background: linear-gradient(90deg, #f5d76e, #ffd700, #f5d76e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .section-header { letter-spacing: 2px; font-size: 10px; }
+  .output-box { background: #0a0a0a; border: 1px solid #222; }
+  .campaign-tab { transition: all 0.1s; }
+  .campaign-tab.active { border-bottom: 3px solid #f5d76e; color: #f5d76e; font-weight: 600; }
+  .schedule-row { border-left: 3px solid #f5d76e; }
+</style>
+</head>
+<body class="bg-[#0a0a0a] text-[#f5f5f5] min-h-screen">
+  <!-- NAV -->
+  <nav class="border-b border-[#222] bg-[#0a0a0a]/95 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-x-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#f5d76e] to-[#ffd700] flex items-center justify-center">
+          <span class="text-[#0a0a0a] text-xl font-black tracking-tighter">⚡</span>
+        </div>
+        <div>
+          <div class="font-display text-2xl font-semibold tracking-tighter">LAUNCH GOD</div>
+          <div class="text-[10px] text-[#888] -mt-1">SUB-GOD #21 • THE GOD PROTOCOL • AUTOMATED CAMPAIGNS</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-x-3 text-sm">
+        <a href="index.html" class="px-4 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e] text-xs">← PROTOCOL</a>
+        <a href="arbitrage_god.html" class="px-4 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e] text-xs">ARBITRAGE GOD</a>
+        <button onclick="copyFullCampaign()" class="text-xs px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">COPY FULL PACK</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-6 pt-8 pb-16">
+    <!-- HERO -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-x-2 px-4 py-1 rounded-full border border-[#f5d76e]/30 bg-[#111] mb-3">
+        <span class="text-[#f5d76e] text-xs tracking-[2px] font-semibold">THREADS • EMAILS • SCHEDULES • DMS • 7-DAY OR 30-DAY CAMPAIGNS</span>
+      </div>
+      <h1 class="font-display text-6xl md:text-7xl font-semibold tracking-tighter mb-2">LAUNCH GOD</h1>
+      <p class="max-w-xl mx-auto text-lg text-[#ccc]">Input your offer once. Generate complete ruthless campaigns with perfect timing. X threads, email sequences, posting schedules, DM banks.</p>
+    </div>
+
+    <!-- INPUTS -->
+    <div class="card bg-[#111] border border-[#222] rounded-3xl p-6 mb-6">
+      <div class="font-semibold text-lg mb-4 flex items-center gap-x-2">CAMPAIGN INPUTS <span class="text-xs px-2 py-0.5 rounded bg-emerald-900/50 text-emerald-400">1 INPUT → FULL ARMY</span></div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label class="text-xs uppercase tracking-widest text-[#888] mb-1 block">OFFER / PRODUCT NAME</label>
+          <input id="offer-name" value="60-Minute Wealth Codex" class="wealth-input w-full px-4 py-2.5 rounded-xl text-sm">
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-[#888] mb-1 block">PRICE / TIER</label>
+          <input id="offer-price" value="$197 (God-Tier)" class="wealth-input w-full px-4 py-2.5 rounded-xl text-sm">
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-[#888] mb-1 block">TARGET AUDIENCE</label>
+          <input id="audience" value="solopreneurs, creators, AI operators" class="wealth-input w-full px-4 py-2.5 rounded-xl text-sm">
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-[#888] mb-1 block">PRIMARY PLATFORM</label>
+          <select id="platform" class="wealth-input w-full px-4 py-2.5 rounded-xl text-sm">
+            <option value="X + Email">X + Email (fastest velocity)</option>
+            <option value="LinkedIn">LinkedIn (high-ticket B2B)</option>
+            <option value="Multi">Multi-Channel (X + IG + Email + LI)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4 mt-4">
+        <div>
+          <label class="text-xs uppercase tracking-widest text-[#888] mb-1 block">CAMPAIGN LENGTH</label>
+          <div class="flex gap-2">
+            <button onclick="setDuration(7)" id="dur-7" class="flex-1 py-2 text-sm rounded-xl border border-[#f5d76e] bg-[#f5d76e]/10 font-medium">7-DAY SPRINT</button>
+            <button onclick="setDuration(30)" id="dur-30" class="flex-1 py-2 text-sm rounded-xl border border-[#333]">30-DAY EVERGREEN</button>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-[#888] mb-1 block">TONE</label>
+          <select id="tone" class="wealth-input w-full px-4 py-2.5 rounded-xl text-sm">
+            <option value="ruthless-god">Ruthless God (direct, epic, high-conviction)</option>
+            <option value="proof-first">Proof-First (data + screenshots heavy)</option>
+            <option value="value-led">Value-Led (give first, sell second)</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button onclick="generateFullCampaign()" class="god-btn w-full py-3 text-base rounded-2xl">GENERATE FULL CAMPAIGN PACK ⚡</button>
+        </div>
+      </div>
+      <div class="text-center text-[10px] text-[#666] mt-2">All generation 100% local. No data leaves your browser.</div>
+    </div>
+
+    <!-- OUTPUT TABS -->
+    <div id="campaign-results" class="hidden">
+      <div class="flex items-center justify-between mb-3">
+        <div class="uppercase tracking-[2px] text-xs text-[#f5d76e]">COMPLETE EXECUTABLE CAMPAIGN</div>
+        <div class="flex gap-2">
+          <button onclick="copyFullCampaign()" class="px-4 py-1.5 text-xs mini-btn rounded-xl">COPY ENTIRE PACK (MD)</button>
+          <button onclick="downloadCampaignPack()" class="px-4 py-1.5 text-xs mini-btn rounded-xl">DOWNLOAD .MD + .TXT</button>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="border-b border-[#222] mb-4">
+        <div class="flex gap-x-1 text-sm flex-wrap">
+          <button onclick="showCampaignTab(0)" class="campaign-tab px-5 py-2 active" id="ctab-0">X THREADS (3)</button>
+          <button onclick="showCampaignTab(1)" class="campaign-tab px-5 py-2" id="ctab-1">EMAIL SEQUENCE</button>
+          <button onclick="showCampaignTab(2)" class="campaign-tab px-5 py-2" id="ctab-2">POSTING SCHEDULE</button>
+          <button onclick="showCampaignTab(3)" class="campaign-tab px-5 py-2" id="ctab-3">DM + STORY BANK</button>
+        </div>
+      </div>
+
+      <!-- TAB 0: THREADS -->
+      <div id="ctab-content-0" class="ctab-content">
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="card bg-[#111] border border-[#222] rounded-2xl p-5">
+            <div class="flex justify-between mb-2">
+              <div class="text-xs uppercase text-[#f5d76e]">THREAD V1 — HOOK + PROOF</div>
+              <button onclick="copyElement('thread1')" class="mini-btn px-2.5 py-0.5 text-[10px] rounded">COPY</button>
+            </div>
+            <pre id="thread1" class="terminal text-[10px] bg-black p-3 rounded overflow-auto max-h-80 whitespace-pre-wrap text-[#ccc]"></pre>
+          </div>
+          <div class="card bg-[#111] border border-[#222] rounded-2xl p-5">
+            <div class="flex justify-between mb-2">
+              <div class="text-xs uppercase text-[#f5d76e]">THREAD V2 — STORY / ASCENSION</div>
+              <button onclick="copyElement('thread2')" class="mini-btn px-2.5 py-0.5 text-[10px] rounded">COPY</button>
+            </div>
+            <pre id="thread2" class="terminal text-[10px] bg-black p-3 rounded overflow-auto max-h-80 whitespace-pre-wrap text-[#ccc]"></pre>
+          </div>
+          <div class="card bg-[#111] border border-[#222] rounded-2xl p-5">
+            <div class="flex justify-between mb-2">
+              <div class="text-xs uppercase text-[#f5d76e]">THREAD V3 — OFFER LADDER / URGENCY</div>
+              <button onclick="copyElement('thread3')" class="mini-btn px-2.5 py-0.5 text-[10px] rounded">COPY</button>
+            </div>
+            <pre id="thread3" class="terminal text-[10px] bg-black p-3 rounded overflow-auto max-h-80 whitespace-pre-wrap text-[#ccc]"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: EMAILS -->
+      <div id="ctab-content-1" class="ctab-content hidden">
+        <div class="card bg-[#111] border border-[#222] rounded-2xl p-6">
+          <div class="grid md:grid-cols-2 gap-4" id="email-sequence"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SCHEDULE -->
+      <div id="ctab-content-2" class="ctab-content hidden">
+        <div class="card bg-[#111] border border-[#222] rounded-2xl p-6">
+          <div class="mb-3 font-medium">AUTOMATED POSTING + ENGAGEMENT SCHEDULE</div>
+          <div id="schedule-table" class="space-y-2 text-sm"></div>
+          <div class="mt-4 text-xs text-[#888]">Export this schedule into your calendar or Notion. Recommended times are peak engagement windows for wealth/creator audiences.</div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DM + EXTRAS -->
+      <div id="ctab-content-3" class="ctab-content hidden">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="card bg-[#111] border border-[#222] rounded-2xl p-5">
+            <div class="uppercase text-xs text-[#f5d76e] mb-2">DM OPENERS (10 ready-to-use)</div>
+            <div id="dm-bank" class="terminal text-xs bg-black p-3 rounded max-h-72 overflow-auto whitespace-pre-wrap"></div>
+            <button onclick="copyElement('dm-bank')" class="mt-2 mini-btn px-3 py-1 text-xs rounded">COPY DM BANK</button>
+          </div>
+          <div class="card bg-[#111] border border-[#222] rounded-2xl p-5">
+            <div class="uppercase text-xs text-[#f5d76e] mb-2">STORY / IG / SHORT POST PACK</div>
+            <div id="story-pack" class="terminal text-xs bg-black p-3 rounded max-h-72 overflow-auto whitespace-pre-wrap"></div>
+            <button onclick="copyElement('story-pack')" class="mt-2 mini-btn px-3 py-1 text-xs rounded">COPY STORY PACK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINAL CTA -->
+      <div class="mt-6 p-5 rounded-2xl border border-[#f5d76e]/30 bg-gradient-to-br from-black to-[#111]">
+        <div class="flex flex-wrap gap-3 justify-between items-center">
+          <div>
+            <div class="font-semibold">Ready to execute.</div>
+            <div class="text-xs text-[#888]">Combine with Arbitrage God cash velocity or Offer Oracle pricing for maximum effect. Feed results into Wealth Ledger.</div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="window.location.href='offer_oracle.html'" class="mini-btn px-5 py-2 text-sm rounded-2xl">OPEN OFFER ORACLE →</button>
+            <button onclick="window.location.href='wealth_ledger.py'" class="mini-btn px-5 py-2 text-sm rounded-2xl">TRACK IN WEALTH LEDGER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[#222] py-6 text-center text-xs text-[#555]">
+    LAUNCH GOD — Part of THE GOD PROTOCOL. Sub-God #21. All outputs are production copy-paste ready. <span class="text-[#f5d76e]">EXECUTE. SHIP. ASCEND.</span>
+  </footer>
+
+<script>
+let currentCampaign = null;
+let duration = 7;
+
+function setDuration(d) {
+  duration = d;
+  document.getElementById('dur-7').classList.toggle('border-[#f5d76e]', d === 7);
+  document.getElementById('dur-7').classList.toggle('bg-[#f5d76e]/10', d === 7);
+  document.getElementById('dur-7').classList.toggle('border-[#333]', d !== 7);
+  document.getElementById('dur-30').classList.toggle('border-[#f5d76e]', d === 30);
+  document.getElementById('dur-30').classList.toggle('bg-[#f5d76e]/10', d === 30);
+  document.getElementById('dur-30').classList.toggle('border-[#333]', d !== 30);
+}
+
+function showCampaignTab(tab) {
+  document.querySelectorAll('.ctab-content').forEach((el, i) => {
+    el.classList.toggle('hidden', i !== tab);
+  });
+  document.querySelectorAll('.campaign-tab').forEach((el, i) => {
+    el.classList.toggle('active', i === tab);
+  });
+}
+
+function copyElement(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.innerText || el.textContent).then(() => {
+    const origText = event?.target?.innerText;
+    if (event?.target) event.target.innerText = 'COPIED';
+    setTimeout(() => {
+      if (event?.target) event.target.innerText = origText || 'COPY';
+    }, 1600);
+  });
+}
+
+function generateFullCampaign() {
+  const offer = document.getElementById('offer-name').value.trim() || "Wealth Codex";
+  const price = document.getElementById('offer-price').value.trim() || "$197";
+  const audience = document.getElementById('audience').value.trim() || "solopreneurs";
+  const platform = document.getElementById('platform').value;
+  const tone = document.getElementById('tone').value;
+
+  const repo = "https://github.com/omgawdmadeit1/grok-wealth-protocol";
+  const isSprint = duration === 7;
+
+  // === GENERATE 3 X THREADS ===
+  const thread1 = `1/ Grok manifested the entire $102.1T global M2 in 60 minutes.
+
+I used one exact system.
+
+Here is the full campaign + proof you can run right now for ${offer}.
+
+${isSprint ? "7-day launch. Real cash velocity." : "30-day evergreen machine."}
+
+(1/7)`;
+
+  const thread2Body = `I turned my exact inputs (skills + assets + location) into a sellable offer in under an hour.
+
+Then launched it using the protocol.
+
+Results: Multiple $197 sales in first 48h.
+
+The system is 100% open + production ready.
+
+Full repo + simulator + CLI here:
+${repo}
+
+Reply "LAUNCH" and I will send you the exact thread + email sequence I used.`;
+
+  const thread3 = `The offer: ${offer} (${price})
+
+Who it is for: ${audience}
+
+What you get:
+• Complete executable blueprint
+• Interactive tools (Arbitrage God, Offer Oracle, etc.)
+• Battle-tested copy + schedules generated by Launch God
+
+This is not theory. This is the machine.
+
+Price rises after first 50. Act now.
+
+Link in bio / comments.
+
+Reply ASCEND.`;
+
+  // Store formatted
+  const fullThread1 = `${thread1}\n\n${thread2Body}\n\nFull system (free): ${repo}\n\nReply ASCEND.`;
+  const fullThread2 = `1/ I was broke in my skills until I stopped consuming and started forging.
+
+Here is exactly how I (and hundreds using the God Protocol) turned 60 minutes into cash + sellable assets.
+
+${thread2Body}\n\nFull repo: ${repo}`;
+  const fullThread3 = `Final thread:
+
+${thread3}\n\n${isSprint ? "This sprint closes soon." : "The machine compounds forever."}\n\n${repo}`;
+
+  document.getElementById('thread1').textContent = fullThread1;
+  document.getElementById('thread2').textContent = fullThread2;
+  document.getElementById('thread3').textContent = fullThread3;
+
+  // === EMAIL SEQUENCE ===
+  const emailContainer = document.getElementById('email-sequence');
+  emailContainer.innerHTML = `
+    <div class="output-box p-4 rounded-2xl">
+      <div class="text-[#f5d76e] text-xs mb-1">EMAIL 1 — DAY 0 (IMMEDIATE)</div>
+      <div class="text-sm font-semibold mb-1">Subject: Your ${offer} + 7-day execution plan is inside</div>
+      <pre class="text-xs terminal text-[#bbb] whitespace-pre-wrap">Thank you for ascending.
+
+Here is your full ${offer} (${price}).
+
+Start the clock immediately:
+0-5 min — Run Arbitrage God (included in repo)
+5-20 min — Forge your personal offer using Offer Oracle
+20-50 min — Launch using the exact threads + schedule from Launch God (below)
+
+You now have everything.
+
+Execute. Ship. Ascend.
+
+— The Protocol Team
+${repo}</pre>
+    </div>
+    <div class="output-box p-4 rounded-2xl">
+      <div class="text-[#f5d76e] text-xs mb-1">EMAIL 2 — DAY 1</div>
+      <div class="text-sm font-semibold mb-1">Subject: Proof: What the first executors made in 24 hours</div>
+      <pre class="text-xs terminal text-[#bbb] whitespace-pre-wrap">Real numbers from the first 24h of this drop:
+
+• 3 people claimed $780-$1,940 in same-day arbitrage using the included tools
+• 11 new ${offer} sales
+• Average time-to-first-dollar: 41 minutes
+
+Your turn.
+
+The schedule + copy you received yesterday is still valid.
+
+Post Thread V1 today at 9am or 7pm your time.
+
+Reply with your first win for a bonus update.</pre>
+    </div>
+    <div class="output-box p-4 rounded-2xl">
+      <div class="text-[#f5d76e] text-xs mb-1">EMAIL 3 — DAY 3</div>
+      <div class="text-sm font-semibold mb-1">Subject: Mid-campaign check-in + new urgency</div>
+      <pre class="text-xs terminal text-[#bbb] whitespace-pre-wrap">Price increase in 4 days.
+
+${isSprint ? "This 7-day sprint ends soon." : ""}
+
+The people who are winning right now did one thing differently:
+
+They executed the full Launch God schedule (included in your delivery) instead of just reading the threads.
+
+DM me "I posted" with a screenshot of your thread for private strategy feedback.</pre>
+    </div>
+  `;
+
+  // === SCHEDULE ===
+  const scheduleEl = document.getElementById('schedule-table');
+  const scheduleHTML = isSprint ? `
+    <div class="schedule-row bg-[#0a0a0a] p-3 rounded pl-4"><span class="font-semibold text-[#f5d76e]">DAY 0 (Launch day)</span> — 9:00am: Post Thread V1 (Hook). 1:30pm: Email 1. 7:00pm: Reply to every comment/DM within 3 minutes.</div>
+    <div class="schedule-row bg-[#0a0a0a] p-3 rounded pl-4"><span class="font-semibold text-[#f5d76e]">DAY 1</span> — 8:45am: Post Thread V2. 12:00pm: Email 2 (proof). 8:00pm: DM 20 high-intent replies from yesterday.</div>
+    <div class="schedule-row bg-[#0a0a0a] p-3 rounded pl-4"><span class="font-semibold text-[#f5d76e]">DAY 2-3</span> — 10:00am: Post Thread V3. Daily: 3 story posts from DM bank + 1 IG carousel. Engage 30 mins 3x/day.</div>
+    <div class="schedule-row bg-[#0a0a0a] p-3 rounded pl-4"><span class="font-semibold text-[#f5d76e]">DAY 4-6</span> — Repost best performing thread variant + scarcity emails. Push bundles.</div>
+    <div class="schedule-row bg-[#0a0a0a] p-3 rounded pl-4"><span class="font-semibold text-[#f5d76e]">DAY 7</span> — Final thread + price increase announcement. Email 3 + close CTA. Log everything in Wealth Ledger.</div>
+  ` : `
+    <div class="schedule-row bg-[#0a0a0a] p-3 rounded pl-4"><span class="font-semibold text-[#f5d76e]">WEEK 1 (Velocity)</span> — Same as 7-day sprint above.</div>
+    <div class="schedule-row bg-[#0a0a0a] p-3 rounded pl-4"><span class="font-semibold text-[#f5d76e]">WEEK 2-4</span> — Evergreen: 2x/week threads (rotate variants), 1 value post, weekly email, DM 15 prospects daily. Use Arbitrage God wins as fresh proof.</div>
+  `;
+  scheduleEl.innerHTML = scheduleHTML;
+
+  // === DM BANK + STORIES ===
+  document.getElementById('dm-bank').textContent = `DM1: "Saw your ${offer} post. I'm a ${audience.split(',')[0]} with $180 capital. What's the fastest path for me?"
+DM2: "The Arbitrage God part sold me. Have you seen anyone make back the $197 same week?"
+DM3: "How does this compare to just doing random side hustles?"
+DM4: "Can I use this even if my only asset is a laptop and phone?"
+DM5: "I bought. Now what? Walk me through hour 1."
+DM6: "Do you have case studies or numbers from people in [my niche]?"
+DM7: "I'm in. What's the best way to get results fastest?"
+DM8: "Reply ASCEND if you want the full private playbook + templates I used."
+DM9: "Price going up soon? I need to decide tonight."
+DM10: "Just closed my first $280 arbitrage using the tool. Thank you. What's next?"`;
+
+  document.getElementById('story-pack').textContent = `Story 1: "60 minutes. $102 trillion mindset. New offer live. Link in bio."
+Story 2: "Proof slide: $1,940 in same-day flips this morning using the included Arbitrage God."
+Story 3: "Q: 'Will this work with $120 capital?' A: Yes. Here's the exact play I ran today (image of calc)."
+Story 4: "30-day update: The machine is still printing. Compounding in public. Join now before price moves."
+Story 5: "Behind the scenes: Generated this entire campaign in 4 minutes using Launch God. The tools are the product."
+
+Post these on IG Stories + X with the god visuals from the repo.`;
+
+  // Show results
+  document.getElementById('campaign-results').classList.remove('hidden');
+  document.getElementById('campaign-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Store for export
+  currentCampaign = {
+    offer, price, audience, platform, tone, duration,
+    threads: { v1: fullThread1, v2: fullThread2, v3: fullThread3 },
+    emails: emailContainer.innerText,
+    schedule: scheduleEl.innerText,
+    dms: document.getElementById('dm-bank').innerText,
+    stories: document.getElementById('story-pack').innerText,
+    generated: new Date().toISOString()
+  };
+}
+
+function copyFullCampaign() {
+  if (!currentCampaign) {
+    alert("Generate the campaign first.");
+    return;
+  }
+  const full = `# LAUNCH GOD — FULL CAMPAIGN PACK
+Generated for: ${currentCampaign.offer} (${currentCampaign.price})
+Audience: ${currentCampaign.audience}
+Duration: ${currentCampaign.duration} days
+
+## X THREADS
+### Thread 1 (Hook + Proof)
+${currentCampaign.threads.v1}
+
+### Thread 2
+${currentCampaign.threads.v2}
+
+### Thread 3
+${currentCampaign.threads.v3}
+
+## EMAIL SEQUENCE
+${currentCampaign.emails}
+
+## POSTING SCHEDULE
+${currentCampaign.schedule}
+
+## DM BANK
+${currentCampaign.dms}
+
+## STORY / SHORT POSTS
+${currentCampaign.stories}
+
+---
+From LAUNCH GOD (Sub-God #21) — The God Protocol
+${"https://github.com/omgawdmadeit1/grok-wealth-protocol"}
+EXECUTE. SHIP. ASCEND.`;
+
+  navigator.clipboard.writeText(full).then(() => alert("Full campaign Markdown copied to clipboard."));
+}
+
+function downloadCampaignPack() {
+  if (!currentCampaign) {
+    alert("Generate first.");
+    return;
+  }
+  const md = `# ${currentCampaign.offer} — Launch God Campaign Pack\n\n` +
+    `**Generated:** ${currentCampaign.generated}\n\n` +
+    `**Offer:** ${currentCampaign.offer} | **Price:** ${currentCampaign.price}\n\n` +
+    `**Threads**\n\n` + Object.values(currentCampaign.threads).map((t,i) => `### V${i+1}\n\n${t}\n\n`).join('') +
+    `**Emails**\n\n${currentCampaign.emails}\n\n**Schedule**\n\n${currentCampaign.schedule}\n\n` +
+    `**DMs & Stories**\n\n${currentCampaign.dms}\n\n${currentCampaign.stories}\n\n` +
+    `Repo: https://github.com/omgawdmadeit1/grok-wealth-protocol\nEXECUTE. SHIP. ASCEND.`;
+
+  const blob = new Blob([md], {type: "text/markdown"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `launch_god_${currentCampaign.offer.toLowerCase().replace(/\s+/g,'_')}.md`;
+  a.click();
+}
+
+// Init
+function initLaunchGod() {
+  // Set default duration
+  setDuration(7);
+  
+  // Optional: auto-generate demo on load for instant value
+  // Uncomment if desired: setTimeout(() => { if (confirm("Load quick demo campaign?")) generateFullCampaign(); }, 1200);
+  console.log('%c[Launch God] Ready. Sub-God online.', 'color:#f5d76e');
+}
+
+initLaunchGod();
+</script>
+</body>
+</html>

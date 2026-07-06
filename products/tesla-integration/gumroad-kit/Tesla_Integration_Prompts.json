@@ -1,0 +1,8 @@
+{
+  "product": "Tesla Integration",
+  "prompts": [
+    {"id": "tesla-1", "name": "Vehicle Data Bridge", "prompt": "Design integration between Tesla API and empire oracle for real-time energy/ location data. Educational template."},
+    {"id": "tesla-2", "name": "XYO + Tesla", "prompt": "How to fuse XYO decentralized location proofs with Tesla trip data for verifiable mileage."}
+  ],
+  "disclaimer": "Educational only."
+}

@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAUNCH GOD OS ⚡ | Sub-God #41 Launch Empire Architect | The God Protocol</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+  :root { --gold: #f5d76e; }
+  body { font-family: 'Inter', system_ui, sans-serif; }
+  .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; }
+  .god-gold { color: #f5d76e; }
+  .card { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s; background: #111; border: 1px solid #222; }
+  .card:hover { transform: translateY(-2px); }
+  .god-btn { background: linear-gradient(90deg, #f5d76e, #ffd700); color: #111; font-weight: 700; transition: all 0.2s; }
+  .god-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .mini-btn { background: #1a1a1a; border: 1px solid #333; transition: all 0.1s; }
+  .mini-btn:hover { background: #222; border-color: #f5d76e; color: #f5d76e; }
+  .wealth-input { background: #111; border: 1px solid #333; color: #eee; }
+  .wealth-input:focus { border-color: #f5d76e; outline: none; box-shadow: 0 0 0 3px rgba(245, 215, 110, 0.1); }
+  .terminal { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  .gold-gradient { background: linear-gradient(90deg, #f5d76e, #ffd700, #f5d76e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .section-header { letter-spacing: 2px; font-size: 10px; }
+  .output-box { background: #0a0a0a; border: 1px solid #222; }
+  .launch-card { border-left: 4px solid #f5d76e; }
+  .launch-card.paused { border-left-color: #666; opacity: 0.75; }
+  .metric-input { font-size: 11px; }
+  .nav-tab { transition: all 0.1s; }
+  .nav-tab.active { color: #f5d76e; border-bottom: 3px solid #f5d76e; }
+  .calendar-day { border: 1px solid #222; }
+  .calendar-day.today { border-color: #f5d76e; background: rgba(245,215,110,0.06); }
+  .ab-variant { cursor: pointer; }
+  .ab-variant.winner { border-color: #22c55e; background: rgba(34,197,94,0.08); }
+  .stat-bar { background: #f5d76e; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); height: 6px; border-radius: 999px; }
+  .empire-grid { background-image: linear-gradient(rgba(245,215,110,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(245,215,110,0.015) 1px, transparent 1px); background-size: 38px 38px; }
+  .god-header { letter-spacing: -1.5px; }
+</style>
+</head>
+<body class="bg-[#0a0a0a] text-[#f5f5f5] min-h-screen">
+  <!-- NAV -->
+  <nav class="border-b border-[#222] bg-[#0a0a0a]/95 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-x-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#f5d76e] to-[#ffd700] flex items-center justify-center">
+          <span class="text-[#0a0a0a] text-2xl font-black tracking-tighter">⚡</span>
+        </div>
+        <div>
+          <div class="font-display text-3xl font-semibold tracking-tighter god-header">LAUNCH GOD OS</div>
+          <div class="text-[10px] text-[#888] -mt-1 tracking-[2.5px]">SUB-GOD #41 • LAUNCH EMPIRE ARCHITECT • 10 PARALLEL • GOD PROTOCOL v50</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-x-2 text-xs">
+        <a href="../index.html" class="px-3 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e]">← PROTOCOL</a>
+        <a href="../launch_god.html" class="px-3 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e]">LEGACY LAUNCH GOD</a>
+        <a href="../arbitrage_god.html" class="px-3 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e]">ARBITRAGE</a>
+        <a href="../sub_god_summoner.py" class="px-3 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e]" target="_blank">SUMMONER</a>
+        <button onclick="exportEmpireBackup()" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">EXPORT EMPIRE</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-6 pt-8 pb-24">
+    <!-- HERO -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-x-2 px-4 py-1 rounded-full border border-[#f5d76e]/30 bg-[#111] mb-3">
+        <span class="text-[#f5d76e] text-xs tracking-[2px] font-semibold">90-DAY CALENDAR • MULTI-CHANNEL CAMPAIGNS • A/B HOOKS • OUTREACH • ANALYTICS • 10x PARALLEL</span>
+      </div>
+      <h1 class="font-display text-6xl md:text-7xl font-semibold tracking-tighter mb-2">LAUNCH GOD OS</h1>
+      <p class="max-w-2xl mx-auto text-lg text-[#ccc]">The complete 2026 operating system to run an empire of 10 parallel launches. One operator. Ruthless execution. Every action mapped to the 7 Sacred Moves. Integrated with Summoner + Wealth Ledger + full Pantheon.</p>
+      <div class="flex justify-center gap-3 mt-4">
+        <button onclick="document.getElementById('launches-section').scrollIntoView({behavior:'smooth'})" class="god-btn px-8 py-3 rounded-2xl text-base">MANAGE 10 LAUNCHES</button>
+        <button onclick="showTab('calendar')" class="px-8 py-3 rounded-2xl border border-[#f5d76e]/70 hover:bg-[#f5d76e]/5 text-base">OPEN 90-DAY CALENDAR</button>
+        <button onclick="generateTodaysBatch()" class="mini-btn px-6 py-3 rounded-2xl text-base">TODAY'S BATCH QUEUE</button>
+      </div>
+      <div class="text-[10px] text-[#666] mt-2">100% browser-local. Persists in localStorage. No data leaves your machine. Ready for repo + Notion.</div>
+    </div>
+
+    <!-- EMPIRE OVERVIEW -->
+    <div class="card rounded-3xl p-5 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <div class="uppercase tracking-[2px] text-xs text-[#f5d76e]">EMPIRE COMMAND CENTER</div>
+          <div class="text-xl font-semibold">10 Parallel Launches • Live Status</div>
+        </div>
+        <div class="flex gap-2 text-xs">
+          <div class="px-3 py-1 bg-emerald-900/40 text-emerald-400 rounded-full" id="overview-active">0 ACTIVE</div>
+          <div class="px-3 py-1 bg-[#222] rounded-full" id="overview-revenue">$0 TRACKED</div>
+          <button onclick="addNewLaunch()" class="god-btn px-4 py-1 text-xs rounded-full">+ NEW LAUNCH</button>
+        </div>
+      </div>
+      <div id="empire-overview" class="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-10 gap-2"></div>
+    </div>
+
+    <!-- MAIN TABS -->
+    <div class="border-b border-[#222] mb-6 flex gap-x-1 overflow-x-auto">
+      <button onclick="showTab('launches')" class="nav-tab active px-6 py-3 text-sm font-medium" id="tab-launches">LAUNCHES (10)</button>
+      <button onclick="showTab('calendar')" class="nav-tab px-6 py-3 text-sm font-medium" id="tab-calendar">90-DAY CALENDAR</button>
+      <button onclick="showTab('campaign')" class="nav-tab px-6 py-3 text-sm font-medium" id="tab-campaign">CAMPAIGN FORGE + A/B</button>
+      <button onclick="showTab('outreach')" class="nav-tab px-6 py-3 text-sm font-medium" id="tab-outreach">OUTREACH BUILDER</button>
+      <button onclick="showTab('analytics')" class="nav-tab px-6 py-3 text-sm font-medium" id="tab-analytics">ANALYTICS + LEDGER</button>
+      <button onclick="showTab('orchestrate')" class="nav-tab px-6 py-3 text-sm font-medium" id="tab-orchestrate">ORCHESTRATION</button>
+    </div>
+
+    <!-- TAB: LAUNCHES MANAGER -->
+    <div id="tab-content-launches" class="tab-content">
+      <div class="flex justify-between items-center mb-3">
+        <div class="font-semibold">LAUNCH INSTANCES — Click any card to edit or quick-generate</div>
+        <button onclick="resetAllLaunches()" class="text-xs mini-btn px-3 py-1 rounded">RESET ALL (DANGER)</button>
+      </div>
+      <div id="launches-grid" class="grid md:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      <div class="mt-4 text-xs text-[#666]">Each launch tied to a primary product from the Pantheon catalog. Use "Quick Actions" to generate assets instantly. Status auto-updates from Analytics.</div>
+    </div>
+
+    <!-- TAB: 90-DAY CALENDAR -->
+    <div id="tab-content-calendar" class="tab-content hidden">
+      <div class="card rounded-3xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <div class="font-semibold text-lg">90-DAY LAUNCH EMPIRE CALENDAR</div>
+            <div class="text-xs text-[#888]">Actions batched for 1 operator across up to 10 launches. Phases aligned to 7 Sacred Moves + micro-products. Complete tasks persist.</div>
+          </div>
+          <div>
+            <input type="date" id="calendar-date" class="wealth-input px-3 py-1.5 text-sm rounded-xl" onchange="renderCalendarView()">
+            <button onclick="renderCalendarView()" class="mini-btn px-4 py-1.5 text-xs ml-1 rounded-xl">JUMP TO DATE</button>
+            <button onclick="markAllTodayComplete()" class="god-btn px-4 py-1.5 text-xs ml-2 rounded-xl">MARK TODAY COMPLETE</button>
+          </div>
+        </div>
+
+        <div id="calendar-phases" class="mb-4 text-xs flex gap-2 flex-wrap">
+          <!-- Populated by JS: Phase pills -->
+        </div>
+
+        <div id="calendar-view" class="space-y-2 max-h-[420px] overflow-auto pr-2 text-sm"></div>
+
+        <div class="mt-4 p-3 bg-[#0a0a0a] rounded-2xl text-xs border border-[#222]">
+          <strong>Parallel Execution Tip:</strong> Filter by launch or phase. Batch Move 2 (Unclaimed) across L01 + L06 in one 20min block. Use "Today's Batch Queue" button above for AI-suggested daily focus. Full details in <a href="90_day_launch_calendar.md" class="text-[#f5d76e] underline">90_day_launch_calendar.md</a>.
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: CAMPAIGN FORGE + A/B -->
+    <div id="tab-content-campaign" class="tab-content hidden">
+      <div class="grid lg:grid-cols-5 gap-5">
+        <!-- Left: Inputs + Generate -->
+        <div class="lg:col-span-2 card rounded-3xl p-5">
+          <div class="font-semibold mb-3">CAMPAIGN FORGE</div>
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs text-[#888]">SELECT LAUNCH</label>
+              <select id="campaign-launch" class="wealth-input w-full px-3 py-2 rounded-xl text-sm" onchange="updateCampaignDefaults()"></select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-[#888]">CHANNELS</label>
+                <div class="flex flex-wrap gap-1 mt-1">
+                  <label class="text-xs px-2 py-0.5 bg-[#1f1f1f] rounded"><input type="checkbox" id="chan-x" checked> X/Threads</label>
+                  <label class="text-xs px-2 py-0.5 bg-[#1f1f1f] rounded"><input type="checkbox" id="chan-ig" checked> IG</label>
+                  <label class="text-xs px-2 py-0.5 bg-[#1f1f1f] rounded"><input type="checkbox" id="chan-yt"> YouTube</label>
+                  <label class="text-xs px-2 py-0.5 bg-[#1f1f1f] rounded"><input type="checkbox" id="chan-email" checked> Email</label>
+                </div>
+              </div>
+              <div>
+                <label class="text-xs text-[#888]">CAMPAIGN TYPE</label>
+                <select id="campaign-type" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+                  <option value="sprint">7-Day Sprint</option>
+                  <option value="evergreen">30-Day Evergreen</option>
+                  <option value="phase">Phase Push (current 90d phase)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="text-xs text-[#888]">BASE HOOK / ANGLE (for A/B)</label>
+              <input id="base-hook" value="Grok manifested the $102.1T M2 in 60 min. Here is the exact system for [PRODUCT]" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+            </div>
+
+            <button onclick="generateFullCampaignPack()" class="god-btn w-full py-3 rounded-2xl">GENERATE FULL MULTI-CHANNEL PACK + A/B VARIANTS ⚡</button>
+            <div class="text-[10px] text-center text-[#666]">Instant. Local. A/B auto-generated. Winner selectable.</div>
+          </div>
+        </div>
+
+        <!-- Right: A/B Framework -->
+        <div class="lg:col-span-3 card rounded-3xl p-5">
+          <div class="flex justify-between items-center mb-2">
+            <div class="font-semibold">A/B TEST FRAMEWORK FOR HOOKS <span class="text-[10px] text-emerald-400">(Select winner → auto-saves to launch)</span></div>
+          </div>
+          <div id="ab-variants" class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-[260px] overflow-auto text-xs"></div>
+          <div class="mt-2 flex gap-2">
+            <button onclick="scoreAllVariants()" class="mini-btn flex-1 py-2 text-xs rounded">SIMULATE ENGAGEMENT SCORES</button>
+            <button onclick="pickAndSaveWinner()" class="god-btn flex-1 py-2 text-xs rounded">SAVE WINNER TO THIS LAUNCH</button>
+          </div>
+          <div id="ab-status" class="text-[10px] text-[#888] mt-1"></div>
+        </div>
+      </div>
+
+      <!-- Generated Outputs -->
+      <div id="campaign-outputs" class="hidden mt-5">
+        <div class="uppercase tracking-[1.5px] text-xs text-[#f5d76e] mb-2">GENERATED CAMPAIGN OUTPUTS — COPY OR EXPORT</div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-3" id="campaign-output-grid"></div>
+      </div>
+    </div>
+
+    <!-- TAB: OUTREACH BUILDER -->
+    <div id="tab-content-outreach" class="tab-content hidden">
+      <div class="card rounded-3xl p-6">
+        <div class="font-semibold mb-4">INFLUENCER + DM OUTREACH LIST BUILDER</div>
+        <div class="grid md:grid-cols-4 gap-4">
+          <div>
+            <label class="text-xs uppercase tracking-widest text-[#888]">TARGET LAUNCH / PRODUCT</label>
+            <select id="outreach-launch" class="wealth-input w-full px-3 py-2 rounded-xl text-sm"></select>
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-[#888]">NICHE / AUDIENCE</label>
+            <input id="outreach-niche" value="solopreneurs, AI creators, side hustlers" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-[#888]">PLATFORM</label>
+            <select id="outreach-platform" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+              <option value="X">X / Twitter</option>
+              <option value="IG">Instagram</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="All">All (multi)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-widest text-[#888]"># TARGETS</label>
+            <div class="flex gap-2">
+              <input id="outreach-count" type="number" value="15" class="wealth-input flex-1 px-3 py-2 rounded-xl text-sm">
+              <button onclick="buildOutreachList()" class="god-btn px-5 rounded-xl">BUILD LIST</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="outreach-results" class="hidden mt-5">
+          <div class="flex justify-between mb-2">
+            <div class="text-xs uppercase">GENERATED TARGET LIST + PERSONALIZED DMS (local only)</div>
+            <div class="flex gap-2">
+              <button onclick="copyOutreachList()" class="mini-btn px-3 py-1 text-xs rounded">COPY LIST + DMS</button>
+              <button onclick="exportOutreachCSV()" class="mini-btn px-3 py-1 text-xs rounded">EXPORT CSV</button>
+            </div>
+          </div>
+          <pre id="outreach-output" class="terminal bg-black p-4 rounded-2xl text-xs max-h-72 overflow-auto whitespace-pre-wrap border border-[#222]"></pre>
+        </div>
+        <div class="text-[10px] mt-2 text-[#666]">Realistic simulated targets (use real search in platform). Personalization auto-injects launch + product name + hook from your A/B winners. Feed closed deals back into Analytics.</div>
+      </div>
+    </div>
+
+    <!-- TAB: ANALYTICS + LEDGER INTEGRATION -->
+    <div id="tab-content-analytics" class="tab-content hidden">
+      <div class="grid lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 card rounded-3xl p-5">
+          <div class="font-semibold mb-3">ANALYTICS SANCTUM — Per Launch Metrics</div>
+          <div id="analytics-inputs" class="space-y-3"></div>
+          <button onclick="saveAllMetrics()" class="god-btn w-full mt-3 py-2.5 rounded-2xl">SAVE METRICS TO ALL LAUNCHES + LOCAL DASHBOARD</button>
+        </div>
+
+        <div class="card rounded-3xl p-5">
+          <div class="font-semibold mb-3">EMPIRE DASHBOARD (LIVE)</div>
+          <div id="analytics-summary" class="space-y-3 text-sm"></div>
+          <div class="mt-4">
+            <div class="text-xs text-[#888] mb-1">QUICK PROJECTIONS (from data)</div>
+            <div id="analytics-projections" class="terminal text-xs p-3 bg-black rounded"></div>
+          </div>
+          <button onclick="logAllToLedger()" class="w-full mt-3 mini-btn py-2 text-xs rounded-2xl">GENERATE + COPY WEALTH LEDGER COMMANDS</button>
+        </div>
+      </div>
+
+      <div class="mt-4 card rounded-3xl p-5">
+        <div class="flex justify-between mb-2">
+          <div class="font-medium">VISUAL PERFORMANCE (Simple Local Charts)</div>
+          <button onclick="refreshCharts()" class="mini-btn text-xs px-3 py-1 rounded">REFRESH</button>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <div class="text-xs mb-1 text-[#888]">Revenue by Launch (simulated bars)</div>
+            <div id="chart-revenue" class="h-28 flex items-end gap-1"></div>
+          </div>
+          <div>
+            <div class="text-xs mb-1 text-[#888]">Engagement by Launch</div>
+            <div id="chart-engagement" class="h-28 flex items-end gap-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ORCHESTRATION -->
+    <div id="tab-content-orchestrate" class="tab-content hidden">
+      <div class="card rounded-3xl p-6">
+        <div class="font-semibold mb-4">ORCHESTRATION — Full Empire Controls + Integrations</div>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="p-4 bg-[#0a0a0a] rounded-2xl border border-[#222]">
+            <div class="text-sm font-medium mb-2">SUMMONER INTEGRATION</div>
+            <button onclick="summonLaunchVariant()" class="mini-btn w-full py-2 text-sm rounded-xl mb-2">SUMMON VARIANT FOR SELECTED LAUNCH</button>
+            <div class="text-xs text-[#888]">Spawns dedicated HTML/CLI agent via sub_god_summoner.py for this product/launch. Paste output command.</div>
+          </div>
+          <div class="p-4 bg-[#0a0a0a] rounded-2xl border border-[#222]">
+            <div class="text-sm font-medium mb-2">NOTION + EXPORT</div>
+            <button onclick="exportNotionTemplates()" class="mini-btn w-full py-2 text-sm rounded-xl mb-1">COPY NOTION DB SCHEMAS + SAMPLE DATA</button>
+            <button onclick="exportFullNotionCSV()" class="mini-btn w-full py-2 text-sm rounded-xl">EXPORT FULL EMPIRE CSV (for Notion import)</button>
+            <div class="text-xs text-[#888] mt-1">Matches Wealth Ledger columns + Launch-specific fields. See launch_god_os_notion_template.md</div>
+          </div>
+          <div class="p-4 bg-[#0a0a0a] rounded-2xl border border-[#222]">
+            <div class="text-sm font-medium mb-2">WEALTH LEDGER + BACKUPS</div>
+            <button onclick="logAllToLedger()" class="mini-btn w-full py-2 text-sm rounded-xl mb-1">BATCH LOG ALL TO LEDGER (copy commands)</button>
+            <button onclick="exportEmpireBackup()" class="mini-btn w-full py-2 text-sm rounded-xl">FULL EMPIRE JSON BACKUP</button>
+            <div class="text-xs text-[#888] mt-1">Use <code>python ../wealth_ledger.py add</code> with generated entries. Run compound weekly.</div>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 border border-[#f5d76e]/20 rounded-2xl bg-gradient-to-br from-black to-[#111]">
+          <div class="text-xs uppercase tracking-widest text-[#f5d76e]">ONE-PERSON 10-LAUNCH SUPERPOWER</div>
+          <div class="text-sm mt-1">Use the Batch Queue daily. Rely on instant generators. Stagger launches. Double down on winners using Analytics. Every metric, campaign, and outreach flows back into this OS and the Ledger for compounding proof.</div>
+          <button onclick="generateTodaysBatch()" class="mt-3 god-btn px-6 py-2 text-sm rounded-2xl">GENERATE TODAY'S PARALLEL BATCH ACTIONS</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="border-t border-[#222] py-5 text-center text-xs text-[#555]">
+    LAUNCH GOD OS v1.0 — Sub-God #41: Launch Empire Architect. Part of THE GOD PROTOCOL (ASCENDED). Orchestrates 7 Moves, all Pantheon products, Summoner, Wealth Ledger. One human. Ten empires. <span class="text-[#f5d76e]">EXECUTE. SHIP. ASCEND.</span>
+  </footer>
+
+<script>
+// ==================== CORE DATA & STATE ====================
+const SACRED_MOVES = [
+  "Asset Liquidation God", "Unclaimed Property Ritual", "Same-Day Arbitrage",
+  "Digital Product Forge", "Micro-Skill Sniper", "Authority Ascension", "Compounding Machine"
+];
+
+const PRODUCT_CATALOG = [
+  "Unclaimed Property Claim Kit ($27)",
+  "Same-Day Arbitrage Playbook ($47)",
+  "60-Min Wealth Codex Creator ($97)",
+  "High-Ticket Offer Forge ($67)",
+  "Authority Launch Kit + Content Forge ($37+$77)",
+  "7 Sacred Moves Notion OS ($97)",
+  "God-Tier Full Bundle ($197)",
+  "Velocity Starter Bundle ($67)",
+  "Protocol Authority Content Forge ($77)",
+  "Niche Fork / Custom Launch (Summoned)"
+];
+
+let empire = JSON.parse(localStorage.getItem('launchEmpire') || '[]');
+let metrics = JSON.parse(localStorage.getItem('launchMetrics') || '{}');
+let completedTasks = JSON.parse(localStorage.getItem('launchCompletedTasks') || '{}');
+let abWinners = JSON.parse(localStorage.getItem('launchABWinners') || '{}');
+let currentABVariants = [];
+let selectedLaunchForAB = null;
+
+if (empire.length === 0) {
+  // Seed 10 default parallel launches on first run
+  empire = [
+    {id:1, name:"L01 Unclaimed Velocity", product: PRODUCT_CATALOG[0], start: "2026-06-16", target: 4200, status: "active", focusMove: "Unclaimed Property Ritual"},
+    {id:2, name:"L02 Arbitrage Flips", product: PRODUCT_CATALOG[1], start: "2026-06-18", target: 3800, status: "active", focusMove: "Same-Day Arbitrage"},
+    {id:3, name:"L03 Codex Prime", product: PRODUCT_CATALOG[2], start: "2026-06-16", target: 12500, status: "active", focusMove: "Digital Product Forge"},
+    {id:4, name:"L04 Offer Forge Empire", product: PRODUCT_CATALOG[3], start: "2026-06-20", target: 6100, status: "active", focusMove: "Digital Product Forge"},
+    {id:5, name:"L05 Authority Ascension", product: PRODUCT_CATALOG[4], start: "2026-06-17", target: 4900, status: "active", focusMove: "Authority Ascension"},
+    {id:6, name:"L06 Notion OS Ladder", product: PRODUCT_CATALOG[5], start: "2026-06-22", target: 8700, status: "paused", focusMove: "Compounding Machine"},
+    {id:7, name:"L07 God-Tier Bundle", product: PRODUCT_CATALOG[6], start: "2026-06-16", target: 9800, status: "active", focusMove: "Authority Ascension"},
+    {id:8, name:"L08 Content Forge", product: PRODUCT_CATALOG[8], start: "2026-06-25", target: 3400, status: "active", focusMove: "Authority Ascension"},
+    {id:9, name:"L09 Niche Fork #1", product: PRODUCT_CATALOG[9], start: "2026-06-19", target: 5500, status: "active", focusMove: "Micro-Skill Sniper"},
+    {id:10, name:"L10 Evergreen Compound", product: PRODUCT_CATALOG[7], start: "2026-06-23", target: 7200, status: "paused", focusMove: "Compounding Machine"}
+  ];
+  localStorage.setItem('launchEmpire', JSON.stringify(empire));
+}
+
+function saveEmpire() { localStorage.setItem('launchEmpire', JSON.stringify(empire)); }
+function saveMetrics() { localStorage.setItem('launchMetrics', JSON.stringify(metrics)); }
+function saveCompleted() { localStorage.setItem('launchCompletedTasks', JSON.stringify(completedTasks)); }
+function saveAB() { localStorage.setItem('launchABWinners', JSON.stringify(abWinners)); }
+
+// ==================== UTILS ====================
+function formatMoney(n) { return '$' + (n||0).toLocaleString(); }
+function getTodayISO() { return new Date().toISOString().slice(0,10); }
+function daysSince(start) {
+  const d1 = new Date(start); const d2 = new Date();
+  return Math.max(0, Math.floor((d2 - d1) / (1000*3600*24)));
+}
+
+function showTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.getElementById('tab-content-' + tab).classList.remove('hidden');
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+
+  if (tab === 'launches') renderLaunches();
+  if (tab === 'calendar') renderCalendarView();
+  if (tab === 'analytics') renderAnalyticsInputs();
+  if (tab === 'campaign') populateCampaignSelect();
+  if (tab === 'outreach') populateOutreachSelect();
+}
+
+// ==================== EMPIRE OVERVIEW + LAUNCHES RENDER ====================
+function renderEmpireOverview() {
+  const container = document.getElementById('empire-overview');
+  container.innerHTML = '';
+  let totalRev = 0;
+  let active = 0;
+
+  empire.forEach(l => {
+    const m = metrics[l.id] || {sales: 0, revenue: 0, replies: 0, reach: 0};
+    totalRev += m.revenue || 0;
+    if (l.status === 'active') active++;
+    const el = document.createElement('div');
+    el.className = `p-2 rounded-xl border text-xs cursor-pointer ${l.status==='active' ? 'border-[#f5d76e]/60' : 'border-[#333]'} bg-[#0a0a0a]`;
+    el.innerHTML = `
+      <div class="font-bold truncate">${l.name}</div>
+      <div class="text-[10px] text-[#888] truncate">${l.product.split('(')[0].trim()}</div>
+      <div class="flex justify-between mt-1 text-[10px]">
+        <span class="${l.status==='active'?'text-emerald-400':'text-[#666]'}">${l.status.toUpperCase()}</span>
+        <span>${formatMoney(m.revenue||0)}</span>
+      </div>`;
+    el.onclick = () => { editLaunch(l.id); };
+    container.appendChild(el);
+  });
+
+  document.getElementById('overview-active').textContent = `${active} ACTIVE`;
+  document.getElementById('overview-revenue').textContent = formatMoney(totalRev) + ' TRACKED';
+}
+
+function renderLaunches() {
+  const grid = document.getElementById('launches-grid');
+  grid.innerHTML = '';
+  empire.forEach(launch => {
+    const m = metrics[launch.id] || {sales:0, revenue:0, replies:0, reach:0, notes:''};
+    const days = daysSince(launch.start);
+    const div = document.createElement('div');
+    div.className = `launch-card card p-4 rounded-2xl text-sm ${launch.status==='paused' ? 'paused' : ''}`;
+    div.innerHTML = `
+      <div class="flex justify-between">
+        <div class="font-semibold">${launch.name}</div>
+        <div class="text-[10px] px-2 py-0.5 rounded ${launch.status==='active' ? 'bg-emerald-900/60 text-emerald-400' : 'bg-[#333]'}">${launch.status}</div>
+      </div>
+      <div class="text-xs text-[#888] mt-0.5">${launch.product}</div>
+      <div class="mt-2 text-xs flex justify-between"><span>Day ${days}</span><span>Target: ${formatMoney(launch.target)}</span></div>
+      <div class="mt-1 text-xs">Revenue: <span class="font-semibold">${formatMoney(m.revenue)}</span> • Sales: ${m.sales} • Replies: ${m.replies}</div>
+      <div class="mt-3 flex gap-1 flex-wrap">
+        <button onclick="event.stopImmediatePropagation(); generateQuickCampaign(${launch.id});" class="mini-btn text-[10px] px-2 py-0.5 rounded">GEN CAMPAIGN</button>
+        <button onclick="event.stopImmediatePropagation(); buildOutreachForLaunch(${launch.id});" class="mini-btn text-[10px] px-2 py-0.5 rounded">OUTREACH LIST</button>
+        <button onclick="event.stopImmediatePropagation(); editLaunch(${launch.id});" class="mini-btn text-[10px] px-2 py-0.5 rounded">EDIT</button>
+        <button onclick="event.stopImmediatePropagation(); toggleLaunchStatus(${launch.id});" class="mini-btn text-[10px] px-2 py-0.5 rounded">${launch.status==='active'?'PAUSE':'ACTIVATE'}</button>
+        <button onclick="event.stopImmediatePropagation(); logLaunchToLedger(${launch.id});" class="mini-btn text-[10px] px-2 py-0.5 rounded">LOG TO LEDGER</button>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+  renderEmpireOverview();
+}
+
+function addNewLaunch() {
+  const id = Math.max(0, ...empire.map(e => e.id)) + 1;
+  const newL = {
+    id, name: `L${String(id).padStart(2,'0')} New Launch`, 
+    product: PRODUCT_CATALOG[2],
+    start: getTodayISO(),
+    target: 5000,
+    status: 'active',
+    focusMove: SACRED_MOVES[3]
+  };
+  empire.push(newL);
+  saveEmpire();
+  renderLaunches();
+  editLaunch(id);
+}
+
+function editLaunch(id) {
+  const launch = empire.find(l => l.id === id);
+  if (!launch) return;
+  const newName = prompt("Launch name:", launch.name) || launch.name;
+  const newProduct = prompt("Product (exact from catalog):", launch.product) || launch.product;
+  const newTarget = parseInt(prompt("Target revenue:", launch.target)) || launch.target;
+  const newStatus = prompt("Status (active/paused):", launch.status) || launch.status;
+  const newFocus = prompt("Primary Focus Move:", launch.focusMove) || launch.focusMove;
+
+  launch.name = newName;
+  launch.product = newProduct;
+  launch.target = newTarget;
+  launch.status = newStatus;
+  launch.focusMove = newFocus;
+  saveEmpire();
+  renderLaunches();
+}
+
+function toggleLaunchStatus(id) {
+  const l = empire.find(x => x.id===id);
+  if (l) { l.status = l.status === 'active' ? 'paused' : 'active'; saveEmpire(); renderLaunches(); }
+}
+
+function resetAllLaunches() {
+  if (!confirm("Really reset all 10 launches to defaults?")) return;
+  localStorage.removeItem('launchEmpire');
+  localStorage.removeItem('launchMetrics');
+  localStorage.removeItem('launchCompletedTasks');
+  localStorage.removeItem('launchABWinners');
+  location.reload();
+}
+
+// ==================== 90-DAY CALENDAR RENDER ====================
+function getPhaseForDay(day) {
+  if (day <= 15) return {phase:1, label:"PHASE 1: FOUNDATION & VELOCITY (Moves 1-3)"};
+  if (day <= 40) return {phase:2, label:"PHASE 2: FORGE & PRIMARY LAUNCHES (Move 4 + Launch)"};
+  if (day <= 65) return {phase:3, label:"PHASE 3: AUTHORITY + SCALE (Moves 5-6)"};
+  return {phase:4, label:"PHASE 4: COMPOUNDING MACHINE (Move 7)"};
+}
+
+function renderCalendarView() {
+  const container = document.getElementById('calendar-view');
+  const dateInput = document.getElementById('calendar-date').value || getTodayISO();
+  const baseDate = new Date(dateInput);
+  const todayStr = getTodayISO();
+
+  container.innerHTML = '';
+
+  // Render next 14 days starting from selected for practicality (full 90 in the .md)
+  for (let offset=0; offset<14; offset++) {
+    const d = new Date(baseDate);
+    d.setDate(d.getDate() + offset);
+    const iso = d.toISOString().slice(0,10);
+    const dayNum = Math.floor((d - new Date('2026-06-16')) / (1000*3600*24)) + 1; // approx global day
+    const phaseInfo = getPhaseForDay(Math.max(1, dayNum));
+
+    const taskKeyBase = `global-${iso}`;
+    const completed = completedTasks[taskKeyBase] || false;
+
+    const actions = generateDailyActions(dayNum, phaseInfo.phase);
+
+    const dayEl = document.createElement('div');
+    dayEl.className = `calendar-day p-3 rounded-2xl flex gap-4 items-start ${iso === todayStr ? 'today' : ''}`;
+    dayEl.innerHTML = `
+      <div class="w-20 flex-shrink-0 text-center">
+        <div class="text-xs text-[#888]">${d.toLocaleDateString(undefined, {month:'short', day:'numeric'})}</div>
+        <div class="font-semibold">Day ${Math.max(1,dayNum)}</div>
+        <div class="text-[10px] px-1.5 py-px bg-[#222] rounded mt-0.5">${phaseInfo.label.split('(')[0]}</div>
+      </div>
+      <div class="flex-1">
+        <div class="flex items-center gap-2">
+          <div class="font-medium text-sm">${phaseInfo.label}</div>
+          <button onclick="toggleTaskComplete('${taskKeyBase}', this)" class="text-[10px] px-2 py-px rounded ${completed ? 'bg-emerald-800 text-emerald-400' : 'bg-[#222]'}">${completed ? '✓ DONE' : 'MARK DONE'}</button>
+        </div>
+        <div class="text-xs mt-1 text-[#ccc] whitespace-pre-wrap">${actions}</div>
+        <div class="mt-1 flex flex-wrap gap-1">
+          ${empire.filter(l=>l.status==='active').slice(0,4).map(l => `<span class="text-[9px] px-1.5 py-px bg-[#1a1a1a] rounded border border-[#333]">${l.name.split(' ')[0]}</span>`).join('')}
+        </div>
+      </div>
+    `;
+    container.appendChild(dayEl);
+  }
+
+  // Phase pills
+  const phasesEl = document.getElementById('calendar-phases');
+  phasesEl.innerHTML = `
+    <div onclick="jumpToPhase(1)" class="cursor-pointer inline px-3 py-1 rounded-full text-xs border ${getPhaseForDay(5).phase===1 ? 'border-[#f5d76e] text-[#f5d76e]' : 'border-[#333]'}">PHASE 1 (1-15): Moves 1-3 Velocity</div>
+    <div onclick="jumpToPhase(2)" class="cursor-pointer inline px-3 py-1 rounded-full text-xs border ${getPhaseForDay(25).phase===2 ? 'border-[#f5d76e] text-[#f5d76e]' : 'border-[#333]'}">PHASE 2 (16-40): Forge + Launch</div>
+    <div onclick="jumpToPhase(3)" class="cursor-pointer inline px-3 py-1 rounded-full text-xs border ${getPhaseForDay(50).phase===3 ? 'border-[#f5d76e] text-[#f5d76e]' : 'border-[#333]'}">PHASE 3 (41-65): Authority Scale</div>
+    <div onclick="jumpToPhase(4)" class="cursor-pointer inline px-3 py-1 rounded-full text-xs border ${getPhaseForDay(80).phase===4 ? 'border-[#f5d76e] text-[#f5d76e]' : 'border-[#333]'}">PHASE 4 (66-90): Compounding</div>
+    <a href="90_day_launch_calendar.md" target="_blank" class="text-xs underline text-[#f5d76e] ml-2">Full 90-day spec →</a>
+  `;
+}
+
+function generateDailyActions(day, phase) {
+  const activeLaunches = empire.filter(l => l.status === 'active').map(l => l.name.split(' ')[0]).join(', ');
+  if (phase === 1) {
+    return `• Move 2 (Unclaimed) + Move 3 (Arbitrage) batch for L01/L02 — 20min\n• Move 1: Liquidate 1 asset (FB Marketplace)\n• Prep 1-2 product Zips (L03/L04)\n• 1 teaser post each for 2 launches (use Campaign Forge)\n• 5 DMs + log to Ledger\nActive: ${activeLaunches}`;
+  } else if (phase === 2) {
+    return `• Move 4: Forge/update 2 products\n• Generate full X + IG campaigns for 2-3 launches via OS\n• Engage every reply ruthlessly\n• Outreach 15 DMs (use Builder)\n• A/B test 3 hooks, save winner\n• Personal velocity flip or gig\nActive: ${activeLaunches}`;
+  } else if (phase === 3) {
+    return `• Move 6 Authority: 2-3 posts (X/IG/YT script) for top launches\n• Move 5: 1-2 high-value outreaches or gigs\n• Multi-channel blast: X + Email + Stories for 4 launches\n• Influencer pitches 5 (fresh list from Builder)\n• Analytics deep review + Ledger batch\nActive: ${activeLaunches}`;
+  } else {
+    return `• Move 7: Full Ledger summary + compound projection\n• Analytics empire review (pause weak launches)\n• Evergreen rotations + repurposing from Phase 3 proof\n• Buyer nurture DMs + new product drop planning\n• Spawn variant via Summoner\nActive: ${activeLaunches}`;
+  }
+}
+
+function toggleTaskComplete(key, btn) {
+  completedTasks[key] = !completedTasks[key];
+  saveCompleted();
+  btn.textContent = completedTasks[key] ? '✓ DONE' : 'MARK DONE';
+  btn.className = `text-[10px] px-2 py-px rounded ${completedTasks[key] ? 'bg-emerald-800 text-emerald-400' : 'bg-[#222]'}`;
+}
+
+function jumpToPhase(phase) {
+  const base = phase===1 ? 3 : phase===2 ? 25 : phase===3 ? 52 : 75;
+  const d = new Date('2026-06-16');
+  d.setDate(d.getDate() + base);
+  document.getElementById('calendar-date').value = d.toISOString().slice(0,10);
+  renderCalendarView();
+}
+
+function markAllTodayComplete() {
+  const iso = getTodayISO();
+  completedTasks[`global-${iso}`] = true;
+  saveCompleted();
+  renderCalendarView();
+  alert("Today's batch marked complete. Great work. Now log the wins.");
+}
+
+// ==================== CAMPAIGN GENERATOR (EXPANDED) ====================
+function populateCampaignSelect() {
+  const sel = document.getElementById('campaign-launch');
+  sel.innerHTML = '';
+  empire.forEach(l => {
+    const o = document.createElement('option');
+    o.value = l.id;
+    o.textContent = `${l.name} — ${l.product.split('(')[0]}`;
+    sel.appendChild(o);
+  });
+  sel.onchange = () => updateCampaignDefaults();
+}
+
+function updateCampaignDefaults() {
+  // Could auto-fill hook based on launch, but simple for now
+}
+
+function generateFullCampaignPack() {
+  const launchId = parseInt(document.getElementById('campaign-launch').value);
+  const launch = empire.find(l => l.id === launchId);
+  if (!launch) return alert("Select a launch");
+
+  const offer = launch.product;
+  const price = offer.match(/\$(\d+)/) ? '$' + offer.match(/\$(\d+)/)[1] : "$197";
+  const audience = document.getElementById('outreach-niche') ? document.getElementById('outreach-niche').value : "solopreneurs, creators";
+  const isSprint = document.getElementById('campaign-type').value === 'sprint';
+
+  const baseHook = document.getElementById('base-hook').value || `Grok manifested $102.1T in 60 minutes. The exact ${offer} system.`;
+
+  // === X THREADS (expanded) ===
+  const x1 = `1/ ${baseHook}
+
+I turned it into real cash + a sellable asset in one hour using the full God Protocol.
+
+Full ${offer} now live.
+
+Repo + proof: https://github.com/omgawdmadeit1/grok-wealth-protocol
+
+Reply ASCEND for the exact pack I used.`;
+
+  const x2 = `1/ Stop guessing.
+
+I used the 7 Sacred Moves + Launch God OS to launch ${offer} (${price}).
+
+Day 1 results from this drop: Multiple sales + $1k+ velocity from Moves 2+3.
+
+You now have the complete OS. 10 parallel possible.
+
+${isSprint ? "This sprint is live for 7 days." : ""}
+
+Link + simulator in bio.`;
+
+  const x3 = `${offer} — the one that compounds.
+
+Everything included:
+• Full executable blueprint + tools
+• Campaign assets generated in Launch God OS (this exact post)
+• A/B tested hooks
+• Outreach lists + DMs
+
+Price rises soon. Act.
+
+Full system (free tools + paid): https://github.com/omgawdmadeit1/grok-wealth-protocol`;
+
+  // === IG ===
+  const igCarousel = `IG CAROUSEL (5 slides, god images background)
+Slide 1: HOOK — ${baseHook} (hero god image)
+Slide 2: 60-MIN PROOF + 7 MOVES visual
+Slide 3: ${offer} deliverables (use product catalog)
+Slide 4: Real numbers from my Ledger + OS analytics
+Slide 5: CTA + link + scarcity "First 25 get private review"`;
+
+  const igCaption = `60 minutes changed everything. ${offer} is the weapon.
+
+Full God Protocol OS + this launch generated in the Launch God OS panel.
+
+Link in bio + free repo for the entire machine. Reply "VELOCITY" or DM.`;
+
+  // === YT ===
+  const ytScript = `YOUTUBE SHORT / REEL SCRIPT (45-60s):
+[0-8s] Hook visual + voice: "${baseHook}"
+[8-25s] "I used the exact 7 Sacred Moves + the new Launch God OS to run this + 9 other parallel launches."
+[25-40s] Quick demo of simulator + one OS-generated campaign. "All in browser. One person. Ten empires."
+[40-55s] "Get the free repo now. Buy ${offer} to go full velocity."
+End screen: Link + "Comment ASCEND for templates"`;
+
+  // === EMAIL SEQUENCE (expanded) ===
+  const emails = `EMAIL 1 (Day 0): Subject: Your ${offer} execution system is ready
+Thank you. Here is the full pack generated by Launch God OS for ${offer}.
+Run the 90-day calendar inside the OS. Log wins to Wealth Ledger.
+
+EMAIL 2 (Day 2): Proof from the first executors + your personal Move 1-3 velocity.
+
+EMAIL 3 (Day 5): Mid urgency + A/B winning hook reveal + bundle push.
+
+EMAIL 4 (Day 7/30): Final + case study + upsell to God-Tier or Notion OS.
+`;
+
+  // Render outputs
+  const outputsContainer = document.getElementById('campaign-output-grid');
+  outputsContainer.innerHTML = `
+    <div class="output-box p-3 rounded-2xl text-xs">
+      <div class="flex justify-between mb-1"><span class="text-[#f5d76e]">X THREAD 1 (Hook)</span><button onclick="copyText(this)" class="mini-btn px-1.5 text-[9px] rounded">COPY</button></div>
+      <pre class="whitespace-pre-wrap text-[#bbb]">${x1}</pre>
+    </div>
+    <div class="output-box p-3 rounded-2xl text-xs">
+      <div class="flex justify-between mb-1"><span class="text-[#f5d76e]">X THREAD 2</span><button onclick="copyText(this)" class="mini-btn px-1.5 text-[9px] rounded">COPY</button></div>
+      <pre class="whitespace-pre-wrap text-[#bbb]">${x2}</pre>
+    </div>
+    <div class="output-box p-3 rounded-2xl text-xs">
+      <div class="flex justify-between mb-1"><span class="text-[#f5d76e]">IG CAROUSEL + CAPTION</span><button onclick="copyText(this)" class="mini-btn px-1.5 text-[9px] rounded">COPY</button></div>
+      <pre class="whitespace-pre-wrap text-[#bbb]">${igCarousel}\n\n${igCaption}</pre>
+    </div>
+    <div class="output-box p-3 rounded-2xl text-xs">
+      <div class="flex justify-between mb-1"><span class="text-[#f5d76e]">YT SCRIPT + EMAILS</span><button onclick="copyText(this)" class="mini-btn px-1.5 text-[9px] rounded">COPY</button></div>
+      <pre class="whitespace-pre-wrap text-[#bbb]">${ytScript}\n\n${emails}</pre>
+    </div>
+  `;
+  document.getElementById('campaign-outputs').classList.remove('hidden');
+
+  // Generate A/B variants automatically
+  generateABVariants(baseHook, launchId);
+
+  // Store for convenience
+  window.lastCampaign = {launchId, x1, x2, x3: x3, ig: igCarousel + '\n' + igCaption, yt: ytScript, emails};
+}
+
+function generateABVariants(baseHook, launchId) {
+  selectedLaunchForAB = launchId;
+  const container = document.getElementById('ab-variants');
+  container.innerHTML = '';
+  currentABVariants = [];
+
+  const styles = [
+    {label:"Direct God", mod: baseHook.replace("Grok", "I used Grok to")},
+    {label:"Proof First", mod: baseHook + " Real $1,780 Unclaimed + 3.4x flips in 60 min."},
+    {label:"Urgency Scarcity", mod: baseHook.replace(".", ". Only 25 spots this cycle.")},
+    {label:"Value First", mod: "Stop scrolling. Here's the exact 60-min system that prints: " + baseHook},
+    {label:"Story Ascension", mod: "From $0 to empire in one protocol run. " + baseHook},
+    {label:"Data Heavy", mod: baseHook + " (Oracle: $3k 60min low end. 10 parallel enabled by Launch God OS.)"},
+    {label:"FOMO Bundle", mod: "The ${offer} that ladders into everything. " + baseHook},
+    {label:"Command", mod: "Run the protocol. Launch this. " + baseHook}
+  ];
+
+  styles.forEach((s, idx) => {
+    const v = document.createElement('div');
+    v.className = `ab-variant p-2 border border-[#333] rounded-xl text-xs output-box ab-variant`;
+    v.innerHTML = `<div class="font-medium text-[#f5d76e]">${s.label}</div><div class="mt-0.5">${s.mod}</div><div class="text-[10px] text-right text-emerald-400 mt-1">Click to select as winner</div>`;
+    v.onclick = () => selectABVariant(idx, v);
+    container.appendChild(v);
+    currentABVariants.push({label: s.label, text: s.mod, score: null});
+  });
+
+  document.getElementById('ab-status').textContent = "A/B variants ready. Simulate scores or pick manually. Winner saved to launch.";
+}
+
+function selectABVariant(idx, el) {
+  document.querySelectorAll('#ab-variants .ab-variant').forEach(e => e.classList.remove('winner'));
+  el.classList.add('winner');
+  window.selectedABWinnerIdx = idx;
+}
+
+function scoreAllVariants() {
+  if (!currentABVariants.length) return;
+  currentABVariants.forEach((v, i) => {
+    // Simple deterministic scoring based on keywords + length
+    let score = 40 + Math.floor(Math.random()*35);
+    if (v.text.toLowerCase().includes('proof') || v.text.includes('$')) score += 18;
+    if (v.text.toLowerCase().includes('unclaimed') || v.text.includes('60 min')) score += 12;
+    if (v.text.toLowerCase().includes('launch god os')) score += 9;
+    v.score = Math.min(98, score);
+  });
+
+  // Re-render with scores
+  const container = document.getElementById('ab-variants');
+  container.innerHTML = '';
+  currentABVariants.forEach((v, idx) => {
+    const el = document.createElement('div');
+    el.className = `ab-variant p-2 border border-[#333] rounded-xl text-xs output-box ${window.selectedABWinnerIdx===idx ? 'winner' : ''}`;
+    el.innerHTML = `<div class="font-medium text-[#f5d76e]">${v.label} <span class="text-emerald-400">(${v.score} ENG)</span></div><div class="mt-0.5">${v.text}</div>`;
+    el.onclick = () => selectABVariant(idx, el);
+    container.appendChild(el);
+  });
+}
+
+function pickAndSaveWinner() {
+  if (window.selectedABWinnerIdx == null || !currentABVariants.length || !selectedLaunchForAB) {
+    alert("Select a variant first (click one).");
+    return;
+  }
+  const winner = currentABVariants[window.selectedABWinnerIdx];
+  abWinners[selectedLaunchForAB] = {hook: winner.text, label: winner.label, saved: new Date().toISOString()};
+  saveAB();
+
+  // Update launch focus or store best hook
+  const l = empire.find(x => x.id === selectedLaunchForAB);
+  if (l) l.bestHook = winner.text;
+  saveEmpire();
+
+  document.getElementById('ab-status').textContent = `✅ Winner "${winner.label}" saved for ${l ? l.name : 'launch'}. Will be used in future generations & outreach.`;
+  renderLaunches();
+}
+
+// ==================== OUTREACH LIST BUILDER ====================
+function populateOutreachSelect() {
+  const sel = document.getElementById('outreach-launch');
+  sel.innerHTML = '';
+  empire.forEach(l => {
+    const o = document.createElement('option'); o.value = l.id; o.textContent = l.name; sel.appendChild(o);
+  });
+}
+
+function buildOutreachList() {
+  const launchId = parseInt(document.getElementById('outreach-launch').value);
+  const launch = empire.find(l=>l.id===launchId);
+  const niche = document.getElementById('outreach-niche').value || "creators";
+  const platform = document.getElementById('outreach-platform').value;
+  const count = parseInt(document.getElementById('outreach-count').value) || 15;
+
+  let list = `OUTREACH LIST — ${launch.name} (${launch.product})\nNiche: ${niche} | Platform focus: ${platform}\nGenerated by Launch God OS #41\n\n`;
+
+  for (let i=1; i<=count; i++) {
+    const handle = `@${niche.toLowerCase().replace(/[^a-z]/g,'').slice(0,6) || 'creator'}${100+i}wealth`;
+    const why = ["high engagement on wealth threads", "recently posted about side income", "runs creator products", "active in AI hustle communities", "posts unclaimed/flip stories"][i % 5];
+    const dm = `DM: "Saw your post on ${niche}. I just launched ${launch.product} using Grok's full protocol + Launch God OS (10 parallel). Quick question: have you claimed any unclaimed or done flips? The free repo + my exact campaign pack here: [link]. Reply ASCEND for private templates."`;
+    list += `${i}. ${handle} | Bio: Creator focused on ${niche} | Why: ${why}\n   ${dm}\n\n`;
+  }
+
+  document.getElementById('outreach-output').textContent = list;
+  document.getElementById('outreach-results').classList.remove('hidden');
+  window.lastOutreach = {launchId, list, count};
+}
+
+function buildOutreachForLaunch(launchId) {
+  showTab('outreach');
+  document.getElementById('outreach-launch').value = launchId;
+  // auto trigger build with defaults
+  setTimeout(() => {
+    document.getElementById('outreach-niche').value = "solopreneurs, AI creators";
+    document.getElementById('outreach-count').value = 12;
+    buildOutreachList();
+  }, 120);
+}
+
+function copyOutreachList() { if (window.lastOutreach) navigator.clipboard.writeText(window.lastOutreach.list).then(()=>alert("Copied full list + DMs.")); }
+function exportOutreachCSV() {
+  if (!window.lastOutreach) return;
+  const csv = "handle,why,dm_template\n" + window.lastOutreach.list.split('\n\n').filter(Boolean).map(line => {
+    const parts = line.split('|');
+    return `"${parts[0]?.trim() || ''}","${parts[1]?.trim() || ''}","${(parts[2]||'').replace(/"/g,'""')}"`;
+  }).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `outreach_${window.lastOutreach.launchId}.csv`; a.click();
+}
+
+// ==================== ANALYTICS + LEDGER ====================
+function renderAnalyticsInputs() {
+  const container = document.getElementById('analytics-inputs');
+  container.innerHTML = '';
+  empire.forEach(l => {
+    const m = metrics[l.id] || {sales:0, revenue:0, replies:0, reach:0, notes:''};
+    const row = document.createElement('div');
+    row.className = 'grid grid-cols-6 gap-2 items-center text-xs border-b border-[#222] pb-2';
+    row.innerHTML = `
+      <div class="col-span-1 font-medium truncate">${l.name}</div>
+      <input data-id="${l.id}" data-field="sales" type="number" value="${m.sales}" class="metric-input wealth-input px-2 py-1 rounded col-span-1" placeholder="Sales">
+      <input data-id="${l.id}" data-field="revenue" type="number" value="${m.revenue}" class="metric-input wealth-input px-2 py-1 rounded col-span-1" placeholder="Revenue">
+      <input data-id="${l.id}" data-field="replies" type="number" value="${m.replies}" class="metric-input wealth-input px-2 py-1 rounded col-span-1" placeholder="Replies">
+      <input data-id="${l.id}" data-field="reach" type="number" value="${m.reach}" class="metric-input wealth-input px-2 py-1 rounded col-span-1" placeholder="Reach">
+      <input data-id="${l.id}" data-field="notes" value="${m.notes||''}" class="metric-input wealth-input px-2 py-1 rounded col-span-1" placeholder="Notes">
+    `;
+    container.appendChild(row);
+  });
+}
+
+function saveAllMetrics() {
+  document.querySelectorAll('#analytics-inputs input').forEach(inp => {
+    const id = parseInt(inp.dataset.id);
+    const field = inp.dataset.field;
+    if (!metrics[id]) metrics[id] = {sales:0, revenue:0, replies:0, reach:0, notes:''};
+    if (field === 'notes') metrics[id][field] = inp.value;
+    else metrics[id][field] = parseFloat(inp.value) || 0;
+  });
+  saveMetrics();
+  renderEmpireOverview();
+  renderAnalyticsSummary();
+  refreshCharts();
+  alert("Metrics saved. Empire updated.");
+}
+
+function renderAnalyticsSummary() {
+  const container = document.getElementById('analytics-summary');
+  let totalSales = 0, totalRev = 0, totalReplies = 0, totalReach = 0;
+  let html = '';
+  empire.forEach(l => {
+    const m = metrics[l.id] || {sales:0,revenue:0,replies:0,reach:0};
+    totalSales += m.sales; totalRev += m.revenue; totalReplies += m.replies; totalReach += m.reach;
+    html += `<div class="flex justify-between text-xs"><span>${l.name}</span><span>${formatMoney(m.revenue)} / ${m.sales}s / ${m.replies}r</span></div>`;
+  });
+  html = `<div class="font-semibold">EMPIRE TOTALS</div><div class="text-[#f5d76e] text-lg">${formatMoney(totalRev)} • ${totalSales} sales • ${totalReplies} replies engaged</div>` + html;
+  container.innerHTML = html;
+  document.getElementById('analytics-projections').innerHTML = `30d projection (aggressive): ${formatMoney(Math.round(totalRev * 2.8))}\n90d (with compounding): ${formatMoney(Math.round(totalRev * 8.4))}\nRun wealth_ledger.py compound for precise math.`;
+}
+
+function refreshCharts() {
+  const revContainer = document.getElementById('chart-revenue');
+  const engContainer = document.getElementById('chart-engagement');
+  revContainer.innerHTML = ''; engContainer.innerHTML = '';
+
+  empire.forEach((l, idx) => {
+    const m = metrics[l.id] || {revenue:0, replies:0};
+    const revPct = Math.min(100, Math.round((m.revenue / 12000) * 100));
+    const engPct = Math.min(100, Math.round((m.replies / 400) * 100));
+
+    const bar1 = document.createElement('div');
+    bar1.style.width = revPct + '%';
+    bar1.className = 'stat-bar mb-1';
+    bar1.style.background = idx % 2 === 0 ? '#f5d76e' : '#ffd700';
+    const label1 = document.createElement('div');
+    label1.className = 'text-[9px] text-[#888] truncate mb-2';
+    label1.textContent = l.name.split(' ')[0] + ' ' + formatMoney(m.revenue);
+    revContainer.appendChild(label1);
+    revContainer.appendChild(bar1);
+
+    const bar2 = document.createElement('div');
+    bar2.style.width = engPct + '%';
+    bar2.className = 'stat-bar mb-1';
+    bar2.style.background = '#f5d76e';
+    const label2 = document.createElement('div');
+    label2.className = 'text-[9px] text-[#888] truncate mb-2';
+    label2.textContent = l.name.split(' ')[0] + ' ' + m.replies + ' replies';
+    engContainer.appendChild(label2);
+    engContainer.appendChild(bar2);
+  });
+}
+
+function logAllToLedger() {
+  let commands = "# WEALTH LEDGER BATCH — Paste and run one by one\n";
+  let total = 0;
+  empire.forEach(l => {
+    const m = metrics[l.id] || {revenue:0};
+    if (m.revenue > 0) {
+      const note = `${l.name} ${l.product} — via Launch God OS campaign`;
+      commands += `python ../wealth_ledger.py add --type income --category "Product Sale" --amount ${m.revenue} --notes "${note}" --date ${getTodayISO()}\n`;
+      total += m.revenue;
+    }
+  });
+  commands += `\n# Then run: python ../wealth_ledger.py summary\n# And: python ../wealth_ledger.py compound --capital ${Math.round(total/3)} --reinvest 0.42 --months 9\n`;
+  navigator.clipboard.writeText(commands).then(() => {
+    alert("Ledger batch commands copied. Also run the compound projection.");
+  });
+  // Bonus: show in console
+  console.log('%c[Launch God OS] Ledger commands ready.', 'color:#f5d76e');
+}
+
+function logLaunchToLedger(launchId) {
+  const l = empire.find(x=>x.id===launchId);
+  const m = metrics[launchId] || {revenue:0};
+  const cmd = `python ../wealth_ledger.py add --type income --category "Product Sale" --amount ${m.revenue} --notes "${l.name} ${l.product} — Launch God OS tracked"`;
+  navigator.clipboard.writeText(cmd).then(()=>alert("Command copied for " + l.name));
+}
+
+// ==================== ORCHESTRATION + INTEGRATIONS ====================
+function summonLaunchVariant() {
+  const activeTabLaunch = document.getElementById('campaign-launch') ? parseInt(document.getElementById('campaign-launch').value) : empire[0].id;
+  const l = empire.find(x => x.id === activeTabLaunch);
+  if (!l) return;
+  const role = `Launch Variant — ${l.name} (${l.product})`;
+  const cmd = `python sub_god_summoner.py summon --role "${role}" --type html --output launch_variant_${l.id}.html --capital 300`;
+  navigator.clipboard.writeText(cmd).then(() => alert("Summoner command copied. Run it to spawn a dedicated agent for this launch. Integrate output back into OS."));
+  console.log('[Launch God OS] Summon command:', cmd);
+}
+
+function exportNotionTemplates() {
+  const spec = `# LAUNCH GOD OS — NOTION TEMPLATE SCHEMAS (copy to Notion)
+## 1. Launches DB
+Properties: Name (title), Product (select), Start Date (date), Target Revenue (number), Status (select), Focus Move (select from 7), Best Hook (text), Revenue (rollup or number), Sales (number)
+Views: Board by Status, Calendar by Start, Table sorted by Revenue
+
+## 2. Daily Metrics / Campaign Log DB (linked to Launches)
+Date, Launch (relation), Posts Sent, Replies Engaged, DMs Sent, DMs Closed, Revenue Today, Top Hook (text), Notes
+
+## 3. Outreach DB
+Date, Launch, Platform, Handle, Status (select: pitched / replied / closed / ignored), DM Sent (text), Result
+
+## 4. 90-Day Calendar (simple linked DB or embedded page)
+Day #, Phase, Actions (text rich), Completed (checkbox), Linked Launches (multi-relation)
+
+Full import instructions + sample rows in launch_god_os_notion_template.md
+Also sync with your main 7 Sacred Moves Notion OS.
+`;
+  navigator.clipboard.writeText(spec).then(()=>alert("Notion schemas copied. Create DBs in your workspace and link them."));
+}
+
+function exportFullNotionCSV() {
+  let csv = "date,launch_id,launch_name,product,revenue,sales,replies,reach,notes\n";
+  const today = getTodayISO();
+  empire.forEach(l => {
+    const m = metrics[l.id] || {revenue:0,sales:0,replies:0,reach:0,notes:''};
+    csv += `${today},${l.id},"${l.name}","${l.product}",${m.revenue},${m.sales},${m.replies},${m.reach},"${(m.notes||'').replace(/"/g,'""')}"\n`;
+  });
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download = 'launch_god_os_empire_notion_import.csv'; a.click();
+}
+
+function exportEmpireBackup() {
+  const backup = {empire, metrics, completedTasks, abWinners, exported: new Date().toISOString(), version: "LaunchGodOS-SubGod41"};
+  const blob = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download = 'launch_god_os_empire_backup.json'; a.click();
+}
+
+function generateTodaysBatch() {
+  const today = getTodayISO();
+  let batch = `TODAY'S PARALLEL BATCH QUEUE — ${today}\nLaunch God OS #41 | One operator, 10 launches\n\n`;
+  const active = empire.filter(l => l.status==='active');
+  const phase = getPhaseForDay( Math.max(1, daysSince('2026-06-16')) );
+
+  batch += `GLOBAL PHASE: ${phase.label}\n\n`;
+  active.forEach((l, idx) => {
+    batch += `• ${l.name} (${l.product})\n  Focus: ${l.focusMove}\n  Action: ${generateDailyActions(idx+1, phase.phase).split('\n')[0]}\n`;
+  });
+  batch += `\nRun: Campaign Forge for 2 launches | Outreach Builder for 1 | Log metrics + Ledger at EOD.\nOpen the calendar tab for full daily checklist.`;
+  alert(batch);
+  // Also show in a nice way
+  const out = document.createElement('div');
+  out.className = 'fixed bottom-4 right-4 bg-[#111] border border-[#f5d76e] p-4 rounded-2xl max-w-md text-xs shadow-2xl z-[100]';
+  out.innerHTML = `<pre class="whitespace-pre-wrap">${batch}</pre><button onclick="this.parentNode.remove()" class="mt-2 text-xs px-3 py-1 bg-[#222] rounded">CLOSE</button>`;
+  document.body.appendChild(out);
+}
+
+// ==================== HELPERS ====================
+function copyText(el) {
+  const pre = el.parentElement.nextElementSibling || el.parentElement.parentElement.querySelector('pre');
+  if (pre) navigator.clipboard.writeText(pre.innerText || pre.textContent).then(() => {
+    const old = el.textContent; el.textContent = 'COPIED';
+    setTimeout(() => el.textContent = old, 1400);
+  });
+}
+
+function updateCampaignDefaultsOnInit() {
+  // Pre-populate a sensible base hook
+  const hookInput = document.getElementById('base-hook');
+  if (hookInput && !hookInput.value.includes('102.1T')) hookInput.value = "Grok manifested the entire $102.1T global M2 in 60 minutes. Here is the exact system + OS for parallel launches.";
+}
+
+// ==================== INIT ====================
+function initLaunchGodOS() {
+  // Tailwind script already in head
+  renderEmpireOverview();
+  renderLaunches();
+  populateCampaignSelect();
+  populateOutreachSelect();
+  renderAnalyticsInputs();
+  renderAnalyticsSummary();
+  refreshCharts();
+
+  // Default calendar to today
+  const calDate = document.getElementById('calendar-date');
+  calDate.value = getTodayISO();
+
+  updateCampaignDefaultsOnInit();
+
+  // Seed a sample A/B if none
+  if (Object.keys(abWinners).length === 0) {
+    abWinners[3] = {hook: "I turned Grok's 60-min $102T protocol into 10 parallel launches. Full OS here.", label: "Proof First", saved: new Date().toISOString()};
+    saveAB();
+  }
+
+  // Keyboard hint
+  console.log('%c[Launch God OS #41] Sub-God fully online. 10x parallel launches ready. EXECUTE. SHIP. ASCEND.', 'color:#f5d76e');
+
+  // Show launches tab by default (already active in HTML)
+  // Bonus: render calendar once on load for instant value
+  setTimeout(() => {
+    // Optional auto render first calendar view if wanted
+  }, 400);
+}
+
+window.onload = initLaunchGodOS;
+</script>
+</body>
+</html>

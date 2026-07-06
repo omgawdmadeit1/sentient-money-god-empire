@@ -1,0 +1,32 @@
+{
+  "product": "AlphaGenome Single Variant Analysis",
+  "version": "1.0",
+  "disclaimer": "Educational templates only. For research and learning purposes. Not for clinical use. Always validate and consult experts.",
+  "prompts": [
+    {
+      "id": "ag-1",
+      "name": "Score Single Variant",
+      "prompt": "Using AlphaGenome-style multi-modal prediction, analyze the genetic variant [VARIANT: e.g. rs113993960 or chr1:12345678 G>A hg38]. Provide delta scores (alt - ref) for gene expression, chromatin accessibility, histone marks, TF binding, splicing, and chromatin contacts. Output a markdown table sorted by largest |delta|. Add a 4-sentence mechanistic interpretation and list 3 key limitations."
+    },
+    {
+      "id": "ag-2",
+      "name": "Compare to Known Variants",
+      "prompt": "For the variant [VARIANT], compare its predicted regulatory effects to [KNOWN_VARIANT or ClinVar entry]. Use public resources. Highlight similarities/differences in modalities affected. Educational summary only."
+    },
+    {
+      "id": "ag-3",
+      "name": "Generate Analysis Report Template",
+      "prompt": "Create a structured educational report template for a single variant analysis using AlphaGenome predictions. Include sections: Variant Details, Multi-Modality Deltas (table), Mechanistic Hypothesis, Limitations & Validation Needs, Recommended Follow-up Experiments. Use placeholders for [VARIANT]."
+    },
+    {
+      "id": "ag-4",
+      "name": "Hypothesis Generation for Research",
+      "prompt": "Given the variant [VARIANT] and its top affected modalities from AlphaGenome, generate 3 testable research hypotheses. Focus on gene regulation or disease mechanism. Include suggested experiments (CRISPR, reporter assays, etc.). Educational only."
+    },
+    {
+      "id": "ag-5",
+      "name": "Empire Integration",
+      "prompt": "How would you integrate this single variant analysis workflow into the Digital Product Empire tools (Voice Command, Agent Orchestration, X-Agent, Skill Creator, ledger)? Suggest 2-3 concrete command examples or product ideas."
+    }
+  ]
+}

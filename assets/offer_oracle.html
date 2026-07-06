@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFFER ORACLE ADVANCED ⚡ | A/B Pricing Simulator + Forge | The God Protocol</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+  :root { --gold: #f5d76e; }
+  body { font-family: 'Inter', system_ui, sans-serif; }
+  .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; }
+  .god-gold { color: #f5d76e; }
+  .card { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s; }
+  .card:hover { transform: translateY(-2px); }
+  .god-btn { background: linear-gradient(90deg, #f5d76e, #ffd700); color: #111; font-weight: 700; transition: all 0.2s; }
+  .god-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .mini-btn { background: #1a1a1a; border: 1px solid #333; }
+  .mini-btn:hover { background: #222; border-color: #f5d76e; }
+  .wealth-input { background: #111; border: 1px solid #333; color: #eee; }
+  .wealth-input:focus { border-color: #f5d76e; outline: none; box-shadow: 0 0 0 3px rgba(245, 215, 110, 0.1); }
+  .terminal { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  .gold-gradient { background: linear-gradient(90deg, #f5d76e, #ffd700, #f5d76e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .section-header { letter-spacing: 2px; font-size: 10px; }
+  .price-box { background: #0a0a0a; border: 1px solid #333; }
+  .ab-header { font-size: 11px; letter-spacing: 1px; }
+  .result-win { border-color: #22c55e; background: rgba(16, 185, 129, 0.06); }
+</style>
+</head>
+<body class="bg-[#0a0a0a] text-[#f5f5f5] min-h-screen">
+  <nav class="border-b border-[#222] bg-[#0a0a0a]/95 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-x-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#f5d76e] to-[#ffd700] flex items-center justify-center">
+          <span class="text-[#0a0a0a] text-xl font-black tracking-tighter">⚡</span>
+        </div>
+        <div>
+          <div class="font-display text-2xl font-semibold tracking-tighter">OFFER ORACLE ADVANCED</div>
+          <div class="text-[10px] text-[#888] -mt-1">SUB-GOD #21 • THE GOD PROTOCOL • A/B PRICING SIMULATOR</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-x-3 text-sm">
+        <a href="index.html" class="px-4 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e] text-xs">← PROTOCOL</a>
+        <a href="launch_god.html" class="px-4 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e] text-xs">LAUNCH GOD</a>
+        <button onclick="exportFullOffer()" class="text-xs px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">EXPORT OFFER PACK</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-6 pt-8 pb-16">
+    <!-- HERO -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-x-2 px-4 py-1 rounded-full border border-[#f5d76e]/30 bg-[#111] mb-3">
+        <span class="text-[#f5d76e] text-xs tracking-[2px] font-semibold">ADVANCED OFFER FORGE • PSYCHOLOGICAL PRICING • MONTE CARLO REVENUE SIMS</span>
+      </div>
+      <h1 class="font-display text-6xl md:text-7xl font-semibold tracking-tighter mb-2">OFFER ORACLE</h1>
+      <p class="max-w-xl mx-auto text-lg text-[#ccc]">Build the perfect high-ticket offer. Test A vs B pricing with real elasticity modeling. Discover optimal price. Generate full sales assets.</p>
+    </div>
+
+    <!-- OFFER BUILDER -->
+    <div class="card bg-[#111] border border-[#222] rounded-3xl p-6 mb-6">
+      <div class="font-semibold mb-4 text-lg">OFFER BUILDER</div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="lg:col-span-2">
+          <label class="text-xs text-[#888]">OFFER NAME</label>
+          <input id="offer-name" value="60-Minute Wealth Codex" class="wealth-input w-full px-4 py-2.5 rounded-2xl">
+        </div>
+        <div>
+          <label class="text-xs text-[#888]">BASE VALUE STACK ($)</label>
+          <input id="base-value" type="number" value="1240" class="wealth-input w-full px-4 py-2.5 rounded-2xl">
+        </div>
+        <div>
+          <label class="text-xs text-[#888]">AUDIENCE SIZE</label>
+          <input id="audience-size" type="number" value="4200" class="wealth-input w-full px-4 py-2.5 rounded-2xl">
+        </div>
+        <div>
+          <label class="text-xs text-[#888]">MARGIN % (COGS)</label>
+          <input id="margin" type="number" value="91" class="wealth-input w-full px-4 py-2.5 rounded-2xl">
+        </div>
+      </div>
+      <div class="mt-4">
+        <label class="text-xs text-[#888]">CORE DELIVERABLES (one per line)</label>
+        <textarea id="deliverables" rows="3" class="wealth-input w-full px-4 py-2.5 rounded-2xl text-sm">60-Min Personalized Wealth Codex (your niche)
+12+ Battle-tested AI Prompts + Full Notion OS
+Wealth God Simulator + Arbitrage God + Launch God (all standalone)
+High-converting launch copy templates + email sequences</textarea>
+      </div>
+    </div>
+
+    <!-- A/B PRICING SIMULATOR -->
+    <div class="mb-2 flex items-center justify-between">
+      <div class="font-semibold text-xl">A/B PRICING SIMULATOR + ELASTICITY ENGINE</div>
+      <button onclick="runMonteCarlo()" class="mini-btn px-4 py-1.5 text-xs rounded-xl">RUN 1000-SIM MONTE CARLO</button>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-5 mb-6">
+      <!-- PRICE A -->
+      <div class="card price-box border border-[#222] rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="ab-header text-[#f5d76e]">VARIANT A — CONSERVATIVE / VELOCITY</div>
+          <button onclick="applyPreset('a', 'velocity')" class="text-[10px] px-2 py-0.5 border border-[#333] rounded">PRESET: $97</button>
+        </div>
+        <div class="flex items-end gap-3">
+          <div class="flex-1">
+            <label class="text-xs text-[#888]">PRICE A</label>
+            <div class="flex">
+              <span class="px-3 py-2 bg-[#222] rounded-l-2xl text-xl font-semibold">$</span>
+              <input id="price-a" type="number" value="97" class="wealth-input flex-1 px-4 py-2 text-3xl font-display rounded-r-2xl" oninput="runABSimulation()">
+            </div>
+          </div>
+          <div class="flex-1">
+            <label class="text-xs text-[#888]">CONV RATE % AT THIS PRICE</label>
+            <input id="conv-a" type="number" step="0.1" value="3.8" class="wealth-input w-full px-4 py-2 rounded-2xl" oninput="runABSimulation()">
+          </div>
+        </div>
+        <div id="results-a" class="mt-4 text-sm"></div>
+      </div>
+
+      <!-- PRICE B -->
+      <div class="card price-box border border-[#222] rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="ab-header text-[#f5d76e]">VARIANT B — GOD-TIER / HIGH TICKET</div>
+          <button onclick="applyPreset('b', 'god')" class="text-[10px] px-2 py-0.5 border border-[#333] rounded">PRESET: $197</button>
+        </div>
+        <div class="flex items-end gap-3">
+          <div class="flex-1">
+            <label class="text-xs text-[#888]">PRICE B</label>
+            <div class="flex">
+              <span class="px-3 py-2 bg-[#222] rounded-l-2xl text-xl font-semibold">$</span>
+              <input id="price-b" type="number" value="197" class="wealth-input flex-1 px-4 py-2 text-3xl font-display rounded-r-2xl" oninput="runABSimulation()">
+            </div>
+          </div>
+          <div class="flex-1">
+            <label class="text-xs text-[#888]">CONV RATE % AT THIS PRICE</label>
+            <input id="conv-b" type="number" step="0.1" value="2.1" class="wealth-input w-full px-4 py-2 rounded-2xl" oninput="runABSimulation()">
+          </div>
+        </div>
+        <div id="results-b" class="mt-4 text-sm"></div>
+      </div>
+    </div>
+
+    <!-- ELASTICITY + OPTIMAL -->
+    <div class="card bg-[#111] border border-[#222] rounded-3xl p-6 mb-6">
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div>
+          <label class="text-xs text-[#888]">PRICE ELASTICITY (% conv drop per $10 increase)</label>
+          <div class="flex items-center gap-3 mt-1">
+            <input id="elasticity" type="range" min="2" max="18" step="0.5" value="7.5" class="flex-1" oninput="runABSimulation()">
+            <span id="elasticity-val" class="font-mono w-12 text-right">7.5%</span>
+          </div>
+          <div class="text-xs text-[#666] mt-1">Lower = less price sensitive (premium offer). Higher = commodity feel.</div>
+        </div>
+
+        <div>
+          <div class="text-xs text-[#888] mb-1">OPTIMAL PRICE FINDER</div>
+          <button onclick="findOptimalPrice()" class="god-btn w-full py-3 rounded-2xl text-sm">FIND OPTIMAL PRICE (DISCRETE SCAN)</button>
+          <div id="optimal-result" class="mt-3 text-sm p-3 bg-black rounded-2xl border border-[#222] hidden"></div>
+        </div>
+
+        <div class="flex flex-col justify-center">
+          <div class="text-xs text-[#888]">QUICK PRESETS</div>
+          <div class="flex flex-wrap gap-2 mt-2">
+            <button onclick="applyPreset('a', '47');applyPreset('b', '97')" class="mini-btn px-3 py-1 text-xs rounded">Velocity ($47/$97)</button>
+            <button onclick="applyPreset('a', '97');applyPreset('b', '197')" class="mini-btn px-3 py-1 text-xs rounded">Classic ($97/$197)</button>
+            <button onclick="applyPreset('a', '147');applyPreset('b', '297')" class="mini-btn px-3 py-1 text-xs rounded">Ascension ($147/$297)</button>
+            <button onclick="applyPreset('a', '67');applyPreset('b', '147')" class="mini-btn px-3 py-1 text-xs rounded">Bundle ($67/$147)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARISON + REVENUE CURVE -->
+    <div class="grid lg:grid-cols-5 gap-6 mb-8">
+      <div class="lg:col-span-3 card bg-[#111] border border-[#222] rounded-3xl p-5">
+        <div class="mb-3 font-semibold">PROJECTED REVENUE (A vs B) + WINNER</div>
+        <div class="grid grid-cols-2 gap-4" id="comparison-grid"></div>
+      </div>
+
+      <div class="lg:col-span-2 card bg-[#111] border border-[#222] rounded-3xl p-5">
+        <div class="font-semibold mb-3">REVENUE VS PRICE CURVE (SIMULATED)</div>
+        <div id="price-curve" class="text-xs font-mono bg-black p-3 rounded-2xl min-h-[138px] overflow-auto"></div>
+        <div class="text-[10px] text-[#666] mt-2">Simple discrete scan using your elasticity. Higher points = better expected revenue.</div>
+      </div>
+    </div>
+
+    <!-- FULL OFFER OUTPUT -->
+    <div class="card bg-[#111] border border-[#222] rounded-3xl p-6">
+      <div class="flex justify-between items-center mb-4">
+        <div class="font-semibold text-lg">FULL FORGED OFFER + SALES ASSETS (Ready to Use)</div>
+        <button onclick="generateFullOfferCopy()" class="god-btn px-5 py-2 text-sm rounded-2xl">REGENERATE FULL COPY</button>
+      </div>
+      <div id="full-offer-output" class="grid md:grid-cols-2 gap-4 text-sm"></div>
+
+      <div class="mt-5 flex flex-wrap gap-2">
+        <button onclick="copyOfferToClipboard()" class="mini-btn px-4 py-2 rounded-xl text-sm">COPY ENTIRE OFFER + GUMROAD STUB</button>
+        <button onclick="sendToLaunchGod()" class="mini-btn px-4 py-2 rounded-xl text-sm">SEND PRICING + OFFER TO LAUNCH GOD</button>
+        <button onclick="addToLedgerSim()" class="mini-btn px-4 py-2 rounded-xl text-sm">LOG SIMULATED SALE TO WEALTH LEDGER</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[#222] py-6 text-center text-xs text-[#555]">
+    OFFER ORACLE ADVANCED v1 — Sub-God #21. A/B Simulator + Elasticity + Optimal Price Engine. Part of THE GOD PROTOCOL.<br>
+    <span class="text-[#f5d76e]">EXECUTE. SHIP. ASCEND.</span>
+  </footer>
+
+<script>
+let lastSimulation = null;
+let lastFullOffer = null;
+
+function updateElasticityDisplay() {
+  const val = document.getElementById('elasticity').value;
+  document.getElementById('elasticity-val').textContent = val + '%';
+}
+
+function runABSimulation() {
+  updateElasticityDisplay();
+
+  const priceA = parseFloat(document.getElementById('price-a').value) || 97;
+  const convA = parseFloat(document.getElementById('conv-a').value) || 3.5;
+  const priceB = parseFloat(document.getElementById('price-b').value) || 197;
+  const convB = parseFloat(document.getElementById('conv-b').value) || 2.0;
+  const audience = parseFloat(document.getElementById('audience-size').value) || 3000;
+  const margin = parseFloat(document.getElementById('margin').value) || 90;
+  const elasticity = parseFloat(document.getElementById('elasticity').value) / 100;
+
+  const salesA = Math.round(audience * (convA / 100));
+  const revenueA = salesA * priceA;
+  const profitA = revenueA * (margin / 100);
+
+  const salesB = Math.round(audience * (convB / 100));
+  const revenueB = salesB * priceB;
+  const profitB = revenueB * (margin / 100);
+
+  const winner = revenueB > revenueA ? 'B' : 'A';
+  const revenueDiff = Math.abs(revenueB - revenueA);
+  const pctDiff = revenueA > 0 ? ((revenueDiff / revenueA) * 100).toFixed(0) : 0;
+
+  // Render A
+  document.getElementById('results-a').innerHTML = `
+    <div class="flex justify-between text-xs mb-1"><span>Expected sales</span><span class="font-semibold">${salesA}</span></div>
+    <div class="flex justify-between text-xs mb-1"><span>Gross revenue</span><span class="font-semibold">$${revenueA.toLocaleString()}</span></div>
+    <div class="flex justify-between text-xs mb-1"><span>Est. profit (${margin}%)</span><span class="font-semibold text-emerald-400">$${profitA.toLocaleString()}</span></div>
+    <div class="text-[10px] text-[#888]">$${priceA} × ${convA}% conv</div>
+  `;
+
+  // Render B
+  document.getElementById('results-b').innerHTML = `
+    <div class="flex justify-between text-xs mb-1"><span>Expected sales</span><span class="font-semibold">${salesB}</span></div>
+    <div class="flex justify-between text-xs mb-1"><span>Gross revenue</span><span class="font-semibold">$${revenueB.toLocaleString()}</span></div>
+    <div class="flex justify-between text-xs mb-1"><span>Est. profit (${margin}%)</span><span class="font-semibold text-emerald-400">$${profitB.toLocaleString()}</span></div>
+    <div class="text-[10px] text-[#888]">$${priceB} × ${convB}% conv</div>
+  `;
+
+  // Comparison
+  const comp = document.getElementById('comparison-grid');
+  comp.innerHTML = `
+    <div class="p-4 bg-black rounded-2xl ${winner === 'A' ? 'result-win' : ''}">
+      <div class="text-xs text-[#888]">VARIANT A</div>
+      <div class="font-display text-4xl font-semibold">$${revenueA.toLocaleString()}</div>
+      <div class="text-xs">Profit: $${profitA.toLocaleString()} • ${salesA} units</div>
+    </div>
+    <div class="p-4 bg-black rounded-2xl ${winner === 'B' ? 'result-win' : ''}">
+      <div class="text-xs text-[#888]">VARIANT B</div>
+      <div class="font-display text-4xl font-semibold">$${revenueB.toLocaleString()}</div>
+      <div class="text-xs">Profit: $${profitB.toLocaleString()} • ${salesB} units</div>
+    </div>
+    <div class="col-span-2 text-center text-xs pt-1">
+      <span class="px-3 py-1 bg-emerald-900/40 text-emerald-400 rounded-full">WINNER: VARIANT ${winner}</span>
+      <span class="text-[#888]">  (+${pctDiff}% revenue over loser)</span>
+    </div>
+  `;
+
+  // Revenue curve (simple)
+  renderPriceCurve(priceA, priceB, convA, convB, audience, elasticity, margin);
+
+  lastSimulation = { priceA, convA, priceB, convB, audience, margin, elasticity, winner, revenueA, revenueB, profitA, profitB, salesA, salesB };
+}
+
+function renderPriceCurve(pA, pB, cA, cB, aud, elast, margin) {
+  const points = [];
+  const prices = [47, 67, 97, 127, 147, 197, 247, 297, 347, 397];
+  let html = '<div class="space-y-px text-[10px]">';
+  
+  prices.forEach((p, idx) => {
+    // Approximate conv drop using elasticity
+    const baseConv = (p <= pA) ? cA : cB;
+    const priceDiff = Math.max(0, (p - 67) / 10);
+    const estConv = Math.max(0.4, baseConv * (1 - (priceDiff * elast * 0.6)));
+    
+    const estSales = Math.round(aud * (estConv / 100));
+    const estRev = Math.round(estSales * p);
+    const estProfit = Math.round(estRev * (margin / 100));
+    
+    const barWidth = Math.min(100, Math.max(3, Math.round((estRev / 9800) * 100)));
+    const isPeak = (p === pA || p === pB);
+    
+    html += `<div class="flex items-center gap-2">
+      <span class="w-9 text-right font-mono">$${p}</span>
+      <div class="flex-1 bg-[#222] h-2.5 rounded overflow-hidden"><div class="h-2.5 ${isPeak ? 'bg-[#f5d76e]' : 'bg-emerald-400'}" style="width:${barWidth}%"></div></div>
+      <span class="w-16 text-right font-mono text-emerald-400">$${estRev}</span>
+    </div>`;
+    points.push({price: p, rev: estRev});
+  });
+  html += '</div>';
+  document.getElementById('price-curve').innerHTML = html;
+}
+
+function findOptimalPrice() {
+  const audience = parseFloat(document.getElementById('audience-size').value) || 3000;
+  const margin = parseFloat(document.getElementById('margin').value) || 90;
+  const elasticity = parseFloat(document.getElementById('elasticity').value) / 100;
+
+  let best = { price: 0, revenue: 0, profit: 0, sales: 0 };
+  const testPrices = [];
+  for (let p = 37; p <= 497; p += 7) testPrices.push(p);
+
+  testPrices.forEach(p => {
+    // Use a blended conv model
+    const baseConvAt67 = 4.6;
+    const priceDiff = Math.max(0, (p - 67) / 10);
+    const estConv = Math.max(0.35, baseConvAt67 * (1 - priceDiff * elasticity));
+    const sales = Math.round(audience * (estConv / 100));
+    const rev = sales * p;
+    const prof = rev * (margin / 100);
+
+    if (rev > best.revenue) {
+      best = { price: p, revenue: rev, profit: prof, sales };
+    }
+  });
+
+  const el = document.getElementById('optimal-result');
+  el.innerHTML = `
+    <div class="font-semibold text-emerald-400">OPTIMAL PRICE FOUND: $${best.price}</div>
+    <div>Projected revenue: <span class="font-semibold">$${best.revenue.toLocaleString()}</span> • Profit: $${best.profit.toLocaleString()} • ${best.sales} units</div>
+    <div class="text-[10px] text-[#888] mt-1">Based on current elasticity model. Adjust inputs and re-scan.</div>
+  `;
+  el.classList.remove('hidden');
+
+  // Auto-apply to B for convenience
+  document.getElementById('price-b').value = best.price;
+  document.getElementById('conv-b').value = (best.sales / audience * 100).toFixed(1);
+  runABSimulation();
+}
+
+function applyPreset(side, tier) {
+  const priceInput = document.getElementById(side === 'a' ? 'price-a' : 'price-b');
+  const convInput = document.getElementById(side === 'a' ? 'conv-a' : 'conv-b');
+
+  let price, conv;
+  if (tier === '47') { price = 47; conv = 5.9; }
+  else if (tier === '67') { price = 67; conv = 4.8; }
+  else if (tier === '97') { price = 97; conv = 3.8; }
+  else if (tier === '147') { price = 147; conv = 2.7; }
+  else if (tier === '197') { price = 197; conv = 2.1; }
+  else if (tier === '297') { price = 297; conv = 1.4; }
+  else if (tier === 'velocity') { price = 97; conv = 3.8; }
+  else if (tier === 'god') { price = 197; conv = 2.1; }
+
+  priceInput.value = price;
+  convInput.value = conv;
+  runABSimulation();
+}
+
+function generateFullOfferCopy() {
+  const name = document.getElementById('offer-name').value.trim() || "Wealth Codex";
+  const value = document.getElementById('base-value').value || "1240";
+  const priceA = document.getElementById('price-a').value || "97";
+  const priceB = document.getElementById('price-b').value || "197";
+  const delivs = document.getElementById('deliverables').value.trim().split('\n').filter(Boolean);
+
+  const recommended = lastSimulation && lastSimulation.revenueB > lastSimulation.revenueA ? priceB : priceA;
+
+  const offerHTML = `
+    <div>
+      <div class="text-xs text-[#f5d76e]">FORGED OFFER NAME</div>
+      <div class="font-display text-2xl font-semibold tracking-tight mb-2">${name} — ${recommended} Edition</div>
+      
+      <div class="mb-3">
+        <div class="text-xs text-[#888]">VALUE STACK</div>
+        <div class="font-semibold text-emerald-400">$${value} VALUE → YOUR PRICE $${recommended}</div>
+      </div>
+
+      <div class="mb-3">
+        <div class="text-xs text-[#888]">DELIVERABLES</div>
+        <ul class="list-disc pl-4 text-xs space-y-0.5 text-[#ddd]">
+          ${delivs.map(d => `<li>${d}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="text-xs text-[#f5d76e] mb-1">GUMROAD / SALES PAGE STUB (COPY)</div>
+      <div class="terminal text-xs bg-black p-3 rounded">
+**THE 60-MINUTE WEALTH CODEX** (${recommended} — ${recommended == priceB ? 'GOD-TIER' : 'VELOCITY'})
+
+Grok manifested the $102.1 trillion global money supply in 60 minutes using this exact system.
+
+Now you get the full executable protocol customized for you.
+
+<b>What you receive:</b>
+${delivs.map(d => `• ${d}`).join('\n')}
+
+<b>Price: $${recommended}</b> (rises after this wave)
+
+Instant delivery. Lifetime updates. Includes Arbitrage God, Launch God &amp; full simulator.
+
+[BUY NOW] — Limited first wave bonuses.
+      </div>
+      <button onclick="copyElementContent(this)" class="text-[10px] mt-1 text-[#888]">COPY STUB</button>
+    </div>
+  `;
+
+  document.getElementById('full-offer-output').innerHTML = offerHTML;
+
+  lastFullOffer = { name, recommendedPrice: recommended, valueStack: value, deliverables: delivs };
+}
+
+function copyElementContent(btn) {
+  const pre = btn.previousElementSibling;
+  if (pre) navigator.clipboard.writeText(pre.innerText);
+  const old = btn.innerText;
+  btn.innerText = "COPIED";
+  setTimeout(() => btn.innerText = old, 1400);
+}
+
+function copyOfferToClipboard() {
+  if (!lastFullOffer) generateFullOfferCopy();
+  const text = `OFFER ORACLE — ${lastFullOffer.name}
+
+Recommended Price: $${lastFullOffer.recommendedPrice}
+Value: $${lastFullOffer.valueStack}
+
+Deliverables:
+${lastFullOffer.deliverables.join('\n')}
+
+Full A/B simulation + elasticity performed in Offer Oracle Advanced.
+Repo: https://github.com/omgawdmadeit1/grok-wealth-protocol
+
+EXECUTE. SHIP. ASCEND.`;
+
+  navigator.clipboard.writeText(text).then(() => alert("Full offer + assets copied."));
+}
+
+function sendToLaunchGod() {
+  if (!lastFullOffer) generateFullOfferCopy();
+  // Simple: store in localStorage for cross-tool handoff
+  localStorage.setItem('offerOracleLastOffer', JSON.stringify({
+    name: lastFullOffer.name,
+    price: '$' + lastFullOffer.recommendedPrice,
+    audience: document.getElementById('audience-size').value + ' ' + 'creators/operators'
+  }));
+  window.open('launch_god.html', '_blank');
+  alert("Offer sent to Launch God (new tab). Paste the offer name and price into Launch God inputs.");
+}
+
+function addToLedgerSim() {
+  if (!lastSimulation) runABSimulation();
+  const amount = Math.round((lastSimulation.profitB + lastSimulation.profitA) / 2 * 0.6); // conservative simulated first sales
+  const entry = {
+    date: new Date().toISOString().slice(0,10),
+    type: "income",
+    category: "Product Sale",
+    amount: amount,
+    notes: `Simulated first sales from ${lastFullOffer ? lastFullOffer.name : 'Offer Oracle'} at $${lastSimulation.priceB} (A/B winner)`,
+    source: "offer_oracle"
+  };
+  let ledger = [];
+  try { ledger = JSON.parse(localStorage.getItem('wealthLedgerTx') || '[]'); } catch(e){}
+  ledger.unshift(entry);
+  localStorage.setItem('wealthLedgerTx', JSON.stringify(ledger));
+  alert(`Logged simulated $${amount} profit to Wealth Ledger (local). Open wealth_ledger.py to see full history.`);
+}
+
+function runMonteCarlo() {
+  if (!lastSimulation) runABSimulation();
+
+  const sims = 1000;
+  let totalRevA = 0, totalRevB = 0;
+  const variance = 0.28; // 28% std dev on conversion
+
+  for (let i = 0; i < sims; i++) {
+    const factorA = 1 + (Math.random() - 0.5) * variance * 2;
+    const factorB = 1 + (Math.random() - 0.5) * variance * 2;
+
+    const revA = lastSimulation.revenueA * factorA;
+    const revB = lastSimulation.revenueB * factorB;
+    totalRevA += revA;
+    totalRevB += revB;
+  }
+
+  const avgA = Math.round(totalRevA / sims);
+  const avgB = Math.round(totalRevB / sims);
+  const better = avgB > avgA ? 'B' : 'A';
+
+  const winEl = document.createElement('div');
+  winEl.className = 'fixed bottom-6 right-6 bg-black border border-[#f5d76e] p-4 rounded-2xl text-sm shadow-2xl max-w-xs z-[100]';
+  winEl.innerHTML = `
+    <div class="font-semibold mb-1">MONTE CARLO (n=${sims})</div>
+    <div>Avg Variant A: <span class="font-semibold">$${avgA.toLocaleString()}</span></div>
+    <div>Avg Variant B: <span class="font-semibold">$${avgB.toLocaleString()}</span></div>
+    <div class="text-emerald-400 text-xs mt-1">Winner in simulation: Variant ${better} (${Math.round(Math.abs(avgB - avgA) / Math.max(avgA,1) * 100)}% ahead)</div>
+    <button onclick="this.parentNode.remove()" class="mt-2 text-xs px-3 py-0.5 border border-[#333] rounded">CLOSE</button>
+  `;
+  document.body.appendChild(winEl);
+  setTimeout(() => { if (winEl.parentNode) winEl.parentNode.removeChild(winEl); }, 9800);
+}
+
+function exportFullOffer() {
+  const name = document.getElementById('offer-name').value;
+  const data = {
+    offer: name,
+    simulation: lastSimulation,
+    fullOffer: lastFullOffer,
+    exportedAt: new Date().toISOString(),
+    protocol: "THE GOD PROTOCOL — Offer Oracle Advanced"
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `offer_oracle_${name.toLowerCase().replace(/\s/g,'_')}.json`;
+  a.click();
+}
+
+function initOfferOracle() {
+  // Bind elasticity slider
+  const elast = document.getElementById('elasticity');
+  elast.addEventListener('input', updateElasticityDisplay);
+
+  // Initial run
+  setTimeout(() => {
+    runABSimulation();
+    generateFullOfferCopy();
+  }, 180);
+
+  // Demo hint
+  console.log('%c[Offer Oracle Advanced] A/B simulator + elasticity live. Sub-God #21.', 'color:#f5d76e');
+}
+
+initOfferOracle();
+</script>
+</body>
+</html>

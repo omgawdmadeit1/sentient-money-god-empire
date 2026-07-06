@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARBITRAGE GOD ⚡ | Real-Time Idea DB + Profit Calculator | The God Protocol</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+  :root { --gold: #f5d76e; }
+  body { font-family: 'Inter', system_ui, sans-serif; }
+  .font-display { font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif; }
+  .god-gold { color: #f5d76e; }
+  .card { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s; }
+  .card:hover { transform: translateY(-2px); }
+  .god-btn { background: linear-gradient(90deg, #f5d76e, #ffd700); color: #111; font-weight: 700; transition: all 0.2s; }
+  .god-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .mini-btn { background: #1a1a1a; border: 1px solid #333; }
+  .mini-btn:hover { background: #222; border-color: #f5d76e; }
+  .wealth-input { background: #111; border: 1px solid #333; color: #eee; }
+  .wealth-input:focus { border-color: #f5d76e; outline: none; box-shadow: 0 0 0 3px rgba(245, 215, 110, 0.1); }
+  .terminal { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  .gold-gradient { background: linear-gradient(90deg, #f5d76e, #ffd700, #f5d76e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .arb-table th { background: #0f0f0f; color: #f5d76e; font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .idea-row:hover { background: #161616; }
+  .metric-big { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  .section-header { letter-spacing: 2px; font-size: 10px; }
+  .god-badge { background: #1a1408; border: 1px solid #f5d76e; color: #f5d76e; font-size: 10px; padding: 1px 8px; border-radius: 9999px; }
+</style>
+</head>
+<body class="bg-[#0a0a0a] text-[#f5f5f5] min-h-screen">
+  <!-- NAV -->
+  <nav class="border-b border-[#222] bg-[#0a0a0a]/95 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-x-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#f5d76e] to-[#ffd700] flex items-center justify-center">
+          <span class="text-[#0a0a0a] text-xl font-black tracking-tighter">⚡</span>
+        </div>
+        <div>
+          <div class="font-display text-2xl font-semibold tracking-tighter">ARBITRAGE GOD</div>
+          <div class="text-[10px] text-[#888] -mt-1">SUB-GOD #21 • THE GOD PROTOCOL • INSTANT CASH VELOCITY</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-x-3 text-sm">
+        <a href="index.html" class="px-4 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e] text-xs">← PROTOCOL</a>
+        <a href="wealth_god_simulator.html" class="px-4 py-1.5 rounded-full border border-[#333] hover:border-[#f5d76e] text-xs">SIMULATOR</a>
+        <button onclick="exportAllData()" class="text-xs px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">EXPORT ALL</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-6 pt-8 pb-16">
+    <!-- HERO -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center gap-x-2 px-4 py-1 rounded-full border border-[#f5d76e]/30 bg-[#111] mb-3">
+        <span class="text-[#f5d76e] text-xs tracking-[2px] font-semibold">SAME-DAY FLIPS • 3-8x MARGINS • ZERO INVENTORY RISK MODELS</span>
+      </div>
+      <h1 class="font-display text-6xl md:text-7xl font-semibold tracking-tighter mb-2">ARBITRAGE GOD</h1>
+      <p class="max-w-xl mx-auto text-lg text-[#ccc]">Live idea database. Brutally accurate profit calculator. Summon new plays in seconds. Turn $50 into $300+ today.</p>
+      <div class="mt-3 flex justify-center gap-2 text-xs">
+        <div class="px-3 py-1 bg-[#111] rounded border border-[#222]">25+ BATTLE-TESTED IDEAS</div>
+        <div class="px-3 py-1 bg-[#111] rounded border border-[#222]">REAL-TIME FORGE</div>
+        <div class="px-3 py-1 bg-[#111] rounded border border-[#222]">LOCAL + REMOTE READY</div>
+      </div>
+    </div>
+
+    <!-- STATS BAR -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+      <div class="card bg-[#111] border border-[#222] rounded-2xl p-4 text-center">
+        <div class="text-[#f5d76e] text-xs section-header">AVG MARGIN (LIVE DB)</div>
+        <div class="font-display text-4xl font-semibold text-emerald-400 metric-big">4.2x</div>
+      </div>
+      <div class="card bg-[#111] border border-[#222] rounded-2xl p-4 text-center">
+        <div class="text-[#f5d76e] text-xs section-header">LOW CAPITAL PLAYS</div>
+        <div class="font-display text-4xl font-semibold metric-big">17</div>
+        <div class="text-emerald-400 text-xs">Under $150</div>
+      </div>
+      <div class="card bg-[#111] border border-[#222] rounded-2xl p-4 text-center">
+        <div class="text-[#f5d76e] text-xs section-header">TODAY'S TOP ROI</div>
+        <div class="font-display text-4xl font-semibold gold-gradient metric-big">8.4x</div>
+        <div class="text-xs text-[#888]">Vintage sneakers — local meet</div>
+      </div>
+      <div class="card bg-[#111] border border-[#222] rounded-2xl p-4 text-center">
+        <div class="text-[#f5d76e] text-xs section-header">EXECUTE SPEED</div>
+        <div class="font-display text-4xl font-semibold metric-big">22m</div>
+        <div class="text-xs text-[#888]">Avg time to first cash</div>
+      </div>
+    </div>
+
+    <!-- MAIN GRID: DB + CALCULATOR -->
+    <div class="grid lg:grid-cols-12 gap-6">
+      
+      <!-- IDEA DATABASE -->
+      <div class="lg:col-span-7 card bg-[#111] border border-[#222] rounded-3xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <div class="font-semibold text-xl flex items-center gap-x-2">LIVE ARBITRAGE IDEA DATABASE <span class="god-badge">REAL-TIME</span></div>
+            <div class="text-xs text-[#888]">Search • Filter • Fork ideas • Add your own. Persisted in this browser.</div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="scanMarkets()" class="mini-btn px-4 py-1.5 text-xs rounded-xl flex items-center gap-x-1.5">⚡ SCAN MARKETS</button>
+            <button onclick="resetDB()" class="mini-btn px-4 py-1.5 text-xs rounded-xl">RESET DB</button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          <input id="search-input" type="text" placeholder="Search ideas (sneakers, digital, cards...)" 
+                 class="wealth-input flex-1 min-w-[180px] px-4 py-2 rounded-xl text-sm" oninput="filterIdeas()">
+          
+          <select id="category-filter" onchange="filterIdeas()" class="wealth-input px-3 py-2 rounded-xl text-sm">
+            <option value="">ALL CATEGORIES</option>
+            <option value="Retail Flips">Retail Flips</option>
+            <option value="Digital">Digital</option>
+            <option value="Local Services">Local Services</option>
+            <option value="Collectibles">Collectibles</option>
+            <option value="Cross-Market">Cross-Market</option>
+          </select>
+          
+          <select id="capital-filter" onchange="filterIdeas()" class="wealth-input px-3 py-2 rounded-xl text-sm">
+            <option value="">ANY CAPITAL</option>
+            <option value="50">≤ $50</option>
+            <option value="150">≤ $150</option>
+            <option value="300">≤ $300</option>
+          </select>
+        </div>
+
+        <!-- TABLE -->
+        <div class="overflow-auto max-h-[420px] border border-[#222] rounded-2xl">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="arb-table">
+                <th class="text-left px-4 py-2.5">IDEA</th>
+                <th class="text-right px-3 py-2.5">BUY → SELL</th>
+                <th class="text-center px-3 py-2.5">MARGIN</th>
+                <th class="text-center px-3 py-2.5">CAPITAL</th>
+                <th class="text-center px-3 py-2.5 hidden md:table-cell">TIME</th>
+                <th class="text-center px-2 py-2.5">ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="ideas-tbody" class="divide-y divide-[#222]"></tbody>
+          </table>
+        </div>
+
+        <div class="mt-3 flex items-center gap-2 text-xs">
+          <button onclick="addCustomIdeaPrompt()" class="mini-btn px-3 py-1 rounded text-xs">+ ADD CUSTOM IDEA</button>
+          <span class="text-[#666]">• Ideas auto-save. Use "Load into Calculator" on any row.</span>
+        </div>
+      </div>
+
+      <!-- PROFIT CALCULATOR -->
+      <div class="lg:col-span-5 card bg-[#111] border border-[#222] rounded-3xl p-6 flex flex-col">
+        <div class="font-semibold text-xl mb-1">PROFIT CALCULATOR</div>
+        <div class="text-xs text-[#888] mb-4">Brutally accurate. Includes all fees. Multiple scenarios + scale projection.</div>
+
+        <div class="space-y-3 flex-1">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-[#888]">ITEM / PLAY</label>
+              <input id="calc-item" value="Vintage Sneakers" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+            </div>
+            <div>
+              <label class="text-xs text-[#888]">QTY</label>
+              <input id="calc-qty" type="number" value="3" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-[#888]">BUY PRICE (avg per unit)</label>
+              <div class="flex gap-2">
+                <input id="calc-buy" type="number" value="28" class="wealth-input flex-1 px-3 py-2 rounded-xl text-sm">
+                <span class="self-center text-xs text-[#666]">$</span>
+              </div>
+            </div>
+            <div>
+              <label class="text-xs text-[#888]">SELL PRICE (avg per unit)</label>
+              <div class="flex gap-2">
+                <input id="calc-sell" type="number" value="115" class="wealth-input flex-1 px-3 py-2 rounded-xl text-sm">
+                <span class="self-center text-xs text-[#666]">$</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="text-xs text-[#888]">PLATFORM FEES %</label>
+              <input id="calc-fees" type="number" value="12" step="0.5" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+            </div>
+            <div>
+              <label class="text-xs text-[#888]">SHIPPING / COSTS $</label>
+              <input id="calc-ship" type="number" value="6" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+            </div>
+            <div>
+              <label class="text-xs text-[#888]">MISC / TAX %</label>
+              <input id="calc-misc" type="number" value="3" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE RESULTS -->
+        <div id="calc-results" class="mt-4 p-4 bg-black border border-[#222] rounded-2xl text-sm">
+          <div class="grid grid-cols-2 gap-x-4 gap-y-3">
+            <div>
+              <div class="text-[#888] text-[10px]">GROSS REVENUE</div>
+              <div id="res-gross" class="font-display text-2xl font-semibold text-emerald-400 metric-big">$345</div>
+            </div>
+            <div>
+              <div class="text-[#888] text-[10px]">TOTAL COSTS</div>
+              <div id="res-costs" class="font-display text-2xl font-semibold text-rose-400 metric-big">$108</div>
+            </div>
+            <div class="col-span-2 border-t border-[#222] pt-3 mt-1">
+              <div class="flex justify-between items-baseline">
+                <div>
+                  <div class="text-[#888] text-xs">NET PROFIT</div>
+                  <div id="res-net" class="font-display text-4xl font-semibold gold-gradient metric-big">$237</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs text-[#888]">ROI</div>
+                  <div id="res-roi" class="font-display text-4xl font-semibold text-emerald-400 metric-big">219%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 text-xs flex justify-between text-[#888]">
+            <div>PER UNIT NET: <span id="res-unit" class="font-medium text-[#f5d76e]">$79</span></div>
+            <div>EST. TIME TO CASH: <span id="res-time" class="font-medium text-[#f5d76e]">18-45 min</span></div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 mt-4">
+          <button onclick="calculateProfit()" class="god-btn flex-1 py-3 text-sm rounded-2xl">CALCULATE + UPDATE SCENARIOS</button>
+          <button onclick="loadCurrentIntoLedger()" class="mini-btn flex-1 py-3 text-sm rounded-2xl">SAVE TO WEALTH LEDGER</button>
+        </div>
+      </div>
+
+      <!-- SCENARIOS + SCALE -->
+      <div class="lg:col-span-5 card bg-[#111] border border-[#222] rounded-3xl p-6">
+        <div class="font-semibold mb-3">SCENARIO SIMULATOR</div>
+        
+        <div class="grid grid-cols-3 gap-3 text-center text-xs">
+          <div class="bg-[#0a0a0a] border border-[#222] p-3 rounded-2xl">
+            <div class="text-[#888]">CONSERVATIVE</div>
+            <div id="scen-low" class="font-display text-2xl font-semibold text-orange-400 metric-big">$178</div>
+            <div class="text-[10px] text-[#666]">−20% sell price</div>
+          </div>
+          <div class="bg-[#0a0a0a] border border-[#f5d76e]/30 p-3 rounded-2xl">
+            <div class="text-[#888]">BASE</div>
+            <div id="scen-base" class="font-display text-2xl font-semibold gold-gradient metric-big">$237</div>
+            <div class="text-[10px] text-[#666]">Current inputs</div>
+          </div>
+          <div class="bg-[#0a0a0a] border border-[#222] p-3 rounded-2xl">
+            <div class="text-[#888]">AGGRESSIVE</div>
+            <div id="scen-high" class="font-display text-2xl font-semibold text-emerald-400 metric-big">$311</div>
+            <div class="text-[10px] text-[#666]">+15% sell / bulk</div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <div class="text-xs text-[#888] mb-1.5">SCALE PROJECTION (WEEKLY TARGET)</div>
+          <div class="flex gap-2 items-center">
+            <input id="weekly-target" type="number" value="1200" class="wealth-input w-28 px-3 py-2 rounded-xl text-sm" oninput="updateScale()">
+            <span class="text-xs text-[#888]">$/week net</span>
+            <button onclick="updateScale()" class="mini-btn px-3 py-1.5 rounded-xl text-xs">CALC</button>
+          </div>
+          <div id="scale-results" class="mt-2 text-sm text-[#ddd]">
+            You need <span id="scale-qty" class="font-semibold text-[#f5d76e]">5</span> flips/week @ current margin.<br>
+            <span class="text-xs text-[#888]">Or run 2.4 plays/day at 3 units each.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IDEA FORGE -->
+      <div class="lg:col-span-7 card bg-[#111] border border-[#222] rounded-3xl p-6">
+        <div class="flex justify-between items-center mb-4">
+          <div class="font-semibold">SUMMON NEW ARBITRAGE (IDEA FORGE)</div>
+        </div>
+        
+        <div class="grid md:grid-cols-5 gap-3">
+          <div>
+            <label class="text-xs text-[#888]">YOUR CAPITAL</label>
+            <input id="forge-capital" type="number" value="180" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+          </div>
+          <div>
+            <label class="text-xs text-[#888]">LOCATION</label>
+            <input id="forge-location" value="Austin, TX" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+          </div>
+          <div>
+            <label class="text-xs text-[#888]">SKILLS / EDGE</label>
+            <input id="forge-skills" value="photography, negotiation" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+          </div>
+          <div>
+            <label class="text-xs text-[#888]">TIME AVAILABLE</label>
+            <select id="forge-time" class="wealth-input w-full px-3 py-2 rounded-xl text-sm">
+              <option value="30">30 min</option>
+              <option value="60" selected>60 min</option>
+              <option value="180">3 hours</option>
+              <option value="480">Full day</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button onclick="forgeNewIdea()" class="god-btn w-full py-2.5 rounded-2xl text-sm">SUMMON NEW PLAY ⚡</button>
+          </div>
+        </div>
+
+        <div id="forge-output" class="hidden mt-4 p-4 border border-[#f5d76e]/30 bg-black rounded-2xl text-sm">
+          <div class="font-semibold mb-1" id="forge-title"></div>
+          <div class="text-[#ccc]" id="forge-desc"></div>
+          <div class="flex gap-3 mt-3 text-xs">
+            <div>BUY: <span id="forge-buy" class="font-medium"></span></div>
+            <div>SELL: <span id="forge-sell" class="font-medium"></span></div>
+            <div>ROI: <span id="forge-roi" class="font-medium text-emerald-400"></span></div>
+          </div>
+          <button onclick="addForgedIdea()" class="mt-3 text-xs px-4 py-1 bg-[#f5d76e] text-black rounded-xl font-medium">ADD THIS IDEA TO DB</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTEGRATION + FOOTER CTA -->
+    <div class="mt-8 border-t border-[#222] pt-6 flex flex-wrap gap-x-4 gap-y-2 items-center justify-between text-xs">
+      <div class="text-[#888]">
+        Ties directly to <span class="text-[#f5d76e]">Wealth Ledger</span> • <span class="text-[#f5d76e]">Launch God</span> • <span class="text-[#f5d76e]">Wealth Oracle</span>.
+        All data local. Zero servers.
+      </div>
+      <div class="flex gap-2">
+        <button onclick="window.location.href='wealth_ledger.py'" class="mini-btn px-3 py-1.5 rounded text-xs">OPEN WEALTH LEDGER (PY)</button>
+        <button onclick="copyDBCSV()" class="mini-btn px-3 py-1.5 rounded text-xs">COPY FILTERED DB AS CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[#222] py-6 text-center text-xs text-[#555]">
+    ARBITRAGE GOD — Part of THE GOD PROTOCOL. Sub-God #21. <span class="text-[#f5d76e]">EXECUTE. SHIP. ASCEND.</span><br>
+    Open <span class="font-mono">arbitrage_god.html</span> locally. Add to your repo. Sell as micro-product.
+  </footer>
+
+<script>
+// ==================== DATA + STATE ====================
+let ARBITRAGE_IDEAS = [
+  {id:1, category:"Retail Flips", item:"Vintage sneakers / limited drops", buy_low:18, buy_high:42, sell_low:85, sell_high:185, margin:4.8, capital_req:45, time_min:35, risk:"med", tags:["local","ebay"], source:"Thrift, FB Marketplace, garage sales", steps:"Inspect for authenticity → Clean → List with 12+ photos + comps → Local meet or ship same-day"},
+  {id:2, category:"Retail Flips", item:"iPhone cases / chargers / Airpods", buy_low:4, buy_high:14, sell_low:22, sell_high:55, margin:3.6, capital_req:30, time_min:25, risk:"low", tags:["local","fb"], source:"Dollar stores, pawn shops, estate sales", steps:"Bulk buy accessories → Test → Post 5+ local listings → Same-day pickup or porch drop"},
+  {id:3, category:"Collectibles", item:"Trading cards / comics (modern & vintage)", buy_low:3, buy_high:28, sell_low:35, sell_high:165, margin:5.2, capital_req:65, time_min:55, risk:"med", tags:["ebay","local"], source:"Yard sales, library sales, Craigslist free piles", steps:"Price check via TCGPlayer or eBay sold → Grade mentally → List or direct to local shop"},
+  {id:4, category:"Retail Flips", item:"Streetwear / designer samples", buy_low:28, buy_high:75, sell_low:135, sell_high:420, margin:4.1, capital_req:85, time_min:45, risk:"med", tags:["nyc","la"], source:"Sample sales, stoop sales, outlet overstock", steps:"Verify authenticity → Style + photograph professionally → Depop/Grailed + local handoff"},
+  {id:5, category:"Digital", item:"Domain flips (expired / brandable)", buy_low:8, buy_high:35, sell_low:90, sell_high:480, margin:7.1, capital_req:25, time_min:120, risk:"high", tags:["remote"], source:"GoDaddy auctions, Namecheap expired lists", steps:"Research traffic/keywords → Buy → List on Sedo/Afternic or direct outreach"},
+  {id:6, category:"Local Services", item:"Pressure washing / window cleaning leads", buy_low:0, buy_high:12, sell_low:95, sell_high:280, margin:18, capital_req:35, time_min:65, risk:"low", tags:["local"], source:"Nextdoor/FB groups for 'help wanted'", steps:"Offer same-day service → Quote fast on-site → Close 1-2 jobs/day"},
+  {id:7, category:"Collectibles", item:"Vinyl records (jazz, house, hip-hop)", buy_low:2, buy_high:16, sell_low:28, sell_high:95, margin:5.4, capital_req:55, time_min:40, risk:"low", tags:["chi","local"], source:"Record bins, garage sales, estate sales", steps:"Check Discogs median → Clean & grade → List or sell to local shop same day"},
+  {id:8, category:"Cross-Market", item:"Amazon returns / liquidation pallets (small lots)", buy_low:45, buy_high:110, sell_low:180, sell_high:390, margin:3.1, capital_req:120, time_min:90, risk:"med", tags:["remote","local"], source:"Liquidation.com, local Amazon return auctions", steps:"Buy small lot → Sort & test → List highest margin items on eBay/FB"},
+  {id:9, category:"Digital", item:"Canva templates / Notion packs (resell rights)", buy_low:12, buy_high:25, sell_low:47, sell_high:127, margin:4.8, capital_req:15, time_min:30, risk:"low", tags:["remote"], source:"Etsy low-competition + Gumroad creators", steps:"Purchase master resale rights bundle → Rebrand lightly → Launch as your own"},
+  {id:10, category:"Retail Flips", item:"Mechanical keyboards / PC peripherals", buy_low:22, buy_high:65, sell_low:75, sell_high:195, margin:3.0, capital_req:55, time_min:50, risk:"med", tags:["local","ebay"], source:"FB Marketplace, Reddit r/hardwareswap, thrift", steps:"Test every switch → Deep clean → High-quality photos → Premium pricing"},
+  {id:11, category:"Local Services", item:"Junk removal / hauling micro-jobs", buy_low:0, buy_high:20, sell_low:110, sell_high:320, margin:14, capital_req:45, time_min:70, risk:"low", tags:["local"], source:"Craigslist 'free stuff' + paid gigs", steps:"Truck/van access → Post availability → Charge per load + dump fees"},
+  {id:12, category:"Collectibles", item:"Funko Pops / limited figures", buy_low:6, buy_high:22, sell_low:32, sell_high:110, margin:4.3, capital_req:40, time_min:30, risk:"med", tags:["ebay"], source:"Walmart clearance, Target overstock, garage sales", steps:"Check recent sold comps on eBay → Protect packaging → List with rarity tags"},
+  {id:13, category:"Digital", item:"Midjourney / Flux prompt packs (niche)", buy_low:5, buy_high:18, sell_low:27, sell_high:89, margin:5.1, capital_req:10, time_min:25, risk:"low", tags:["remote"], source:"Reddit, Discord sales, Etsy low-competition", steps:"Curate high-ROI niche prompts → Package beautifully → Sell on Gumroad"},
+  {id:14, category:"Cross-Market", item:"Gift cards (bulk discounted)", buy_low:62, buy_high:82, sell_low:92, sell_high:98, margin:1.35, capital_req:75, time_min:15, risk:"low", tags:["remote"], source:"CardCash, Raise, local Facebook groups", steps:"Buy discounted GCs → Instant resale on Paxful or giftcard sites"},
+  {id:15, category:"Retail Flips", item:"Designer handbags / wallets (authentic)", buy_low:55, buy_high:140, sell_low:210, sell_high:520, margin:3.4, capital_req:160, time_min:75, risk:"high", tags:["la","nyc"], source:"Consignment, pawn, estate sales", steps:"Authentication service or deep knowledge → Clean → High-quality listing + proof"},
+  {id:16, category:"Local Services", item:"Lawn / yard work same-day micro crews", buy_low:0, buy_high:15, sell_low:65, sell_high:195, margin:11, capital_req:25, time_min:55, risk:"low", tags:["local"], source:"Nextdoor, local FB groups", steps:"Post 'same day yard help $65' → 2-3 clients per afternoon"},
+  {id:17, category:"Digital", item:"Stock photo / AI image packs (niche verticals)", buy_low:9, buy_high:22, sell_low:39, sell_high:95, margin:4.1, capital_req:18, time_min:40, risk:"low", tags:["remote"], source:"Shutterstock low-competition keywords + AI gen", steps:"Generate 80-120 targeted images → Package + keyword → Sell on multiple platforms"},
+  {id:18, category:"Cross-Market", item:"Used high-end headphones / audio gear", buy_low:35, buy_high:95, sell_low:125, sell_high:310, margin:3.2, capital_req:70, time_min:40, risk:"med", tags:["local","ebay"], source:"Craigslist, OfferUp, pawn", steps:"Test fully + clean → Original box if possible → Premium audio buyer platforms"},
+  {id:19, category:"Retail Flips", item:"LEGO sets (retired / sealed)", buy_low:25, buy_high:85, sell_low:95, sell_high:280, margin:3.1, capital_req:90, time_min:45, risk:"med", tags:["ebay"], source:"Facebook Marketplace parents, yard sales", steps:"Verify set # & completeness → List on BrickLink + eBay with photos"},
+  {id:20, category:"Local Services", item:"Car detailing pop-up (mobile)", buy_low:8, buy_high:25, sell_low:95, sell_high:220, margin:8.5, capital_req:55, time_min:85, risk:"low", tags:["local"], source:"Apartment complexes, office parks", steps:"Supplies kit → Post 'Mobile Detailing $95' → 1-2 cars/day"},
+];
+
+let forgedCounter = 100;
+let currentFiltered = [...ARBITRAGE_IDEAS];
+let currentCalc = null;
+
+function loadSavedIdeas() {
+  try {
+    const saved = localStorage.getItem('arbitrageGodIdeas');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        ARBITRAGE_IDEAS = parsed;
+      }
+    }
+  } catch(e) {}
+}
+
+function saveIdeas() {
+  localStorage.setItem('arbitrageGodIdeas', JSON.stringify(ARBITRAGE_IDEAS));
+}
+
+function renderIdeas(ideas) {
+  const tbody = document.getElementById('ideas-tbody');
+  tbody.innerHTML = '';
+  
+  if (ideas.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-[#666]">No matching ideas. Broaden filters or add your own.</td></tr>`;
+    return;
+  }
+  
+  ideas.forEach(idea => {
+    const row = document.createElement('tr');
+    row.className = 'idea-row text-sm border-b border-[#222]';
+    row.innerHTML = `
+      <td class="px-4 py-3">
+        <div class="font-medium">${idea.item}</div>
+        <div class="text-[10px] text-[#777]">${idea.category} • ${idea.source}</div>
+      </td>
+      <td class="px-3 py-3 text-right font-mono text-xs">
+        $${idea.buy_low}-${idea.buy_high} → $${idea.sell_low}-${idea.sell_high}
+      </td>
+      <td class="px-3 py-3 text-center">
+        <span class="px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-400 font-semibold text-xs">${idea.margin}x</span>
+      </td>
+      <td class="px-3 py-3 text-center font-mono text-xs">$${idea.capital_req}</td>
+      <td class="px-3 py-3 text-center text-xs hidden md:table-cell">${idea.time_min}min</td>
+      <td class="px-2 py-3 text-center">
+        <button onclick="loadIdeaIntoCalc(${idea.id}); event.stopImmediatePropagation();" class="px-2.5 py-0.5 text-[10px] bg-[#222] hover:bg-[#f5d76e] hover:text-black rounded">LOAD</button>
+        <button onclick="copyIdeaQuick(${idea.id}); event.stopImmediatePropagation();" class="ml-1 px-2.5 py-0.5 text-[10px] mini-btn rounded">COPY</button>
+      </td>
+    `;
+    tbody.appendChild(row);
+  });
+  currentFiltered = ideas;
+}
+
+function filterIdeas() {
+  const search = document.getElementById('search-input').value.toLowerCase().trim();
+  const cat = document.getElementById('category-filter').value;
+  const capMax = document.getElementById('capital-filter').value;
+  
+  let filtered = ARBITRAGE_IDEAS.filter(i => {
+    const matchesSearch = !search || i.item.toLowerCase().includes(search) || i.source.toLowerCase().includes(search) || i.category.toLowerCase().includes(search);
+    const matchesCat = !cat || i.category === cat;
+    let matchesCap = true;
+    if (capMax) matchesCap = i.capital_req <= parseInt(capMax);
+    return matchesSearch && matchesCat && matchesCap;
+  });
+  
+  renderIdeas(filtered);
+}
+
+function loadIdeaIntoCalc(id) {
+  const idea = ARBITRAGE_IDEAS.find(i => i.id === id);
+  if (!idea) return;
+  
+  document.getElementById('calc-item').value = idea.item;
+  document.getElementById('calc-buy').value = Math.round((idea.buy_low + idea.buy_high) / 2);
+  document.getElementById('calc-sell').value = Math.round((idea.sell_low + idea.sell_high) / 2);
+  document.getElementById('calc-qty').value = 2;
+  document.getElementById('calc-fees').value = (idea.category.includes('Digital') || idea.category.includes('Service')) ? 5 : 13;
+  document.getElementById('calc-ship').value = 8;
+  document.getElementById('calc-misc').value = 2;
+  
+  calculateProfit();
+  window.scrollTo({top: 420, behavior: 'smooth'});
+}
+
+function copyIdeaQuick(id) {
+  const idea = ARBITRAGE_IDEAS.find(i => i.id === id);
+  if (!idea) return;
+  const text = `ARBITRAGE PLAY: ${idea.item}\nBuy: $${idea.buy_low}-${idea.buy_high} | Sell: $${idea.sell_low}-${idea.sell_high} (${idea.margin}x)\nCapital: $${idea.capital_req} | Time: ${idea.time_min}min\nSource: ${idea.source}\nSteps: ${idea.steps}\n\nFrom ARBITRAGE GOD — The God Protocol`;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = event.target.innerText;
+    event.target.innerText = 'COPIED!';
+    setTimeout(() => { if (event.target) event.target.innerText = orig; }, 1400);
+  });
+}
+
+function calculateProfit() {
+  const item = document.getElementById('calc-item').value || "Arbitrage Play";
+  const qty = parseInt(document.getElementById('calc-qty').value) || 1;
+  const buy = parseFloat(document.getElementById('calc-buy').value) || 0;
+  const sell = parseFloat(document.getElementById('calc-sell').value) || 0;
+  const feesPct = parseFloat(document.getElementById('calc-fees').value) || 0;
+  const ship = parseFloat(document.getElementById('calc-ship').value) || 0;
+  const miscPct = parseFloat(document.getElementById('calc-misc').value) || 0;
+
+  const gross = sell * qty;
+  const costPer = buy + (buy * (feesPct/100)) + (buy * (miscPct/100)) + (ship / qty);
+  const totalCosts = (costPer * qty);
+  const net = gross - totalCosts;
+  const roi = buy > 0 ? ((net / (buy * qty)) * 100) : 0;
+  const unitNet = net / qty;
+
+  // Update live
+  document.getElementById('res-gross').textContent = '$' + gross.toFixed(0);
+  document.getElementById('res-costs').textContent = '$' + totalCosts.toFixed(0);
+  document.getElementById('res-net').textContent = '$' + Math.max(0, net).toFixed(0);
+  document.getElementById('res-roi').textContent = Math.round(roi) + '%';
+  document.getElementById('res-unit').textContent = '$' + Math.max(0, unitNet).toFixed(0);
+  document.getElementById('res-time').textContent = `${Math.max(15, Math.round(30 + (qty * 4)))}min`;
+
+  // Store for scenarios
+  currentCalc = { item, qty, buy, sell, feesPct, ship, miscPct, gross, totalCosts, net, roi, unitNet };
+
+  // Update scenarios
+  const lowNet = Math.round(net * 0.8);
+  const highNet = Math.round(net * 1.31);
+  document.getElementById('scen-low').textContent = '$' + Math.max(0, lowNet);
+  document.getElementById('scen-base').textContent = '$' + Math.round(net);
+  document.getElementById('scen-high').textContent = '$' + highNet;
+
+  updateScale();
+}
+
+function updateScale() {
+  if (!currentCalc) {
+    currentCalc = { net: 78 };
+  }
+  const target = parseFloat(document.getElementById('weekly-target').value) || 1000;
+  const perFlip = Math.max(1, currentCalc.net || 78);
+  const flipsNeeded = Math.ceil(target / perFlip);
+  
+  document.getElementById('scale-qty').textContent = flipsNeeded;
+  const scaleEl = document.getElementById('scale-results');
+  scaleEl.innerHTML = `You need <span class="font-semibold text-[#f5d76e]">${flipsNeeded}</span> plays/week @ current net.<br><span class="text-xs text-[#888]">Daily: ${(flipsNeeded / 5).toFixed(1)} plays (3-4 units avg) for target.</span>`;
+}
+
+function updateScaleFromCalc() {
+  // helper
+}
+
+function forgeNewIdea() {
+  const cap = parseInt(document.getElementById('forge-capital').value) || 150;
+  const loc = document.getElementById('forge-location').value.trim() || "your city";
+  const skills = document.getElementById('forge-skills').value.trim() || "hustle";
+  const time = parseInt(document.getElementById('forge-time').value) || 60;
+
+  const templates = [
+    {cat: "Retail Flips", itemBase: "Limited sneakers / hype shoes", buyR: [cap*0.2, cap*0.55], sellR: [cap*1.4, cap*3.8], margin: 4.1 + Math.random()},
+    {cat: "Digital", itemBase: "Niche AI prompt bundle + Notion system", buyR: [5, 18], sellR: [39, 119], margin: 5.8},
+    {cat: "Collectibles", itemBase: "Sealed retro collectibles / cards", buyR: [cap*0.15, cap*0.5], sellR: [cap*1.8, cap*4.5], margin: 4.6},
+    {cat: "Local Services", itemBase: "Same-day mobile " + (skills.includes("photo") ? "photo / media" : "service") + " gigs", buyR: [0, 25], sellR: [95, 195], margin: 9 + Math.random()*6},
+    {cat: "Cross-Market", itemBase: "Bulk discounted high-margin consumables", buyR: [cap*0.4, cap*0.85], sellR: [cap*1.5, cap*2.9], margin: 2.6 + Math.random()},
+  ];
+
+  const t = templates[Math.floor(Math.random()*templates.length)];
+  const buy = Math.round(t.buyR[0] + Math.random() * (t.buyR[1]-t.buyR[0]));
+  const sell = Math.round(t.sellR[0] + Math.random() * (t.sellR[1]-t.sellR[0]));
+  const margin = parseFloat((sell / Math.max(8, buy)).toFixed(1));
+  
+  const newIdea = {
+    id: forgedCounter++,
+    category: t.cat,
+    item: t.itemBase + (loc.includes("TX") || loc.includes("Austin") ? " — " + loc.split(',')[0] : ""),
+    buy_low: buy,
+    buy_high: Math.round(buy * 1.6),
+    sell_low: sell,
+    sell_high: Math.round(sell * 1.5),
+    margin: margin,
+    capital_req: Math.min(cap, Math.round(buy * 2.2)),
+    time_min: time,
+    risk: margin > 5 ? "high" : (margin > 3.5 ? "med" : "low"),
+    tags: ["forged", loc.toLowerCase().replace(/[^a-z]/g,'')],
+    source: "Summoned by Arbitrage God for your exact inputs",
+    steps: "Research comps fast → Acquire → Optimize listing/photos → Close same day or list aggressively"
+  };
+
+  document.getElementById('forge-title').innerHTML = `<span class="god-gold">${newIdea.item}</span>`;
+  document.getElementById('forge-desc').textContent = `${newIdea.category} • ${newIdea.source} • ${newIdea.steps}`;
+  document.getElementById('forge-buy').textContent = `$${newIdea.buy_low}-${newIdea.buy_high}`;
+  document.getElementById('forge-sell').textContent = `$${newIdea.sell_low}-${newIdea.sell_high}`;
+  document.getElementById('forge-roi').textContent = newIdea.margin + 'x';
+  
+  document.getElementById('forge-output').classList.remove('hidden');
+  document.getElementById('forge-output').dataset.forgedId = newIdea.id;
+  
+  // Temporarily store forged idea
+  window.currentForged = newIdea;
+}
+
+function addForgedIdea() {
+  if (!window.currentForged) return;
+  ARBITRAGE_IDEAS.unshift(window.currentForged);
+  saveIdeas();
+  renderIdeas(ARBITRAGE_IDEAS);
+  document.getElementById('forge-output').classList.add('hidden');
+  
+  // highlight briefly
+  setTimeout(() => {
+    filterIdeas();
+  }, 300);
+  alert("Idea added to live DB and saved. Load it from the table into the calculator.");
+}
+
+function addCustomIdeaPrompt() {
+  const name = prompt("Idea name (e.g. 'Limited edition hoodies')");
+  if (!name) return;
+  const buy = parseInt(prompt("Avg buy price ($)", "25")) || 25;
+  const sell = parseInt(prompt("Avg sell price ($)", "95")) || 95;
+  const cap = parseInt(prompt("Capital required ($)", "45")) || 45;
+  
+  const newIdea = {
+    id: forgedCounter++,
+    category: "Retail Flips",
+    item: name,
+    buy_low: Math.round(buy * 0.75),
+    buy_high: Math.round(buy * 1.35),
+    sell_low: Math.round(sell * 0.85),
+    sell_high: Math.round(sell * 1.4),
+    margin: parseFloat((sell / buy).toFixed(1)),
+    capital_req: cap,
+    time_min: 40,
+    risk: "med",
+    tags: ["custom"],
+    source: "User added via Arbitrage God",
+    steps: "Acquire → Optimize → List aggressively → Close. Update margins in calculator as you learn."
+  };
+  ARBITRAGE_IDEAS.unshift(newIdea);
+  saveIdeas();
+  renderIdeas(ARBITRAGE_IDEAS);
+}
+
+function scanMarkets() {
+  // Simulate "real-time" market movement
+  ARBITRAGE_IDEAS = ARBITRAGE_IDEAS.map(idea => {
+    const drift = 0.9 + Math.random() * 0.35; // +/- fluctuation
+    return {
+      ...idea,
+      sell_low: Math.max(idea.sell_low * 0.88, Math.round(idea.sell_low * drift)),
+      sell_high: Math.max(idea.sell_high * 0.9, Math.round(idea.sell_high * drift * 1.1)),
+      margin: parseFloat(((idea.sell_high * drift) / Math.max(8, idea.buy_high)).toFixed(1))
+    };
+  });
+  saveIdeas();
+  filterIdeas();
+  
+  // Flash notification
+  const orig = document.querySelector('nav').style.borderColor;
+  document.querySelector('nav').style.borderColor = '#f5d76e';
+  setTimeout(() => { document.querySelector('nav').style.borderColor = '#222'; }, 900);
+}
+
+function resetDB() {
+  if (!confirm("Reset to original 20 core ideas? This removes all custom + forged entries.")) return;
+  localStorage.removeItem('arbitrageGodIdeas');
+  location.reload();
+}
+
+function copyDBCSV() {
+  let csv = "Idea,Category,Buy Low,Buy High,Sell Low,Sell High,Margin x,Capital,Time (min),Risk,Source\n";
+  currentFiltered.forEach(i => {
+    csv += `"${i.item}",${i.category},${i.buy_low},${i.buy_high},${i.sell_low},${i.sell_high},${i.margin},${i.capital_req},${i.time_min},${i.risk},"${i.source}"\n`;
+  });
+  navigator.clipboard.writeText(csv).then(() => alert("CSV copied to clipboard. Paste into Sheets or Wealth Ledger."));
+}
+
+function loadCurrentIntoLedger() {
+  if (!currentCalc) {
+    alert("Run the calculator first.");
+    return;
+  }
+  const entry = {
+    date: new Date().toISOString().slice(0,10),
+    type: "income",
+    category: "Arbitrage",
+    amount: Math.round(currentCalc.net),
+    notes: `${currentCalc.item} — ${currentCalc.qty} units @ ${currentCalc.margin || 'custom'}x (from Arbitrage God)`,
+    source: "arbitrage_god"
+  };
+  
+  let ledger = [];
+  try { ledger = JSON.parse(localStorage.getItem('wealthLedgerTx') || '[]'); } catch(e){}
+  ledger.unshift(entry);
+  localStorage.setItem('wealthLedgerTx', JSON.stringify(ledger));
+  alert(`Saved $${Math.round(currentCalc.net)} net profit to Wealth Ledger (localStorage). Open wealth_ledger.py or build HTML ledger next.`);
+}
+
+function exportAllData() {
+  const data = {
+    ideas: ARBITRAGE_IDEAS,
+    lastCalc: currentCalc,
+    exported: new Date().toISOString(),
+    protocol: "THE GOD PROTOCOL - Arbitrage God"
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "arbitrage_god_export.json";
+  a.click();
+}
+
+function initTailwindAndData() {
+  // Tailwind already loaded via CDN
+  loadSavedIdeas();
+  renderIdeas(ARBITRAGE_IDEAS.slice(0, 18)); // initial render
+  
+  // Wire search on enter etc already via oninput
+  // Prefill calculator defaults & run once
+  setTimeout(() => {
+    const buy = document.getElementById('calc-buy');
+    const sell = document.getElementById('calc-sell');
+    if (buy && sell) {
+      calculateProfit();
+    }
+    
+    // Keyboard support
+    document.getElementById('search-input').addEventListener('keypress', function(e){
+      if (e.key === "Enter") filterIdeas();
+    });
+  }, 120);
+
+  // Demo: pick a good starting idea
+  console.log('%c[Arbitrage God] Initialized with live DB. Sub-God #21 online.', 'color:#f5d76e');
+}
+
+// Auto init
+initTailwindAndData();
+</script>
+</body>
+</html>

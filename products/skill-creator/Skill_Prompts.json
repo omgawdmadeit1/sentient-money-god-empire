@@ -1,0 +1,8 @@
+{
+  "product": "Skill Creator",
+  "examples": [
+    "Define a new skill with name, description, when_to_use, tools list.",
+    "Create SKILL.md header, usage examples, integration notes."
+  ],
+  "disclaimer": "Educational. Adapt to your Grok setup."
+}

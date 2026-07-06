@@ -1,0 +1,25 @@
+{
+  "product": "Luna Lesson Resilience Kit",
+  "version": "1.0",
+  "disclaimer": "Educational examples only. Customize for personal use. No advice. Full disclaimers in playbook MD.",
+  "prompts": [
+    {
+      "id": 1,
+      "category": "New Moon",
+      "title": "Intention Setting",
+      "prompt": "My short true story of a setback [PASTE REAL ANECDOTE about business challenge in [LOCATION like Cleveland GA]]. Turn into 3 personal resilience intentions for the new moon phase. First-person, educational template only."
+    },
+    {
+      "id": 2,
+      "category": "Full Moon",
+      "title": "Illumination Review",
+      "prompt": "Generate a reflection script for full moon: 5 questions to review wins, lessons, and energy from the past cycle for a budget-focused creator in rural GA. Include example answers."
+    },
+    {
+      "id": 3,
+      "category": "Waning Crescent",
+      "title": "Rest & Integration",
+      "prompt": "Create a 3-day rest plan for [PHASE] based on my resilience log: [PASTE DATA]. Focus on low-budget self-care and integration for empire builders."
+    }
+  ]
+}

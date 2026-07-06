@@ -1,0 +1,45 @@
+date,type,category,amount,notes,source
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for OH - 7851 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for OR - 7856 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for OK - 7859 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for PA - 7803 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for OR - 7856 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for SC - 7863 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for PA - 7806 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for RI - 7859 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for SD - 7851 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for TN - 7856 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for SC - 7851 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for TX - 7779 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for SD - 7851 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for UT - 7851 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for TN - 7856 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for VT - 7851 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for TX - 7775 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for VA - 7859 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for UT - 7859 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WA - 7856 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for VT - 7851 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WV - 7859 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for VA - 7863 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WA - 7863 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WI - 7851 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WV - 7856 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WY - 7859 chars output - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Completed full unclaimed all-states cycle - I executed.,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WI - 7851 chars output - I executed.,manual
+2026-07-04,income,Research,0.0,"AUTO-SUPERVISOR: Parallel agent executed: Unclaimed Oracle (all states) - done
+[ND] done
+[OH] done
+[OK] done
+[OR] done
+[PA] done
+[RI] done
+[SC] done
+[SD] done
+[TN] done
+[TX]  - I executed. 2026-07-04 18:56:47.729731",manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Unclaimed oracle for WY - 7863 chars output - I executed.,manual
+2026-07-04,income,Research,0.0,AUTO-SUPERVISOR: Extra unclaimed exploration (CA example) - I executed. 2026-07-04 18:56:47.790834,manual
+2026-07-04,income,Unclaimed,0.0,AUTO-AGENT: Completed full unclaimed all-states cycle - I executed.,manual
+2026-07-04,income,Research,0.0,AUTO-AGENT: Family farm reviewed and grant drafted/updated - I executed.,manual

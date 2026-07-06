@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>THE GOD PROTOCOL — Download, Setup &amp; Deploy Instructions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body { font-family: system-ui, -apple-system, sans-serif; background:#0a0a0a; color:#ddd; } .gold { color:#f5d76e; }</style>
+</head>
+<body class="max-w-3xl mx-auto px-6 py-12 text-sm">
+  <h1 class="text-4xl font-semibold tracking-tighter text-white">THE GOD PROTOCOL — INSTRUCTIONS</h1>
+  <p class="text-[#f5d76e] mb-8">Instant access • Zero friction • Production deployment ready</p>
+
+  <div class="space-y-10">
+    <section>
+      <h2 class="text-xl font-semibold mb-2 gold">1. INSTANT LOCAL USE (NO SETUP)</h2>
+      <ol class="list-decimal pl-5 space-y-1">
+        <li>Download the full repo ZIP: <a href="https://github.com/omgawdmadeit1/grok-wealth-protocol/archive/refs/heads/main.zip" class="underline">Direct ZIP</a></li>
+        <li>Extract and double-click <strong>wealth_god_simulator.html</strong> (or open in any browser)</li>
+        <li>Double-click <strong>index.html</strong> for the beautiful landing + buy CTAs</li>
+        <li>Run CLI: <code class="bg-black px-1">python wealth_oracle.py --help</code> (Python 3+ only, zero pip installs)</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold mb-2 gold">2. FULL GIT CLONE</h2>
+      <pre class="bg-black p-4 rounded text-xs overflow-auto">git clone https://github.com/omgawdmadeit1/grok-wealth-protocol.git
+cd grok-wealth-protocol
+python wealth_oracle.py plan --skills "your,skills" --assets "laptop,watch" --location "NYC" --risk high</pre>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold mb-2 gold">3. DELIVER THE CODEX / MICRO PRODUCTS (GUMROAD / STAN / LEMON)</h2>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Zip the contents of <code>products/</code> + <code>wealth_god_simulator.html</code> + <code>wealth_oracle.py</code> + <code>launch/</code> + README.md</li>
+        <li>Upload to Gumroad. Use copy from <code>sales/codex-sales.html</code> or the descriptions in the .md files.</li>
+        <li>For Notion delivery: Import <code>60_Minute_Wealth_Codex_Prompt_Pack.md</code> into a new page (File &gt; Import &gt; Markdown). Duplicate the 7 Sacred Moves OS structure.</li>
+        <li>Use the free repo link everywhere for proof and lead-gen.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold mb-2 gold">4. HOST THE LANDING + SIMULATOR (VERCEL — RECOMMENDED FOR MAX REACH)</h2>
+      <ol class="list-decimal pl-5 space-y-1">
+        <li>Push updates via the GitHub MCP (or manual git push) — all HTML is static.</li>
+        <li>Vercel: Import the GitHub repo (or drag the folder containing index.html + wealth_god_simulator.html + sales/ + assets/ + products/ if needed).</li>
+        <li>No build step required. Add a vercel.json if you want clean URLs (included in repo).</li>
+        <li>Custom domain + analytics free. Share the .vercel.app URL everywhere.</li>
+        <li>Alternative: GitHub Pages (enable in repo settings, use /docs or root with index.html), Netlify drag-drop, or Cloudflare Pages.</li>
+      </ol>
+      <div class="mt-3 p-3 bg-[#111] rounded text-xs">See root README for updated deploy notes after MCP push. The index.html is the new front door.</div>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold mb-2 gold">5. NOTION DELIVERY (PRODUCTS DB)</h2>
+      <p>Use the existing THE GOD PROTOCOL page (ID: 381ac5a6-9b70-8185-bc34-ee1f89d0d08f) or duplicate it. Add a new database called "Protocol Products" with these properties (or run the MCP create-database):</p>
+      <ul class="text-xs pl-4 mt-2">
+        <li>Name (Title)</li>
+        <li>Price (Number, dollar)</li>
+        <li>SKU / Tier (Select)</li>
+        <li>Gumroad URL (URL)</li>
+        <li>Notion Duplicate Link (URL)</li>
+        <li>Status (Select: Ready, Live, Bundled)</li>
+        <li>Description (Rich Text)</li>
+      </ul>
+      <p class="mt-2">Add rows for the Codex + all 5 micros + bundles. Link to the simulator page or embed the HTML file as attachment.</p>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold mb-2 gold">6. GOD VISUALS / CANVA</h2>
+      <p>Hero and product visuals described in index.html and THE_GOD_PROTOCOL.md. Use the linked original Canva decks (YDnUaekma1cUgDo, TtSn6YVoNroFF7M) or regenerate with the briefs in the Codex Prompt Pack (Prompts 5-6). Export PNG/SVG and place in /assets/ folder. Update &lt;img&gt; or background references in index.html.</p>
+    </section>
+
+    <div class="pt-8 border-t border-[#222] text-xs text-center text-[#666]">
+      Everything is copy-pasteable. Run the protocol in the next 60 minutes. Sell the Codex as your first product.<br>
+      <span class="gold">EXECUTE. SHIP. ASCEND.</span><br>
+      Full repo + updates: <a href="https://github.com/omgawdmadeit1/grok-wealth-protocol" class="underline">https://github.com/omgawdmadeit1/grok-wealth-protocol</a>
+    </div>
+  </div>
+</body>
+</html>

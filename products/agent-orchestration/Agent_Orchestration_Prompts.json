@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "product": "Agent Orchestration",
+  "prompts": [
+    {"id": "orch-1", "name": "Define Orchestrator", "prompt": "You are a master AI Orchestrator. Design a workflow for [TASK] using specialist agents: Researcher, Planner, Executor, Critic. Output JSON roles + steps."},
+    {"id": "orch-2", "name": "Parallel Delegation", "prompt": "Split this task into 3 parallel agent subtasks: [TASK]. Assign tools if needed."},
+    {"id": "orch-3", "name": "Error Recovery", "prompt": "Given failed output from agent, suggest recovery plan and retry prompt."},
+    {"id": "orch-4", "name": "Empire Integration", "prompt": "Tie this orchestration to empire tools: voice command, ledger, marketer. Suggest integration hooks."}
+  ],
+  "disclaimer": "Educational templates only. No guarantees. Full disclaimers apply."
+}
